@@ -1,6 +1,6 @@
 // Runtime assets shared by the desktop and browser packages.
 const files = new Set([
-  ...['index.html','terminal.css','terminal.mjs','machine.mjs','card.mjs','skyline.mjs','card-image.mjs','display.mjs','signal.mjs','beam.mjs','tuning.mjs','video.mjs','camera.mjs','optics.mjs','frame.mjs','source.mjs','explorer.mjs','preview.mjs','brackets.mjs','themes.mjs','inspector.mjs','explorer.css'].map(f=>'apps/terminal/'+f),
+  ...['index.html','terminal.css','terminal.mjs','machine.mjs','card.mjs','skyline.mjs','card-image.mjs','display.mjs','signal.mjs','beam.mjs','tuning.mjs','video.mjs','camera.mjs','optics.mjs','frame.mjs','cursor.mjs','source.mjs','explorer.mjs','preview.mjs','brackets.mjs','themes.mjs','inspector.mjs','explorer.css'].map(f=>'apps/terminal/'+f),
   ...['xterm/lib/xterm.mjs','xterm/css/xterm.css','addon-webgl/lib/addon-webgl.mjs',
     'addon-unicode11/lib/addon-unicode11.mjs'].map(f=>'apps/terminal/node_modules/@xterm/'+f),
   ...['model.mjs','gpu.mjs','keyboard.mjs','keyboard-audio.mjs','classic-keys.mjs','keyboard-model.mjs','keyboard-gpu.mjs','fonts/index.mjs','fonts/sfnt.mjs','fonts/matrices.mjs','style.css'].map(f=>'lib/crt/cabinets/'+f),

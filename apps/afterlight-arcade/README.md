@@ -35,7 +35,7 @@ Open Settings to select a look. Each changes the scene palette, cabinet, phospho
 
 Rolling brightness is visible while waiting at the menu as well as during play. **Picture motion** disables it without removing the fixed texture. Reduced-motion preference disables picture motion initially. Fine-tune exposes rolling brightness, tube texture, room light, afterglow, beam spread and exposure. Afterglow's 1 ms slider position snaps to the API minimum of 2 ms; zero disables it.
 
-The bare CRT option keeps temporal persistence and beam reconstruction; cabinet-specific phosphor tint, surface texture and roll apply with the cabinet enabled. Clean pixels uses the original RGB source with a static housing and an approximate flat placement, without CRT effects. Missing WebGL falls back to that view. Cabinet detail changes final composition between 900 × 810 and 1200 × 1080; the intermediate emission stays 960 × 720.
+The bare CRT option keeps temporal persistence and beam reconstruction; cabinet-specific phosphor tint, surface texture and roll apply with the cabinet enabled. Clean pixels uses the original RGB source with a static housing and an approximate flat placement, without CRT effects. Missing WebGL falls back to that view. Cabinet detail changes final composition between 1200 × 1080 and 1600 × 1440; the intermediate emission stays 960 × 720.
 
 Look changes preserve the game state and pause play. The URL records the selected game and base look, not custom adjustments or a saved game. Example: [Green room](https://joonaspihlajamaa.com/share/crt/apps/afterlight-arcade/?game=invaders&look=green-room).
 

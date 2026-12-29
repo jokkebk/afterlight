@@ -35,7 +35,8 @@ void main(){vec3 rgb=texelFetch(source,ivec2(gl_FragCoord.xy),0).rgb;float lumin
       g.useProgram(this.tintProgram);g.uniform3fv(g.getUniformLocation(this.tintProgram,'tint'),phosphor==='green'?[.28,1,.4]:phosphor==='amber'?[1,.48,.1]:[.85,.95,1]);
       r.pass(this.tintProgram,emission,this.tintTarget);emission=this.tintTarget.t;
     }
-    r.emission=this.effects.render(emission,960,720,time,{texture,band:motion?roll:0,speed,width:.3,grain:0,weave:0},'surface');r.pass(r.down,r.emission,r.small);r.pass(r.meansProgram,r.small.t,r.means);
+    emission=this.effects.render(emission,960,720,time,{texture,band:motion?roll:0,speed,width:.3,grain:0,weave:0},'surface');
+    r.finish({},emission);
     r.draw({room,bounce:1.8,glass,exposure:frame.exposure,power:true,background:[.00182,.00243,.00212],backgroundFalloff:0});
   }
   dispose(){this.effects.dispose();this.gl.deleteProgram(this.tintProgram);++this.renderer.serial;this.renderer.dispose();for(const {t,f}of this.targets){this.gl.deleteTexture(t);this.gl.deleteFramebuffer(f);}this.gl.deleteVertexArray(this.vao);}

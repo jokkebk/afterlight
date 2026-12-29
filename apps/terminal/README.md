@@ -82,7 +82,7 @@ Selecting a cabinet chooses its [character shapes](../../lib/crt/cabinets/fonts/
 | Cabinet | Text | Phosphor | Starting picture |
 | --- | --- | --- | --- |
 | Lear Siegler ADM-3A | Tall 5 × 7 | Green | Raster 66% |
-| DEC VT100 | DEC dot-stretched ASCII | Cool white | Bloom 28% |
+| DEC VT100 | Original dot glyphs | Cool white | Bloom 28% |
 | Macintosh 128K | Monaco 9 bitmap when available | Paper, dark on warm grey | Clean |
 | IBM 5153 | 8 × 8 PC | RGB | Grille 32% |
 | Commodore 1702 | C64 mixed case | RGB, lavender on blue | Raster 55% |

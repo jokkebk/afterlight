@@ -4,14 +4,14 @@ Seven front assemblies, built as meshes and baked for a fixed front view. Run `p
 
 ## Desk keyboards
 
-The [keyboard mesh](keyboard-model.mjs) uses each cabinet’s camera distance and view width. The origin of the keyboard canvas is offset below the tube. The key faces and their HTML hit regions share the same perspective projection. Each model has its own rail, colour scheme and layout. The four original designs keep a Nordic typing layout and take visual cues from their cabinets.
+The [keyboard mesh](../../lib/crt/cabinets/keyboard-model.mjs) uses each cabinet’s camera distance and view width. The origin of the keyboard canvas is offset below the tube. The key faces and their HTML hit regions share the same perspective projection. Each model has its own rail, colour scheme and layout. The four original designs keep a Nordic typing layout and take visual cues from their cabinets.
 
 * Terminal 74 pairs grey-green modifiers and orange action keys with a slotted instrument rail and three lamps.
 * Aster 73 uses walnut cheeks, champagne inlay, bronze louvers, a central nameplate and glossy chocolate caps.
 * The 1702 has a rounded breadbin shell, a rainbow badge, horizontal ribs and a side bank of four dual-labelled function keys. In Afterlight, click Shift then F1, F3, F5 or F7 for F2, F4, F6 or F8.
 * The 5153 uses a curved row profile, deep cylindrical dishes and separate function and numeric wells with raised dividers.
 
-The [renderer](keyboard-gpu.mjs) draws the case, recessed key wells, tapered skirts, dished tops, space bar, locating ridges, badge, vents and lamps. One indexed mesh feeds both a shadow map and a lit colour pass. Legends use a small canvas atlas. The switch displacement runs along the deck normal. With a nominal 19 mm pitch the full stroke is about 4.3 mm. These proportions and spring timings are artistic choices.
+The [renderer](../../lib/crt/cabinets/keyboard-gpu.mjs) draws the case, recessed key wells, tapered skirts, dished tops, space bar, locating ridges, badge, vents and lamps. One indexed mesh feeds both a shadow map and a lit colour pass. Legends use a small canvas atlas. The switch displacement runs along the deck normal. With a nominal 19 mm pitch the full stroke is about 4.3 mm. These proportions and spring timings are artistic choices.
 
 Physical keys and pointer holds share the same mechanism. It keeps short taps visible for 73 ms and settles after release. Reduced motion skips the spring. The keyboard only redraws when moving, relit, hovered, resized or rebuilt. A lost keyboard context leaves HTML buttons usable and rebuilds the mesh on restoration.
 
@@ -21,7 +21,7 @@ Run `node experiments/cabinet-lab/test-keyboard.mjs` to check all seven meshes a
 
 ## Three period desks
 
-The [switch positions and legends](classic-keys.mjs) follow US layouts. Each keyboard is a live mesh, including the cable on the two detached keyboards. A physical key moves its corresponding cap without changing the text the operating system sends. The [desktop bindings](../../apps/terminal/README.md) adapt a few special keys to a modern terminal. The browser studio only edits its local scratchpad.
+The [switch positions and legends](../../lib/crt/cabinets/classic-keys.mjs) follow US layouts. Each keyboard is a live mesh, including the cable on the two detached keyboards. A physical key moves its corresponding cap without changing the text the operating system sends. The [desktop bindings](../../apps/terminal/README.md) adapt a few special keys to a modern terminal. The browser studio only edits its local scratchpad.
 
 | Machine | Details used in the model | Reference views |
 | --- | --- | --- |

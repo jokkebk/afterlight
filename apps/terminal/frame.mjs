@@ -40,6 +40,83 @@ function missing(text,width,height){
   return rows;
 }
 
+// U+2500–257F in codepoint order. Arms run left, right, up, down.
+// 0 absent, 1 light, 2 heavy, 3 double. Diagonals are drawn separately.
+const arms=[
+  '1100 2200 0011 0022 1100 2200 0011 0022', // ─━│┃┄┅┆┇
+  '1100 2200 0011 0022 0101 0201 0102 0202', // ┈┉┊┋┌┍┎┏
+  '1001 2001 1002 2002 0110 0210 0120 0220', // ┐┑┒┓└┕┖┗
+  '1010 2010 1020 2020 0111 0211 0121 0112', // ┘┙┚┛├┝┞┟
+  '0122 0221 0212 0222 1011 2011 1021 1012', // ┠┡┢┣┤┥┦┧
+  '1022 2021 2012 2022 1101 2101 1201 2201', // ┨┩┪┫┬┭┮┯
+  '1102 2102 1202 2202 1110 2110 1210 2210', // ┰┱┲┳┴┵┶┷
+  '1120 2120 1220 2220 1111 2111 1211 2211', // ┸┹┺┻┼┽┾┿
+  '1121 1112 1122 2121 1221 2112 1212 2221', // ╀╁╂╃╄╅╆╇
+  '2212 2122 1222 2222 1100 2200 0011 0022', // ╈╉╊╋╌╍╎╏
+  '3300 0033 0301 0103 0303 3001 1003 3003', // ═║╒╓╔╕╖╗
+  '0310 0130 0330 3010 1030 3030 0311 0133', // ╘╙╚╛╜╝╞╟
+  '0333 3011 1033 3033 3301 1103 3303 3310', // ╠╡╢╣╤╥╦╧
+  '1130 3330 3311 1133 3333 0101 1001 1010', // ╨╩╪╫╬╭╮╯
+  '0110 0000 0000 0000 1000 0010 0100 0001', // ╰╱╲╳╴╵╶╷
+  '2000 0020 0200 0002 1200 0012 2100 0021'  // ╸╹╺╻╼╽╾╿
+].join(' ').split(' ').map(s=>Array.from(s,Number));
+
+// Draw one arm from the edge towards the centre. At a double corner the
+// outer rail extends a dot past the centre and the inner rail stops short.
+function arm(style,along,across,before,after){
+  if(!style)return false;
+  const cross=Math.max(before,after);
+  if(style===3){
+    if(Math.abs(across)!==1)return false;
+    if(cross!==3)return along<=0;
+    const inside=across<0?before:after;
+    return along<=(inside?-1:1);
+  }
+  return (across===0||style===2&&across===1)&&along<=(cross===3?1:0);
+}
+function box(n,w,h){
+  const mask=new Uint8Array(w*h),cx=(w-1)>>1,cy=(h-1)>>1;
+  const [l,r,u,d]=w<3||h<3?arms[n].map(v=>Math.min(v,1)):arms[n];
+  const dashes=n>=4&&n<=11?(n<8?3:4):n>=0x4c&&n<=0x4f?2:0;
+  const length=l?w:h;
+  const round=n>=0x6d&&n<=0x70&&w>=5&&h>=5;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const dx=x-cx,dy=y-cy;
+    if(n>=0x71&&n<=0x73){
+      const offset=Math.abs(x*(h-1)-y*(w-1)),reverse=Math.abs((w-1-x)*(h-1)-y*(w-1));
+      mask[y*w+x]=2*(n===0x71?reverse:n===0x72?offset:Math.min(offset,reverse))<=Math.max(w-1,h-1);
+      continue;
+    }
+    if(dashes&&length>=dashes*2&&(l?x:y)*dashes%length>=length-dashes)continue;
+    if(round&&!dx&&!dy)continue;
+    mask[y*w+x]=arm(l,dx,dy,u,d)||arm(r,-dx,dy,u,d)||arm(u,dy,dx,l,r)||arm(d,-dy,dx,l,r)||
+      dx===1&&dy===1&&(l===2||r===2)&&(u===2||d===2);
+  }
+  return mask;
+}
+
+// Block elements share exact cell boundaries, including the Mac's leading.
+// Keep stipple phase locked to signal pixels across odd-width neighbours.
+const quadrants=[4,8,1,13,9,7,11,2,6,14];
+function block(n,w,h,left,top){
+  const mask=new Uint8Array(w*h),midX=Math.round(w/2),midY=Math.round(h/2);
+  if(n===0)return mask.fill(1,0,w*midY);
+  if(n<=8)return mask.fill(1,w*Math.min(h-1,Math.round(h*(8-n)/8)));
+  if(n===20)return mask.fill(1,0,w*Math.max(1,Math.round(h/8)));
+  for(let y=0;y<h;y++){
+    const start=y*w;
+    if(n<16)mask.fill(1,start,start+Math.max(1,Math.round(w*(16-n)/8)));
+    else if(n===16||n===21)mask.fill(1,start+Math.min(w-1,n===16?midX:Math.round(w*7/8)),start+w);
+    else for(let x=0;x<w;x++){
+      if(n<=19){
+        const a=(left+x)&1,b=(top+y)&1;
+        mask[start+x]=n===17?a&b:n===18?a===b:a===b||a;
+      }else mask[start+x]=(quadrants[n-22]>>((x>=midX?1:0)+(y>=midY?2:0)))&1;
+    }
+  }
+  return mask;
+}
+
 // Integrate each source dot over the destination pixel for fractional cells.
 // Only an explicitly mismatched grid needs this softer, non-period path.
 function coverage(rows,fw,w,h){
@@ -62,6 +139,7 @@ function blend(a,b,t){
 export class Frame {
   constructor(v,monaco,theme){
     this.v=v;
+    this.graphics=!!v.graphics;
     this.font=matrix(v.model,monaco);
     if(v.id==='wide')this.font.width=9;
     this.x=bounds(v,'x');this.y=bounds(v,'y');
@@ -103,13 +181,25 @@ export class Frame {
     const code=text?.codePointAt(0)??32;
     const fw=font.width*span;
     let rows=text?.length===1?font.glyphs?.[code]:null;
-    if(!rows&&text&&text!==' ')rows=missing(text,fw,this.mac?12:10);
-    const high=rows?.length??1;
     const w=right-left,h=bottom-top;
+    let dots;
+    if(this.graphics&&code>=0x2500&&code<=0x259f&&text.length===1){
+      // A selected full block has no background pixels to highlight.
+      if(selected&&!this.mac&&code===0x2588)fg=this.selection;
+      const phase=code>=0x2591&&code<=0x2593?(left&1)+2*(top&1):0;
+      const key='dots/'+code+'/'+w+'/'+h+'/'+phase;
+      dots=this.masks.get(key);
+      if(!dots){
+        dots=code<0x2580?box(code-0x2500,w,h):block(code-0x2580,w,h,left,top);
+        if(this.masks.size>=1024)this.masks.clear();
+        this.masks.set(key,dots);
+      }
+    }else if(!rows&&text&&text!==' ')rows=missing(text,fw,this.mac?12:10);
+    const high=rows?.length??1;
     const gh=this.mac&&h>=13?Math.round(h*12/13):h;
     const ink=rgba(fg),field=rgba(bg);
     let mask;
-    if(rows&&!mono&&(w%fw||gh%high)){
+    if(!dots&&rows&&!mono&&(w%fw||gh%high)){
       const key=w+'/'+gh+'/'+span+'/'+text;
       mask=this.masks.get(key);
       if(!mask){
@@ -123,7 +213,7 @@ export class Frame {
       const start=(j+top)*this.stride;
       for(let i=0;i<w;i++){
         const bit=fw-1-Math.floor((i+.5)*fw/w);
-        const on=(row>>bit)&1,px=left+i;
+        const on=dots?row===-1||dots[j*w+i]:(row>>bit)&1,px=left+i;
         if(mono){
           if(on?fg!==this.bg:bg!==this.bg)this.bytes[start+(px>>3)]|=128>>(px&7);
         }else if(mask&&row!==-1){

@@ -41,8 +41,9 @@ class Proofs {
     return this.pending;
   }
   sample(v,color,shot,{col,row},shift){
+    v.graphics=document.getElementById('graphics').checked;
     const theme=this.theme(v.model,color);
-    const key=[v.model,v.id,v.cols,v.rows,color,shift].join('/');
+    const key=[v.model,v.id,v.cols,v.rows,v.graphics,color,shift].join('/');
     const input=shot||$('sample').value.trim()||'$ git diff';
     if(input!==this.input){this.frames.clear();this.input=input;}
     let entry=this.frames.get(key);

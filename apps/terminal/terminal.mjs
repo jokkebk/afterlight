@@ -26,13 +26,20 @@ function notice(message){
 
 // The controls float above the stage. Revealing them never resizes the PTY.
 let timer,pinned=false,interval;
-const quality=$('quality');
+const quality=$('quality'),graphics=$('graphics');
+try{graphics.checked=localStorage.getItem('afterlight.graphics')!=='off';}catch{}
+graphics.onchange=()=>{
+  try{localStorage.setItem('afterlight.graphics',graphics.checked?'on':'off');}catch{}
+  activeVideo={...activeVideo,graphics:graphics.checked};
+  crt.layout();term.focus();
+};
 const videoKey=id=>'afterlight.video.'+id;
 let activeVideo,gridPolicy;
 const model=(id=monitor.value)=>id===activeVideo.model?activeVideo:video(id);
 function choose(mode,grid){
   const model=monitor.value;
   activeVideo=layoutVideo({model,mode,grid},innerWidth,document.querySelector('.viewport').clientHeight);
+  activeVideo.graphics=graphics.checked;
   gridPolicy=grid==='fit'?'fit':activeVideo.grid;
 }
 function selectVideo(id,requested){

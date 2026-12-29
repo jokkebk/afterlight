@@ -44,6 +44,10 @@ The CPU assembles changed terminal rows from [character matrices](../../lib/crt/
 
 Bloom follows the same active raster as the beam. On the IBM and other cabinets with a visible margin, the picture spans 90.6% of the glass on each axis. The blur includes a black border so that light fades into the margin. Grille pitch and reflections stay fixed to the glass.
 
+### Terminal line graphics
+
+Under **▾ beside the views → Connect lines and blocks**, choose how to render box drawing and block elements (U+2500–U+259F). With this on, Afterlight draws them directly into each cell on the selected machine’s signal grid. The Mac uses the full height including the leading. The beam, phosphor, bloom and glass still apply. Dense custom grids can merge strokes and round fractional blocks. This is a modern extension, enabled by default. Switch it off for the original system-font fallback. The preference is remembered locally and applies to Themes previews in this window. It does not change the PTY, selected text or Direct Text.
+
 ## Themes
 
 **Themes** or **⇧⌘P** opens one gallery. **Current** shows the picture on entry. **Machine default** previews the cabinet’s starting colour and optics at the current text size. Seven editable starters follow on a fresh install. Click a preview to inspect it. Try any of the five letter samples to change just its colour. **Colour** preserves terminal colours where the simulated hardware supports them.

@@ -441,6 +441,47 @@ export async function pictureChecks(page){
   await dial.click({modifiers:['Shift']});assert.equal(await selected(),'clean');
   await page.locator('#explore').dispatchEvent('wheel',{deltaY:-10});
   assert.equal(await selected(),'worn');
+  // Keep the actual xterm text selectable while the rendered glyphs change.
+  await page.evaluate(async()=>{
+    const {term}=await import('./terminal.mjs');
+    const toggle=document.querySelector('#graphics'),canvas=document.querySelector('#screen');
+    const gl=canvas.getContext('webgl2'),original=gl.texSubImage2D;
+    const frame=()=>new Promise(requestAnimationFrame);
+    const write=s=>new Promise(r=>term.write(s,r));
+    let bytes;
+    const {cols,rows}=term;
+    const line='╭───┬──╮ █▓▒░  äö';
+    gl.texSubImage2D=function(...args){
+      const [,,,,w,h,,,pixels]=args;
+      if(w===800&&h===264&&pixels instanceof Uint8Array)bytes=pixels.slice();
+      return original.apply(this,args);
+    };
+    try{
+      if(!toggle.checked)throw Error('Missing default line graphics');
+      await write('\x1b[?1049h\x1b[2J\x1b[H'+line+'\r\n│   │  │\r\n╰───┴──╯');
+      await frame();await frame();
+      term.select(0,0,line.length);
+      await frame();await frame();
+      if(term.getSelection()!==line)throw Error('Changed Unicode selection');
+      term.clearSelection();await frame();await frame();
+      const change=async()=>{
+        bytes=null;toggle.click();await frame();await frame();
+        if(!bytes||term.cols!==cols||term.rows!==rows)throw Error('Expected repaint without resize');
+        return bytes;
+      };
+      const fallback=await change(),connected=await change();
+      if(!fallback.some((b,i)=>b!==connected[i]))throw Error('No change in rendered lines');
+      const repeat=await change();
+      if(!fallback.every((b,i)=>b===repeat[i]))throw Error('Font fallback not restored');
+      await change();
+      if(term.buffer.active.getLine(0).translateToString(true)!==line)throw Error('Buffer changed');
+    }finally{
+      gl.texSubImage2D=original;
+      if(!toggle.checked)toggle.click();
+      await write('\x1b[?1049l');
+    }
+  });
+  console.log('Line graphics, fallback, selection and unchanged terminal geometry passed');
   await page.evaluate(textDamage);
   console.log('Animated row uploads, background output and visibility passed');
   await pick('snow');

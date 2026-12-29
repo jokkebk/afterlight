@@ -28,7 +28,7 @@ export class Source {
   }
   setup(v,theme,prepared){
     const old=this.frame?.v,mono=this.frame?.mono;
-    if(old&&old.model===v.model&&old.id===v.id&&old.cols===v.cols&&old.rows===v.rows&&
+    if(old&&old.model===v.model&&old.id===v.id&&old.cols===v.cols&&old.rows===v.rows&&old.graphics===v.graphics&&
         this.theme===theme.background&&(!prepared||prepared===this.frame))return false;
     this.theme=theme.background;
     this.frame=prepared??new Frame(v,this.monaco,theme);

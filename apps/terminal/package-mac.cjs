@@ -40,6 +40,8 @@ function brand(folder,old,id){
   fs.renameSync(join(folder,'Contents/MacOS',old),join(folder,'Contents/MacOS',title));
   if(folder===bundle){
     set('CFBundleIconFile','Afterlight.icns');
+    // macOS attributes ssh and other child processes' LAN access to the app.
+    set('NSLocalNetworkUsageDescription','Commands you run in Afterlight, such as ssh, can connect to devices on your local network.');
     run('/usr/bin/plutil','-remove','ElectronAsarIntegrity',plist);
   }else{
     const renamed=join(dirname(folder),title+'.app');

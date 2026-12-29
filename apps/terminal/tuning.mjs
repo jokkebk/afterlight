@@ -40,9 +40,9 @@ export function tuning(term,change){
     catch{console.warn('Unable to persist the current theme');}
     sync();
   }
-  function apply(state){
+  function apply(state,persist=true){
     color=state.color;choice=settings(state.choice);
-    refresh();store();
+    refresh();if(persist)store();else sync();
   }
   window.addEventListener('storage',e=>{if(e.key===library)refresh();});
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);

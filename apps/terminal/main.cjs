@@ -2,11 +2,23 @@ const {app,BrowserWindow,clipboard,ClipboardItem,dialog,ipcMain,Menu,protocol,sc
 const fs=require('node:fs');
 const path=require('node:path');
 const os=require('node:os');
+const {randomUUID}=require('node:crypto');
 const {Session,asset,page}=require('./host.cjs');
 
 app.setName('Afterlight');
 protocol.registerSchemesAsPrivileged([{scheme:'afterlight',privileges:{standard:true,secure:true,supportFetchAPI:true}}]);
 const contexts=new Map();
+let windowSerial=0;
+const cabinetNames={'terminal-74':'Terminal 74','aster-73':'Aster 73','ibm-5153':'IBM 5153',
+  'commodore-1702':'Commodore 1702','adm-3a':'Lear Siegler ADM-3A','dec-vt100':'DEC VT100','mac-128k':'Macintosh 128K'};
+function sessionSnapshot(){
+  return [...contexts.values()].filter(s=>!s.win.isDestroyed()&&!s.closing&&s.overview)
+    .map(s=>({id:s.id,label:(s.startup?.label||cabinetNames[s.overview.model])+' · '+s.id,...s.overview}));
+}
+function sessionsChanged(){
+  const snapshot=sessionSnapshot();
+  for(const s of contexts.values())if(s.watching&&!s.win.isDestroyed())s.win.webContents.send('sessions-changed',snapshot);
+}
 const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.wav':'audio/wav'};
 const csp="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 async function serve(request){
@@ -25,7 +37,38 @@ function context(event){
 }
 ipcMain.handle('info',event=>{
   const state=context(event);
-  if(state)return {cwd:state.cwd,monaco:require('./monaco.cjs'),screenReader:app.isAccessibilitySupportEnabled()};
+  if(state)return {cwd:state.cwd,monaco:require('./monaco.cjs'),screenReader:app.isAccessibilitySupportEnabled(),startup:state.startup};
+});
+// Renderers publish display metadata only. PTYs stay owned by their window.
+ipcMain.on('sessions-publish',(event,overview)=>{
+  const state=context(event);
+  if(!state||!overview||!Object.hasOwn(cabinetNames,overview.model)||!Array.isArray(overview.tabs))return;
+  const tabs=[];
+  for(const item of overview.tabs.slice(0,200)){
+    const shell=state.sessions.get(item.key);
+    if(!shell||item.serial!==shell.serial||typeof item.title!=='string'||
+       !['starting','live','exited'].includes(item.mode))continue;
+    tabs.push({key:item.key,serial:item.serial,title:item.title.slice(0,120),mode:item.mode,
+      active:item.active===true,unread:item.unread===true,attention:item.attention===true});
+  }
+  const next={model:overview.model,tabs};
+  if(JSON.stringify(next)===JSON.stringify(state.overview))return;
+  state.overview=next;sessionsChanged();
+});
+ipcMain.handle('sessions-watch',(event,watch)=>{
+  const state=context(event);
+  if(!state||typeof watch!=='boolean')return [];
+  state.watching=watch;return watch?sessionSnapshot():[];
+});
+ipcMain.handle('sessions-focus',(event,id,key,serial)=>{
+  if(!context(event)||!Number.isSafeInteger(id)||!Number.isSafeInteger(key)||!Number.isSafeInteger(serial))return false;
+  const target=[...contexts.values()].find(s=>s.id===id);
+  const shell=target?.sessions.get(key);
+  if(!target||target.closing||target.win.isDestroyed()||!shell||shell.serial!==serial)return false;
+  target.win.webContents.send('terminal',{kind:'focus-session',tab:key,id:serial});
+  if(target.win.isMinimized())target.win.restore();
+  target.win.show();target.win.focus();
+  return true;
 });
 // Requested once a second only while the settings popover is visible.
 ipcMain.handle('usage',event=>{
@@ -68,6 +111,70 @@ async function openFolder(state){
   }finally{state.busy=false;}
 }
 ipcMain.handle('folder',event=>openFolder(context(event)));
+// Private labels and folders live beside, never inside, the portable record.
+const libraryPath=()=>path.join(app.getPath('userData'),'saved-machines.json');
+async function readMachines(){
+  const {machine}=await import('./machine.mjs');
+  let records;
+  try{records=JSON.parse(await fs.promises.readFile(libraryPath(),'utf8'));}
+  catch(error){if(error.code==='ENOENT')return [];throw error;}
+  if(!Array.isArray(records))throw Error('Invalid machine library');
+  return records.map(item=>{
+    if(typeof item.id!=='string'||typeof item.label!=='string'||!item.label.trim()||
+       (item.cwd!==null&&typeof item.cwd!=='string')||item.picture?.version!==1)throw Error('Invalid machine');
+    return {id:item.id,label:item.label,cwd:item.cwd,picture:machine(item.picture)};
+  });
+}
+let libraryQueue=Promise.resolve();
+function libraryTask(action){
+  const next=libraryQueue.then(action);
+  libraryQueue=next.catch(()=>{});
+  return next;
+}
+async function writeMachines(records){
+  const file=libraryPath(),tmp=file+'.'+randomUUID()+'.tmp';
+  try{await fs.promises.writeFile(tmp,JSON.stringify(records,null,2),{mode:0o600});await fs.promises.rename(tmp,file);}
+  finally{await fs.promises.rm(tmp,{force:true});}
+}
+ipcMain.handle('machines-list',event=>context(event)?libraryTask(readMachines):[]);
+ipcMain.handle('machines-save',(event,label,includeFolder,picture)=>{
+  const state=context(event);
+  if(!state||typeof label!=='string'||!label.trim()||label.trim().length>80||typeof includeFolder!=='boolean')return false;
+  return libraryTask(async()=>{
+    const {machine}=await import('./machine.mjs');
+    const records=await readMachines();
+    records.push({id:randomUUID(),label:label.trim(),cwd:includeFolder?state.cwd:null,picture:machine(picture)});
+    await writeMachines(records);return true;
+  });
+});
+ipcMain.handle('machines-delete',(event,id)=>{
+  if(!context(event)||typeof id!=='string')return false;
+  return libraryTask(async()=>{const records=await readMachines();
+    const next=records.filter(item=>item.id!==id);
+    if(next.length===records.length)return false;
+    await writeMachines(next);return true;});
+});
+ipcMain.handle('machines-open',async(event,id)=>{
+  const state=context(event);
+  if(!state||state.busy||typeof id!=='string')return false;
+  state.busy=true;
+  try{
+    const item=(await libraryTask(readMachines)).find(x=>x.id===id);
+    if(!item||state.win.isDestroyed())return false;
+    let cwd=item.cwd??os.homedir();
+    try{if(!(await fs.promises.stat(cwd)).isDirectory())throw Error();}
+    catch{
+      const answer=await dialog.showMessageBox(state.win,{type:'warning',message:'Starting folder is unavailable',
+        detail:cwd,buttons:['Cancel','Choose folder…'],defaultId:0,cancelId:0});
+      if(answer.response!==1||state.win.isDestroyed())return false;
+      const selected=await dialog.showOpenDialog(state.win,{title:'Choose a starting folder',properties:['openDirectory']});
+      if(selected.canceled||selected.filePaths.length!==1||state.win.isDestroyed())return false;
+      cwd=selected.filePaths[0];
+      try{if(!(await fs.promises.stat(cwd)).isDirectory())return false;}catch{return false;}
+    }
+    openWindow(cwd,item);return true;
+  }finally{state.busy=false;}
+});
 // A tab number is local to this window. A separate serial inside Session
 // protects a restarted shell from delayed writes and acknowledgements.
 ipcMain.handle('start',(event,tab,cols,rows)=>{
@@ -129,14 +236,15 @@ async function confirmEnd(state,action,tab){
     }
   }finally{state.busy=false;}
 }
-function openWindow(cwd){
+function openWindow(cwd,startup=null){
   const {width,height}=screen.getPrimaryDisplay().workAreaSize;
-  const win=new BrowserWindow({title:'Afterlight',width:Math.min(1480,width),height:Math.min(1080,height),
+  const win=new BrowserWindow({title:startup?'Afterlight — '+startup.label:'Afterlight',width:Math.min(1480,width),height:Math.min(1080,height),
     minWidth:800,minHeight:580,backgroundColor:'#101411',show:false,
     webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,
       nodeIntegration:false,webviewTag:false,spellcheck:false,devTools:false}});
   const web=win.webContents;
-  const state={win,cwd,sessions:new Map()};
+  const state={win,cwd,startup,id:++windowSerial,sessions:new Map()};
+  if(startup)win.on('page-title-updated',event=>event.preventDefault());
   contexts.set(web,state);
   web.setWindowOpenHandler(()=>({action:'deny'}));
   web.on('will-navigate',e=>e.preventDefault());
@@ -145,7 +253,7 @@ function openWindow(cwd){
   win.on('close',e=>{
     if(live(state).length){e.preventDefault();confirmEnd(state,'window');}
   });
-  win.once('closed',()=>{contexts.delete(web);for(const shell of live(state))shell.stop();});
+  win.once('closed',()=>{contexts.delete(web);for(const shell of live(state))shell.stop();sessionsChanged();});
   win.on('enter-full-screen',()=>web.send('terminal',{kind:'fullscreen'}));
   win.once('ready-to-show',()=>win.show());
   win.loadURL(page);
@@ -178,6 +286,7 @@ app.whenReady().then(()=>{
     {label:'Session',submenu:[
       command('New tab','CmdOrCtrl+T','new-tab'),command('Close tab','CmdOrCtrl+W','close-tab'),
       command('Previous tab','CmdOrCtrl+Shift+[','previous-tab'),command('Next tab','CmdOrCtrl+Shift+]','next-tab'),
+      command('All sessions…','CmdOrCtrl+Shift+K','all-sessions'),
       {type:'separator'},{label:'New window',accelerator:'CmdOrCtrl+N',click:create},
       {label:'New window in folder…',accelerator:'CmdOrCtrl+O',click:()=>openFolder(current())},
       {label:'Close window',accelerator:'CmdOrCtrl+Shift+W',click:()=>current()?.win.close()}]},

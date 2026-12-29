@@ -149,7 +149,7 @@ window.addEventListener('pointerdown',e=>{
   if(!deck.contains(e.target))hide();
 },true);
 window.addEventListener('keydown',e=>{
-  if($('explorer').open)return;
+  if($('explorer').open||$('machine-dialog').open||$('sessions-dialog').open)return;
   if(e.metaKey&&e.shiftKey&&e.code==='KeyE'){
     e.preventDefault();openThemes('discover');return;
   }
@@ -223,6 +223,7 @@ function status(s,mode,text){
   s.wrap.classList.toggle('exited',mode==='exited');
   s.label.textContent=mode==='exited'?'Exited':s.title||'Shell';
   s.button.title=s.title||info.cwd;
+  publishSessions();
   if(s!==tab)return;
   $('status').textContent=text;
   $('end').disabled=mode!=='live'&&mode!=='exited';
@@ -236,6 +237,7 @@ function activate(s){
     if(crt){clearModifiers();crt.attach(term);fit();}
     status(s,s.mode,s.text);
   }
+  s.unread=false;s.attention=false;publishSessions();
   s.button.scrollIntoView({block:'nearest',inline:'nearest'});
   term.focus();show();
 }
@@ -256,7 +258,7 @@ async function launch(s){
 }
 function newTab(){
   const t=new Terminal({
-  cols:term?.cols??80,rows:term?.rows??24,scrollback:5000,allowProposedApi:true,logLevel:'off',
+  cols:term?.cols??model().cols,rows:term?.rows??model().rows,scrollback:5000,allowProposedApi:true,logLevel:'off',
   fontFamily:'Menlo, monospace',fontSize:18,fontWeight:500,minimumContrastRatio:4.5,
   cursorBlink:false,macOptionIsMeta:false,linkHandler:{activate(){}},
   theme:{background:'#030805',foreground:'#e7f6e8',cursor:'#aaffba',cursorAccent:'#041308',
@@ -285,6 +287,7 @@ function newTab(){
   mount.append(pane);t.open(pane);
   t.onResize(({cols,rows})=>{if(s.mode==='live')desktop.resize(s.key,s.id,cols,rows);});
   t.onTitleChange(title=>{s.title=title.slice(0,120);status(s,s.mode,s.text);});
+  t.onBell(()=>{if(s!==tab||!document.hasFocus()){s.attention=true;publishSessions();}});
   t.onBinary(data=>{if(s.mode==='live')desktop.input(s.key,s.id,data,true);});
   t.onData(data=>{
     if(s.mode!=='live')return;
@@ -320,6 +323,12 @@ desktop.listen(message=>{
     case 'close-tab':desktop.close(tab.key);return;
     case 'next-tab':cycle(1);return;
     case 'previous-tab':cycle(-1);return;
+    case 'all-sessions':openSessions();return;
+    case 'focus-session':{
+      const target=shells.get(message.tab);
+      if(target&&target.id===message.id)activate(target);
+      return;
+    }
   }
   const s=shells.get(message.tab);
   if(!s)return;
@@ -327,12 +336,13 @@ desktop.listen(message=>{
   if(message.kind==='removed'){
     if(tab===s)cycle(shells.size>1&&s.key===[...shells.keys()][0]?1:-1);
     shells.delete(s.key);
-    t.dispose();s.pane.remove();s.wrap.remove();term.focus();
+    t.dispose();s.pane.remove();s.wrap.remove();publishSessions();term.focus();
   }else if(message.kind==='started'){
     s.id=message.id;
     status(s,'live','Shell');
     desktop.resize(s.key,s.id,t.cols,t.rows);
   }else if(message.id===s.id&&message.kind==='data'){
+    if((s!==tab||!document.hasFocus())&&!s.unread){s.unread=true;publishSessions();}
     t.write(message.data,()=>desktop.consumed(s.key,message.id,message.data.length));
   }else if(message.id===s.id&&message.kind==='exited'){
     s.mode='draining';
@@ -380,6 +390,11 @@ function sendKey(name,light,symbol){
 }
 
 info=await desktop.info();
+if(info.startup){
+  monitor.value=info.startup.picture.model;
+  graphics.checked=info.startup.picture.graphics;
+  selectVideo(monitor.value,info.startup.picture);
+}
 await prepareFonts(info.monaco);
 $('folder').textContent=$('folder').title=info.cwd;
 $('open').disabled=browserDemo;
@@ -398,8 +413,8 @@ async function loadMachine(requested){
   selectVideo(monitor.value,requested);
   const m=await crt.load(monitor.value);
   if(m){
-    try{localStorage.setItem('afterlight.machine',m.id);}catch{}
-    rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;
+    if(!info.startup)try{localStorage.setItem('afterlight.machine',m.id);}catch{}
+    rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;publishSessions();
   }
 }
 const current=()=>({model:monitor.value,mode:activeVideo.id,grid:gridPolicy,...crt.tune.snapshot()});
@@ -417,7 +432,7 @@ async function apply(s,original){
 }
 const explore=explorer({crt,monaco:info.monaco,terminal:()=>term,focus:()=>term.focus(),current,apply});
 machineCards({crt,monaco:info.monaco,notice,focus:()=>term.focus(),
-  ready:()=>!broken&&!$('explore').disabled&&!$('explorer').open,
+  ready:()=>!broken&&!$('explore').disabled&&!document.querySelector('dialog[open]'),
   current:()=>({...current(),graphics:graphics.checked,view:document.body.dataset.view}),
   apply:async s=>{
     const original=current();
@@ -426,6 +441,114 @@ machineCards({crt,monaco:info.monaco,notice,focus:()=>term.focus(),
     if(!broken&&monitor.value===s.model)setView(s.view);
   }
 });
+// Local labels and folders never enter the portable PNG record.
+const machineDialog=$('machine-dialog'),machineList=$('machine-list');
+async function showMachines(saving){
+  if(browserDemo||broken||$('explore').disabled)return;
+  menu();hide();$('machine-error').textContent='';
+  $('machine-save-form').hidden=!saving;machineList.hidden=saving;
+  if(saving){$('machine-name').value='';$('machine-folder').checked=false;}
+  else{
+    machineList.replaceChildren();
+    try{
+      const items=await desktop.machinesList();
+      if(!items.length)machineList.textContent='No saved machines yet.';
+      for(const item of items){
+        const row=document.createElement('div'),open=document.createElement('button'),remove=document.createElement('button');
+        open.type=remove.type='button';open.textContent=item.label+' · '+item.picture.model;
+        remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+item.label);
+        open.onclick=async()=>{try{if(await desktop.machinesOpen(item.id))machineDialog.close();}
+          catch{$('machine-error').textContent='Could not open this machine.';}};
+        remove.onclick=async()=>{if(!confirm('Delete saved machine “'+item.label+'”?'))return;
+          try{await desktop.machinesDelete(item.id);machineDialog.close();await showMachines(false);}
+          catch{$('machine-error').textContent='Could not delete this machine.';}};
+        row.append(open,remove);machineList.append(row);
+      }
+    }catch{$('machine-error').textContent='Could not read the saved machines.';}
+  }
+  machineDialog.showModal();
+  (saving?$('machine-name'):(machineList.querySelector('button')??$('machine-cancel'))).focus();
+}
+$('save-machine').hidden=$('open-machine').hidden=browserDemo;
+$('save-machine').onclick=()=>showMachines(true);
+$('open-machine').onclick=()=>showMachines(false);
+$('machine-cancel').onclick=()=>machineDialog.close();
+machineDialog.addEventListener('close',()=>term.focus());
+$('machine-save-form').onsubmit=async event=>{
+  event.preventDefault();
+  const picture={...current(),graphics:graphics.checked,view:document.body.dataset.view==='clean'?previousCRT:document.body.dataset.view};
+  try{
+    if(await desktop.machinesSave($('machine-name').value,$('machine-folder').checked,picture))machineDialog.close();
+    else $('machine-error').textContent='Enter a name for this machine.';
+  }catch{$('machine-error').textContent='Could not save this machine.';}
+};
+// Only compact labels and state cross the window boundary; never terminal text.
+function publishSessions(){
+  if(browserDemo||!info||!desktop.sessionsPublish)return;
+  desktop.sessionsPublish({model:monitor.value,tabs:[...shells.values()].filter(s=>Number.isSafeInteger(s.id)).map(s=>({
+    key:s.key,serial:s.id,title:s.title||'',mode:s.mode==='exited'?'exited':s.mode==='live'?'live':'starting',
+    active:s===tab,unread:!!s.unread,attention:!!s.attention
+  }))});
+}
+window.addEventListener('focus',()=>{
+  if(tab&&(tab.unread||tab.attention)){tab.unread=false;tab.attention=false;publishSessions();}
+});
+const sessionsDialog=$('sessions-dialog'),sessionsList=$('sessions-list');
+let sessionsSnapshot=[];
+function renderSessions(){
+  const query=$('sessions-search').value.trim().toLocaleLowerCase();
+  const focused=document.activeElement?.dataset.session;
+  sessionsList.replaceChildren();
+  for(const group of sessionsSnapshot){
+    const tabs=group.tabs.filter(s=>(group.label+' '+group.model+' '+s.title+' tab '+s.key).toLocaleLowerCase().includes(query));
+    if(!tabs.length)continue;
+    const section=document.createElement('section'),heading=document.createElement('div'),image=document.createElement('img');
+    const label=document.createElement('strong');
+    section.className='session-group';heading.className='session-group-head';
+    image.alt='';image.src='../../lib/crt/cabinets/assets/'+group.model+'/room.png';
+    label.textContent=group.label;heading.append(image,label);section.append(heading);
+    for(const s of tabs){
+      const button=document.createElement('button'),name=document.createElement('span'),detail=document.createElement('span');
+      button.type='button';button.className='session-entry';
+      button.dataset.session=group.id+':'+s.key+':'+s.serial;
+      name.textContent='Tab '+String(s.key).padStart(2,'0');
+      detail.textContent=[s.title||'Shell',s.active?'Active':'',s.unread?'Unread output':'',s.attention?'Bell':'',s.mode==='exited'?'Exited':s.mode==='starting'?'Starting':''].filter(Boolean).join(' · ');
+      button.append(name,detail);button.onclick=async()=>{
+        const ok=await desktop.sessionsFocus(group.id,s.key,s.serial);
+        if(ok)sessionsDialog.close();
+        else $('sessions-error').textContent='That session is no longer available.';
+      };
+      section.append(button);
+    }
+    sessionsList.append(section);
+  }
+  if(!sessionsList.children.length)sessionsList.textContent='No matching sessions.';
+  if(focused)for(const button of sessionsList.querySelectorAll('button'))if(button.dataset.session===focused){button.focus();break;}
+}
+async function openSessions(){
+  if(browserDemo||sessionsDialog.open||machineDialog.open||$('explorer').open)return;
+  menu();hide();$('sessions-error').textContent='';$('sessions-search').value='';
+  sessionsDialog.showModal();$('sessions-search').focus();
+  try{sessionsSnapshot=await desktop.sessionsWatch(true);if(sessionsDialog.open)renderSessions();
+    else desktop.sessionsWatch(false);}
+  catch{$('sessions-error').textContent='Could not load sessions.';}
+}
+if(!browserDemo)desktop.sessionsListen(snapshot=>{sessionsSnapshot=snapshot;if(sessionsDialog.open)renderSessions();});
+$('all-sessions').hidden=browserDemo;
+$('all-sessions').onclick=openSessions;
+$('sessions-close').onclick=()=>sessionsDialog.close();
+$('sessions-search').oninput=renderSessions;
+$('sessions-plain').onchange=()=>sessionsDialog.classList.toggle('plain',$('sessions-plain').checked);
+sessionsDialog.addEventListener('keydown',event=>{
+  if(!['ArrowDown','ArrowUp'].includes(event.key))return;
+  const buttons=[...sessionsList.querySelectorAll('button')];
+  if(!buttons.length)return;
+  event.preventDefault();const index=buttons.indexOf(document.activeElement);
+  const next=index<0?(event.key==='ArrowDown'?0:buttons.length-1):
+    (index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;
+  buttons[next].focus();
+});
+sessionsDialog.addEventListener('close',()=>{desktop.sessionsWatch(false);term.focus();});
 function openThemes(kind){
   if(broken||$('explore').disabled||$('explorer').open)return;
   menu();hide();explore(kind);
@@ -436,7 +559,9 @@ window.addEventListener('pagehide',()=>{
   crt.dispose();
   for(const s of shells.values())s.term.dispose();
 },{once:true});
-monitor.onchange();
-setView('desk');
+await loadMachine(info.startup?.picture);
+if(info.startup&&!broken)crt.tune.apply(info.startup.picture,false);
+setView(info.startup?.picture.view??'desk');
+info.startup=null;
 show(3400);
 await launch(tab);

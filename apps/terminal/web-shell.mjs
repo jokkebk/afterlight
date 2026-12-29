@@ -44,6 +44,7 @@ const files = new Map([
 const reset = '\x1b[0m';
 const dirColor = '\x1b[36m';
 const controls = /[\x00-\x1f\x7f-\x9f]/;
+const commands = ['cat','cd','clear','exit','help','ls','pwd'];
 
 function resolvePath(cwd, name) {
   if (name === '~' || name.startsWith('~/')) name = home+name.slice(1);
@@ -84,6 +85,42 @@ export function createBrowserHost() {
     write(s,'\r'+esc+'2K'+dirColor+prompt(s)+reset+s.line+(back ? esc+back+'D' : ''));
   }
   const maxInput = s => Math.max(12,s.cols-prompt(s).length-1);
+  function complete(s) {
+    const prefix = s.line.slice(0,s.cursor).match(/\S*$/)[0];
+    if (/['"]/.test(prefix)) return;
+    const start = s.cursor-prefix.length;
+    const end = s.cursor+s.line.slice(s.cursor).match(/^\S*/)[0].length;
+    const [name] = words(s.line.slice(0,start));
+    let matches;
+    if(!name){
+      matches=commands.filter(command=>command.startsWith(prefix));
+    }else if(['cat','cd','ls'].includes(name)){
+      if(prefix==='~')matches=['~/'];
+      else{
+        const slash=prefix.lastIndexOf('/')+1, folder=prefix.slice(0,slash);
+        const {path}=resolvePath(s.cwd,folder||'.');
+        if(files.get(path)!==null)return;
+        matches=children(path)
+          .filter(child=>name!=='cd'||files.get(child)===null)
+          .map(child=>folder+basename(child)+(files.get(child)===null?'/':''))
+          .filter(choice=>choice.startsWith(prefix));
+      }
+    }else return;
+    if(!matches.length)return;
+
+    let filled=matches[0];
+    while(!matches.every(choice=>choice.startsWith(filled)))filled=filled.slice(0,-1);
+    if(matches.length>1&&filled===prefix){
+      write(s,'\r\n'+newline(matches.join('  ')));
+      return;
+    }
+    const suffix=matches.length===1&&!filled.endsWith('/')&&end===s.line.length?' ':'';
+    const replacement=filled+suffix;
+    const length=s.line.length-(end-start)+replacement.length;
+    if(length>maxInput(s))return;
+    s.line=s.line.slice(0,start)+replacement+s.line.slice(end);
+    s.cursor=start+replacement.length;
+  }
   function output(s, text) {
     if(text)write(s,newline(text));
   }
@@ -104,7 +141,7 @@ export function createBrowserHost() {
     write(s,'\r\n');
     if (!name) return paint(s);
     switch(name) {
-      case 'help': output(s,'ls [path]   cd [dir]   cat <file>\npwd        clear      exit\nUp/Down recalls commands. Try cat readme.txt.'); break;
+      case 'help': output(s,'ls [path]   cd [dir]   cat <file>\npwd        clear      exit\nTab completes commands and paths.\nUp/Down recalls commands. Try cat readme.txt.'); break;
       case 'pwd': output(s,s.cwd); break;
       case 'clear': write(s,esc+'2J'+esc+'H'); break;
       case 'exit': finish(s); return;
@@ -164,11 +201,12 @@ export function createBrowserHost() {
       if(binary || !s?.live || s.id!==id)return;
       const input=data.replaceAll('\x1b[200~','').replaceAll('\x1b[201~','').replaceAll('\r\n','\r');
       // CSI sequences such as mouse events and function keys are consumed whole.
-      const keys=input.match(/\x1b(?:\[[0-?]*[ -/]*[@-~]|O.|.)?|[\r\n\x03\x0c\x15\x08\x7f]|[^\x00-\x1f\x7f-\x9f]+/g)??[];
+      const keys=input.match(/\x1b(?:\[[0-?]*[ -/]*[@-~]|O.|.)?|[\r\n\t\x03\x0c\x15\x08\x7f]|[^\x00-\x1f\x7f-\x9f]+/g)??[];
       for (const key of keys){
         if(!s.live)break;
         if(key==='\r'||key==='\n'){command(s);continue;}
         switch(key){
+          case '\t': complete(s);break;
           case '\x1b[A': case '\x1b[B':
             s.index=Math.max(0,Math.min(s.history.length,s.index+(key.endsWith('A')?-1:1)));
             s.line=(s.history[s.index]??'').slice(0,maxInput(s));

@@ -143,7 +143,7 @@ The picture checks also measure bloom alignment on the final 960 × 720 image. T
 
 ## Browser demo
 
-[Try Afterlight in a browser](https://joonaspihlajamaa.com/share/afterlight/). It runs the same terminal UI, cabinet renderer, keyboards, and theme controls. The browser host interprets `help`, `ls`, `cd`, `cat`, `pwd`, `clear`, and `exit` against sample files in memory. It never starts a process or reads your filesystem. Each cabinet is loaded when selected. The browser uses its available fonts for the Macintosh desk.
+[Try Afterlight in a browser](https://joonaspihlajamaa.com/share/afterlight/). It runs the same terminal UI, cabinet renderer, keyboards, and theme controls. The browser host interprets `help`, `ls`, `cd`, `cat`, `pwd`, `clear`, and `exit` against sample files in memory. Press Tab to complete commands and paths. It never starts a process or reads your filesystem. Each cabinet is loaded when selected. The browser uses an [original bitmap fallback](../../lib/crt/cabinets/fonts/README.md) at the Macintosh’s native character pitch.
 
 Build the static site from this directory.
 

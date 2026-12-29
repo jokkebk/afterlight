@@ -42,3 +42,16 @@ test('editing, history and isolation behave like a small interactive terminal',a
   await host.start(1,80,24);
   assert.equal(send('ls\r',1,1),'');
 });
+
+test('Tab completes commands and paths within the virtual filesystem',async()=>{
+  const {send}=await shell();
+  assert.match(send('c\t'),/cat  cd  clear/);
+  assert.match(send('a\t'),/cat /);
+  assert.match(send('~\/demos\/p\t'),/pal\.txt  ~\/demos\/phosphors\.txt/);
+  assert.match(send('a\t'),/cat ~\/demos\/pal\.txt /);
+  assert.match(send('\r'),/PAL packs luminance/);
+  assert.match(send('cd d\t'),/cd demos\//);
+  assert.match(send('\r'),/~\/demos/);
+  assert.match(send('ls \/home\/g\t'),/ls \/home\/guest\//);
+  assert.doesNotMatch(send('\x15cd p\t'),/pal\.txt/);
+});

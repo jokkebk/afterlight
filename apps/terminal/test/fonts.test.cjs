@@ -42,6 +42,19 @@ test('installed Monaco strike includes the same ring on both Swedish forms of A'
     assert.notDeepEqual(accent('å'),accent('ä'));
   });
 
+test('the Macintosh fallback fits the original cell pitch and leaves a gap',async()=>{
+  const {matrix}=await import(source+'index.mjs');
+  const {width,glyphs}=matrix('mac-128k');
+  assert.equal(width,6);
+  assert.equal(Object.keys(glyphs).length,103);
+  assert.equal(new Set(Object.values(glyphs).map(rows=>rows.join())).size,103);
+  for(const rows of Object.values(glyphs)){
+    assert.equal(rows.length,12);
+    assert.ok(rows.every(row=>row>=0&&row<64&&!(row&1)));
+  }
+  if(monaco)assert.equal(matrix('mac-128k',monaco).glyphs,monaco);
+});
+
 test('each cabinet has a supported picture and phosphor',async()=>{
   const {machines,stops,colors}=await import('../signal.mjs');
   assert.equal(Object.keys(machines).length,7);

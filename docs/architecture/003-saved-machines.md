@@ -1,0 +1,41 @@
+# Saved machines and session navigation
+
+Design proposal, 29 December 2026. Portable picture settings and PNG exchange are implemented. The named machine library, session picker and physical controls below are proposals.
+
+## One machine per window, one live session per tab
+
+A **saved machine** is a named starting configuration. Its portable part is the versioned [machine record](../../apps/terminal/machine.mjs) already used for PNGs. A local record adds an opaque ID, user label, colour and optional starting directory. Store the directory on the desktop host. Snapshot the appearance by value so changing another theme never silently changes a saved machine. Permit two instances of a preset. Distinguish them by a window label, then a short ordinal if needed.
+
+A **live machine** is an existing window. Its tabs share cabinet, view and grid. Selecting another machine’s session raises its window and activates the tab. It never takes the PTY away from its owner or resizes it to fit a different machine. Opening a saved machine creates a new shell. Use separate verbs for **Focus**, **New tab** and **Open new window**. A saved machine does not restore processes, replay input or reopen agent accounts.
+
+Example flow: save a Commodore as Playroom, start two tabs, create a VT100 named Server and start a third. Click Server / Logs from Playroom. The existing VT100 comes forward and Logs has its previous scroll position. Open another Playroom from the library. It has a new shell at the correct size. Save no other tabs implicitly.
+
+## Proposed sequence
+
+1. **Save and launch.** Reuse the PNG settings normalizer with one local store. Keep the existing theme gallery for changing appearance in place. Add Save machine as… and Open saved machine… in Session. Pass the startup record in the existing desktop info response. Resolve layout and Fit window before the first PTY start. Currently the first tab may start at 80 × 24 and resize after the cabinet loads. Choose the grid before opening xterm, and guard against overwriting defaults while applying a saved machine. If a folder is missing, offer to choose a replacement or cancel. Test a 40-column login shell, a fitted window, duplicate names, missing directories, deleted themes and no implicit commands.
+2. **All Sessions.** Use the existing main-process contexts and sessions maps in [main.cjs](../../apps/terminal/main.cjs). Give each live window a nonpersistent ID. Use (window ID, tab key) for selection and the existing serial for stale session events. Keep per-tab display metadata in the owning window. Emit changes on rename, active tab change, unread transition, explicit attention, exit and removal. Publish a compact list on open and subscribe to changes only as needed. Check current ownership before focus. Handle a closed window, restarted shell and minimized window. No polling, duplicated buffers or new PTY service.
+3. **Local shelf.** Use exactly the same tab actions and indicators as All Sessions. Try the Commodore first. Build the first pass with static assets and ordinary accessible buttons inside a measured free rectangle above the keyboard. Hide the shelf if there is no room. Account for the ADM keypad, zoom, controls and resizing. Never resize the grid or steal terminal scrolling, selection or keyboard input. Validate on a laptop and external display with 1, 4 and 12 sessions. Add model-specific art only if the shelf earns its space.
+4. **Richer status only as needed.** First use the existing xterm bell, shell exit and unseen output transitions. Require an explicit integration to say Approval requested. Keep optional integration local. Avoid polling or searching shell content for phrases. Verify a busy log cannot clear or crowd out a pending request and an exited agent inside a live login shell does not appear as a closed tab.
+
+Design alternatives can proceed alongside performance testing. Implement in the order above. Each step is useful on its own.
+
+## Three presentations
+
+| Choice | Use | Cost |
+| --- | --- | --- |
+| Grouped switcher | One transient searchable list in every view. Group by window with machine silhouette, accent and counts. Keep user label and current terminal title separate. | Quickest for many sessions. Requires opening the list to see other desks. |
+| Desk objects plus switcher | Local cassette spines on the Commodore, a host line selector on the VT100, a disk box on the Mac. Pull the active item forward. Keep All Sessions accessible. | Best everyday fit when the sides are free. Requires a usable narrow fallback. |
+| Machine overview | One card per window with its tabs. Use a static machine picture or one on-demand preview. | Useful for identifying a machine visually. At larger counts users still need the list. Defer continuous previews. |
+
+**Recommendation.** Build the grouped switcher and add desk objects as an optional view. Try two to six exposed slots, a stable order and a final “+N more” handle. On keyboard navigation let arrows move the highlight and Enter focus the session. Escape returns without a focus change. Ctrl+Tab stays within one machine. Offer a single jump to the next alert across all windows. The drawings are design interpretations of accessories.
+
+Borrow the attention shortcut from [cmux](https://github.com/manaflow-ai/cmux#why-cmux), separate browsing from attaching as in [Claude Squad](https://github.com/smtg-ai/claude-squad#menu), and recognize the difference between explicit hook signals and inferred status documented by [Agent Deck](https://github.com/asheshgoplani/agent-deck#supported-harnesses).
+
+**What should a cassette tell you?** Print the stable name on its label. Let a narrow strip show program and event, with a second detail on focus such as last output time. A physical offset indicates selection, a blue notch marks unread output, an amber flag persists for an explicit bell or request, and a dim label with exit status indicates an ended shell. Keep text equivalents. Only a deliberate visit acknowledges unread output. A visit never answers an approval prompt. An optional row of ticks can count output bursts, updated on events. Never equate activity or silence with progress, completion or a request for input.
+
+## What to leave alone
+
+* Live rendering reuses one scratch cell and honors row ranges. Theme previews copy visible cells for isolation. Both already share Frame.cell. Combining the two into a general screen model would complicate these paths. Keep them separate. Move the private cursor query into one helper when changing cursor behavior.
+* The existing maps already own window and tab lifetimes. Add a plain settings record and a list projection. Defer a workspace controller, global PTY broker, process restoration and split panes. There is no need to change the Electron boundary to manage CLI-specific accounts.
+* Arcade can try CabinetRenderer.finish({}, processedTexture) followed by draw with its current external GPU. The texture must already have surface effects, live in the same context and remain valid through draw. Compare its 960 × 720 output, 4 × 3 means, tint and disposal against the current path before changing the library. Keep this independent of session work. A second public linear-light API is premature.
+* A later web-link format can use the same validated machine record as PNG. Keep directories, names, sessions, shell commands and arbitrary URLs outside the format. Plain PNG metadata survives exact file transfers. For services that re-encode images, a companion link or visible opt-in code is easier to recover than hidden pixel bits.

@@ -1,5 +1,6 @@
 import {matrix} from '../../lib/crt/cabinets/fonts/index.mjs';
 import {bounds} from './video.mjs';
+import {cursorVisible} from './cursor.mjs';
 
 const names='black red green yellow blue magenta cyan white brightBlack brightRed brightGreen brightYellow brightBlue brightMagenta brightCyan brightWhite'.split(' ');
 const ansi='2e3436 cc0000 4e9a06 c4a000 3465a4 75507b 06989a d3d7cf 555753 ef2929 8ae234 fce94f 729fcf ad7fa8 34e2e2 eeeeee'.split(' ');
@@ -230,9 +231,7 @@ export class Frame {
     if(this.mono)this.bytes.fill(0,first*this.stride,last*this.stride);
     else this.pixels.fill(rgba(this.bg),first*this.stride,last*this.stride);
     const cell=b.getNullCell();
-    // xterm 6 has no public query for DECTCEM. Keep its private flag isolated
-    // and default to an ordinary visible cursor if the API changes.
-    const visible=!term._core?.coreService?.isCursorHidden;
+    const visible=cursorVisible(term);
     for(let y=start;y<=end;y++){
       const index=b.viewportY+y,line=b.getLine(index);
       if(!line)continue;

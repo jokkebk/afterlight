@@ -1,4 +1,5 @@
 import {video} from './video.mjs';
+import {cursorVisible} from './cursor.mjs';
 import {project} from '../../lib/crt/cabinets/model.mjs';
 import {framing} from './camera.mjs';
 
@@ -12,7 +13,7 @@ export function capture(term){
   const {cols,rows}=term,b=term.buffer.active,top=b.viewportY;
   const lines=Array.from({length:rows},()=>[]);
   const cx=Math.min(cols-1,b.cursorX),cy=b.baseY+b.cursorY-top;
-  const showCursor=!term._core?.coreService?.isCursorHidden;
+  const showCursor=cursorVisible(term);
   let best=-Infinity,home=[cols/2,rows/2];
   for(let y=0;y<rows;y++){
     const line=b.getLine(top+y);

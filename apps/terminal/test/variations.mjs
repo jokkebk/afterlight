@@ -12,6 +12,33 @@ async function terminalPreview(page,ready,fingerprints){
     return [term.cols,term.rows,term.buffer.active.viewportY,term.getSelection(),
       document.querySelector('#screen').dataset.crop];
   });
+  // Exercise the real xterm flag in both readers, including partial updates.
+  const cursorChecks=await page.evaluate(async()=>{
+    const {term}=await import('./terminal.mjs');
+    const {capture}=await import('./preview.mjs');
+    const {cursorVisible}=await import('./cursor.mjs');
+    const {Frame}=await import('./frame.mjs');
+    const {video}=await import('./video.mjs');
+    const write=s=>new Promise(r=>term.write(s,r));
+    const frame=new Frame(video('mac-128k'),null,term.options.theme);
+    const cursor=shot=>shot.lines.flat().filter(c=>c.cursor).map(c=>c.x);
+    await write('\x1b[?1049h\x1b[2J\x1b[H\x1b[31mA\x1b[0m界\x1b[8mZ\x1b[0m\x1b[2;5H\x1b[?25h');
+    const shown=capture(term),before=JSON.stringify(shown.lines.map(row=>row.map(c=>[c.x,c.text,c.cursor])));
+    let live=[];const cell=frame.cell;frame.cell=function(...args){if(args[6])live.push([args[0],args[1]]);return cell.apply(this,args);};
+    frame.update(term);const shownLive=live.slice();
+    let selected=[];term.select(0,0,1);frame.cell=function(...args){if(args[5])selected.push([args[0],args[1]]);return cell.apply(this,args);};
+    frame.update(term);const selectionSnapshot=capture(term);term.clearSelection();
+    frame.cell=function(...args){if(args[6])live.push([args[0],args[1]]);return cell.apply(this,args);};
+    frame.update(term);
+    await write('\x1b[?25l');live=[];frame.update(term,{start:1,end:1});const hiddenLive=live;
+    const hidden=cursor(capture(term));
+    const partial=frame.bytes.slice();frame.update(term);const equal=partial.every((v,i)=>v===frame.bytes[i]);
+    await write('\x1b[?25h\x1b[3;7H');live=[];frame.update(term);const moved=live;
+    const isolated=before===JSON.stringify(shown.lines.map(row=>row.map(c=>[c.x,c.text,c.cursor])));
+    const result={shown:cursor(shown),shownLive,hidden,hiddenLive,moved,equal,isolated,selected,selectionCell:selectionSnapshot.lines[0][0].text,fallback:cursorVisible({})};
+    await write('\x1b[?1049l');return result;
+  });
+  assert.deepEqual(cursorChecks,{shown:[4],shownLive:[[4,1]],hidden:[],hiddenLive:[],moved:[[6,2]],equal:true,isolated:true,selected:[[0,0]],selectionCell:'A',fallback:true});
   // An agent-style TUI in xterm's real alternate screen, with a selection
   // outside the middle of the display. No external agent or shell command.
   const initial=await page.evaluate(async()=>{
@@ -143,9 +170,10 @@ async function terminalPreview(page,ready,fingerprints){
     const b=term.buffer.active,s=capture(term);
     const last=Array(term.cols).fill(' ');
     for(const c of s.lines.at(-1))last[c.x]=c.text;
-    return [b.baseY-b.viewportY,s.lines.length,last.join('').trimEnd(),rows.at(-6)];
+    return [b.baseY-b.viewportY,s.lines.length,last.join('').trimEnd(),rows.at(-6),s.lines.flat().filter(c=>c.cursor).length];
   });
   assert.deepEqual(scrolled.slice(0,3),[5,original[1],scrolled[3]]);
+  assert.equal(scrolled[4],0,'scrolled viewport does not show the off-screen cursor');
   const scrollStatus=await status();
   await page.click('#explore');await ready();await click('terminal');
   await page.keyboard.press('Escape');

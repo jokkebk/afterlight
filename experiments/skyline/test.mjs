@@ -1,6 +1,6 @@
 import {scan} from './read.mjs'
 import {createRequire} from 'node:module'
-import {unpack,pack} from './payload.mjs'
+import {unpack,pack} from '../../apps/terminal/skyline.mjs'
 import {machine,readCard} from '../../apps/terminal/machine.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'

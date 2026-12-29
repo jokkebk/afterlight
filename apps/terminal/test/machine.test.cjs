@@ -30,3 +30,49 @@ test('machine PNG rejects ordinary, truncated, corrupt and ambiguous settings',a
   for(const invalid of [{model:'__proto__'},{model:'../shell'},{mode:'9999x9999'},{grid:'2x2'},{view:'file:'},
       {color:'unknown'},{graphics:1},{choice:{stop:'something else'}}])assert.throws(()=>machine({...state,...invalid}));
 });
+
+const {pack,unpack,skyline,scanSkyline}=require('../skyline.mjs');
+const {imageInfo}=require('../card-image.mjs');
+const {controls}=require('../signal.mjs');
+test('Night Shift round trips all standard signals and optional custom fields',()=>{
+  for(const model in signals)for(const mode of modes(model)){
+    const info={...state,model,mode:mode.id,...factory(model)};
+    assert.deepEqual(unpack(pack(info)),machine(info));
+    assert.deepEqual(skyline(info),skyline({...info,folder:'PRIVATE',command:'PRIVATE',label:'PRIVATE'}));
+    assert.ok(skyline(info).every(line=>/^[ -~]+$/.test(line)&&line.length<=signals[model][2]));
+  }
+  for(const edits of [{},{snowHz:0,texture:0,period:3.1},Object.fromEntries(controls.map(c=>[c.id,c.max]))]){
+    const s={...state,mode:'2048x1200',grid:'300x120',graphics:false,view:'flat',choice:{
+      stop:'custom',previous:'clean',amount:0,motion:false,snowHz:60,custom:{base:'snow',amount:100,edits}
+    }};
+    assert.deepEqual(unpack(pack(s)),machine(s));
+  }
+});
+test('skyline corrects one bad window per block and rejects corrupt data',()=>{
+  const bits=pack(state);
+  assert.equal(bits.length,288);
+  for(let n=0;n<288;n++){
+    const damaged=bits.split('').map(Number);
+    damaged[n]^=1;
+    assert.deepEqual(unpack(damaged),machine(state));
+  }
+  const multiple=bits.split('').map(Number);
+  for(let i=0;i<12;i++)multiple[i]^=1;
+  assert.deepEqual(unpack(multiple),machine(state));
+  multiple[12]^=1;
+  assert.equal(unpack(multiple),null);
+  assert.equal(unpack(bits.slice(1)),null);
+  assert.equal(scanSkyline(new Uint8Array(1280*1006),1280,1006),null);
+});
+test('image boundary accepts stripped PNG and bounds encoded dimensions',async()=>{
+  assert.equal(imageInfo(png).metadata,null);
+  assert.deepEqual(imageInfo(await save(state)).metadata,machine(state));
+  const large=Buffer.from(png);
+  large.writeUInt32BE(4096,16);large.writeUInt32BE(4096,20);
+  assert.throws(()=>imageInfo(large));
+  const broken=await save(state);
+  broken[broken.indexOf('terminal-74')]^=1;
+  assert.throws(()=>imageInfo(broken));
+  for(const invalid of [Buffer.alloc(10),Buffer.alloc(65),Buffer.alloc(50,255),Buffer.from('ffd8ffca00010203'.repeat(7),'hex')])
+    assert.throws(()=>imageInfo(invalid));
+});

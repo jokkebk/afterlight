@@ -44,9 +44,9 @@ export function cardPNG(png,state){
 }
 
 export const maxCardBytes=16*1024*1024;
-// The image is never decoded or displayed on import. Read one bounded settings
+// Read a single bounded settings
 // record, ignore unrelated metadata and require the complete PNG envelope.
-export function readCard(bytes){
+export function readCard(bytes,{optional=false}={}){
   if(bytes.length>maxCardBytes||!header(bytes))throw Error('Expected PNG');
   const data=viewOf(bytes);
   let result,image=false;
@@ -62,7 +62,7 @@ export function readCard(bytes){
     }
     if(type===0x49444154&&len)image=true; // IDAT
     if(type===0x49454e44){
-      if(len===0&&image&&result&&end+4===bytes.length)return result;
+      if(len===0&&image&&(result||optional)&&end+4===bytes.length)return result??null;
       break;
     }
     i=end+4;

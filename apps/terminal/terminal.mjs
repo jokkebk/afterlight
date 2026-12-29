@@ -416,7 +416,7 @@ async function apply(s,original){
   if(document.body.dataset.view==='clean'&&(s.color!==original.color||s.choice!==original.choice))setView('focus');
 }
 const explore=explorer({crt,monaco:info.monaco,terminal:()=>term,focus:()=>term.focus(),current,apply});
-machineCards({crt,monaco:info.monaco,notice,
+machineCards({crt,monaco:info.monaco,notice,focus:()=>term.focus(),
   ready:()=>!broken&&!$('explore').disabled&&!$('explorer').open,
   current:()=>({...current(),graphics:graphics.checked,view:document.body.dataset.view}),
   apply:async s=>{

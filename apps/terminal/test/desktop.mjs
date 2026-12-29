@@ -76,6 +76,17 @@ try{
   renameSync(path,join(dir,'first.png'));
   const {readCard}=await import('../machine.mjs');
   assert.equal(readCard(first).model,'terminal-74');
+  // Exercise the real Electron ClipboardItem without changing the general clipboard.
+  await app.evaluate(({clipboard})=>{
+    clipboard.write=async items=>{
+      const blob=await items[0].getType('image/png');
+      globalThis.copiedMachine=Buffer.from(await blob.arrayBuffer());
+    };
+  });
+  await page.evaluate(()=>document.querySelector('#copy-card').click());
+  await page.waitForFunction(()=>!document.querySelector('#copy-card').disabled);
+  assert.match(await page.textContent('#card-status'),/Picture copied/);
+  assert.deepEqual(Buffer.from(await app.evaluate(()=>globalThis.copiedMachine.toString('base64')),'base64'),first);
   await page.evaluate(async()=>{
     const {term}=await import('./terminal.mjs');
     await new Promise(done=>term.write('\x1b[?1049hPRIVATE SCREEN',done));
@@ -90,18 +101,62 @@ try{
     el.value='commodore-1702';await el.onchange();
   });
   await page.waitForFunction(()=>document.body.dataset.front==='commodore-1702');
-  for(const accept of [false,true]){
-    await page.evaluate(({accept,b64})=>{
+  for(const [eventType,accept] of [['drop',false],['paste',false],['paste',true],['drop',true]]){
+    await page.evaluate(async({eventType,b64})=>{
       const transfer=new DataTransfer();
-      transfer.items.add(new File([Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0))],'sample.png',{type:'image/png'}));
-      window.confirm=()=>accept;
-      window.dispatchEvent(new DragEvent('drop',{dataTransfer:transfer}));
-    },{accept,b64:first.toString('base64')});
+      let blob=new Blob([Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0))],{type:'image/png'});
+      if(eventType==='paste'){
+        const bitmap=await createImageBitmap(blob);
+        const canvas=new OffscreenCanvas(bitmap.width,bitmap.height);
+        canvas.getContext('2d').drawImage(bitmap,0,0);
+        bitmap.close();
+        blob=await canvas.convertToBlob();
+      }
+      transfer.items.add(new File([blob],'sample.png',{type:blob.type}));
+      if(eventType==='paste'){
+        const el=document.querySelector('textarea');
+        el.focus();
+        let received=false;
+        el.addEventListener('paste',()=>received=true,{once:true});
+        const event=new ClipboardEvent('paste',{clipboardData:transfer,bubbles:true,cancelable:true});
+        el.dispatchEvent(event);
+        if(!received||event.defaultPrevented)throw Error('Paste intercepted');
+      }
+      else window.dispatchEvent(new DragEvent('drop',{dataTransfer:transfer}));
+    },{eventType,b64:first.toString('base64')});
+    await page.waitForSelector('#card-offer');
+    assert.match(await page.textContent('#card-machine'),/Terminal 74/);
+    if(eventType==='paste')assert.equal(await page.evaluate(()=>document.activeElement.tagName),'TEXTAREA');
+    await page.click(accept?'#card-apply':'#card-keep');
     await page.waitForFunction(()=>!document.querySelector('#open-card').disabled);
+    assert.equal(await page.isVisible('#card-offer'),false);
     assert.equal(await page.getAttribute('body','data-front'),accept?'terminal-74':'commodore-1702');
   }
-  await page.evaluate(()=>{delete window.confirm;});
-  console.log('Machine PNG export, sample isolation, cancel and drop passed');
+  const normal=await page.evaluate(async()=>{
+    const data=new DataTransfer(),el=document.querySelector('textarea');
+    const canvas=new OffscreenCanvas(400,360);
+    canvas.getContext('2d').fillRect(0,0,400,360);
+    data.items.add(new File([await canvas.convertToBlob()],'screenshot.png',{type:'image/png'}));
+    let received=false;
+    el.addEventListener('paste',()=>received=true,{once:true});
+    const event=new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true});
+    el.dispatchEvent(event);
+    return {received,cancelled:event.defaultPrevented};
+  });
+  assert.deepEqual(normal,{received:true,cancelled:false});
+  await page.waitForFunction(()=>!document.querySelector('#open-card').disabled);
+  assert.equal(await page.isVisible('#card-offer'),false);
+  assert.equal(await page.isVisible('#notice'),false);
+  // A raw-mode shell application must receive Ctrl+V (SYN, 0x16).
+  await command('stty raw -echo; printf "RAW-%s" ready; code=$(dd bs=1 count=1 2>/dev/null | od -An -tu1); stty sane; printf "CTRL-%s\\n" "$code"');
+  await shown('RAW-ready');
+  await page.keyboard.press('Control+v');
+  await page.waitForFunction(async()=>{
+    const {term}=await import('./terminal.mjs'),b=term.buffer.active;
+    return Array.from({length:term.rows},(_,i)=>b.getLine(b.viewportY+i)?.translateToString(true)).some(line=>/CTRL-\s*22/.test(line));
+  });
+  await prompt();
+  console.log('Machine copy, paste, isolation, cancel, drop, ordinary image paste and raw Ctrl+V passed');
   const original=await page.textContent('#size');
   await page.mouse.move(360,285);
   await page.keyboard.press('k');await page.keyboard.press('Control+u');

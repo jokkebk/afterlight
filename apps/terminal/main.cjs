@@ -1,4 +1,4 @@
-const {app,BrowserWindow,dialog,ipcMain,Menu,protocol,screen,session}=require('electron');
+const {app,BrowserWindow,clipboard,ClipboardItem,dialog,ipcMain,Menu,protocol,screen,session}=require('electron');
 const fs=require('node:fs');
 const path=require('node:path');
 const os=require('node:os');
@@ -32,11 +32,20 @@ ipcMain.handle('usage',event=>{
   if(!context(event))return;
   return app.getAppMetrics().reduce((sum,m)=>sum+m.cpu.cumulativeCPUUsage,0);
 });
+function cardBytes(bytes){
+  return bytes instanceof Uint8Array&&bytes.length<=16*1024*1024&&
+    Buffer.from(bytes.subarray(0,8)).equals(Buffer.from('89504e470d0a1a0a','hex'));
+}
+// No general clipboard read permission. Pasting uses the user's paste event.
+ipcMain.handle('copy-card',async(event,bytes)=>{
+  const state=context(event);
+  if(!state||state.closing||!cardBytes(bytes))throw Error('Invalid machine picture');
+  await clipboard.write([new ClipboardItem({'image/png':new Blob([bytes],{type:'image/png'})})]);
+});
 // Only the native dialog supplies a destination. Other downloads stay blocked.
 ipcMain.handle('save-card',async(event,bytes)=>{
   const state=context(event);
-  if(!state||state.busy||state.closing||!(bytes instanceof Uint8Array)||
-      bytes.length>16*1024*1024||!Buffer.from(bytes.subarray(0,8)).equals(Buffer.from('89504e470d0a1a0a','hex')))return;
+  if(!state||state.busy||state.closing||!cardBytes(bytes))return;
   state.busy=true;
   try{
     const {canceled,filePath}=await dialog.showSaveDialog(state.win,{

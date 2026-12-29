@@ -132,7 +132,7 @@ body:is([data-view=focus],[data-view=flat],[data-view=clean]) #dials{display:non
 [data-front=aster-73] .added:before{right:auto;left:103%;font-size:.65cqw;color:#312e23}
 
 
-#options{width:326px;max-height:calc(100dvh - 82px);overflow:auto;overscroll-behavior:contain}
+#options{width:min(326px,100vw - 20px);max-height:calc(100dvh - var(--web-panel-top,68px) - 14px);overflow:auto;overscroll-behavior:contain}
 #options .glass-zoom{display:flex;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20;font-size:12px}
 #options .glass-zoom input{flex:1;min-width:40px;accent-color:var(--accent)}
 #options .glass-zoom button{width:auto;margin:0;padding:5px 8px}
@@ -153,3 +153,18 @@ body[data-view=clean] #deck :is(#clean svg,.glass-zoom,.zoom-hint,.render-qualit
 [data-color=paper] i{color:#20201c;background:#d7d6cf;text-shadow:none}
 #deck select,#explorer select{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#cbccbd 50%),linear-gradient(135deg,#cbccbd 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-repeat:no-repeat}
 #deck #monitor{padding-right:28px}
+
+.card-tools{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20}
+#options .card-tools p{margin:5px 0;color:#ced0c1;line-height:1.4;font-size:12px}
+.card-actions{display:flex;gap:6px}
+#options .card-tools button{justify-content:center;white-space:nowrap}
+#options #card-status{color:var(--accent)}
+#card-offer{position:fixed;z-index:12;right:12px;bottom:16px;width:min(342px,100vw - 24px);
+  color:#eeeede;background:#21251f;border:1px solid #676756;border-radius:12px;
+  padding:15px;box-shadow:0 12px 36px #0009;font:13px/1.45 system-ui}
+#card-offer strong{font:19px Georgia,serif;color:#f5eede}
+#card-offer p{margin:5px 0 12px;color:#c5cabb}
+#card-offer button{font:12px system-ui;padding:8px;flex:auto;background:#30362d;
+  border:1px solid #686d60;border-radius:6px;color:#eeeede}
+#card-offer #card-apply{color:#2c2317;background:#efc586;border-color:#efc586}
+#card-offer button:hover{filter:brightness(1.15)}

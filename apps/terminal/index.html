@@ -59,6 +59,12 @@
     <label class="grid-row render-quality" title="Draw box lines and blocks on the machine’s pixel grid. Turn off to use the original font fallback.">
       Connect lines and blocks <input id="graphics" type="checkbox" checked>
     </label>
+    <div class="grid-row render-quality">
+      <button id="save-card" type="button">Save machine PNG…</button>
+      <button id="open-card" type="button">Open PNG…</button>
+      <input id="card-file" type="file" accept="image/png" hidden>
+    </div>
+    <p class="render-quality">Shares picture settings with a sample screen. No shell text or folders. Drop the original PNG here to restore.</p>
     <div id="render-info"></div>
     <div id="meter" title="Afterlight processes, percent of one CPU core. Excludes shell commands. Draws count CRT updates."></div>
   </section>

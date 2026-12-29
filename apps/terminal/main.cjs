@@ -32,6 +32,22 @@ ipcMain.handle('usage',event=>{
   if(!context(event))return;
   return app.getAppMetrics().reduce((sum,m)=>sum+m.cpu.cumulativeCPUUsage,0);
 });
+// Only the native dialog supplies a destination. Other downloads stay blocked.
+ipcMain.handle('save-card',async(event,bytes)=>{
+  const state=context(event);
+  if(!state||state.busy||state.closing||!(bytes instanceof Uint8Array)||
+      bytes.length>16*1024*1024||!Buffer.from(bytes.subarray(0,8)).equals(Buffer.from('89504e470d0a1a0a','hex')))return;
+  state.busy=true;
+  try{
+    const {canceled,filePath}=await dialog.showSaveDialog(state.win,{
+      title:'Save machine settings and sample picture',defaultPath:'Afterlight.png',
+      filters:[{name:'PNG image',extensions:['png']}]
+    });
+    if(canceled||state.win.isDestroyed())return;
+    if(path.extname(filePath).toLowerCase()!=='.png')throw Error('Expected PNG destination');
+    await fs.promises.writeFile(filePath,bytes);
+  }finally{state.busy=false;}
+});
 async function openFolder(state){
   if(!state||state.busy)return;
   state.busy=true;

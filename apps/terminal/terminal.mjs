@@ -4,6 +4,7 @@ import {Unicode11Addon} from './node_modules/@xterm/addon-unicode11/lib/addon-un
 import {keyboard} from '../../lib/crt/cabinets/keyboard.mjs';
 import {layoutVideo,video} from './video.mjs';
 import {display} from './display.mjs';
+import {machineCards} from './card.mjs';
 import {explorer} from './explorer.mjs';
 
 const $=id=>document.getElementById(id);
@@ -401,19 +402,28 @@ async function loadMachine(requested){
     rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;
   }
 }
-const explore=explorer({crt,monaco:info.monaco,terminal:()=>term,focus:()=>term.focus(),
-  current:()=>({model:monitor.value,mode:activeVideo.id,grid:gridPolicy,...crt.tune.snapshot()}),
-  apply:async (s,original)=>{
-    if(monitor.value!==s.model){
-      monitor.value=s.model;
-      // Load a migrated bookmark at its target size in a single resize.
-      await loadMachine(s);
-      if(broken||monitor.value!==s.model)return;
-    }
-    // Picture-only changes must leave the responsive Fit window policy intact.
-    if(s.model!==original.model||s.mode!==original.mode||s.grid!==original.grid)applyVideo(s.mode,s.grid);
-    if(s.model!==original.model||s.color!==original.color||s.choice!==original.choice)crt.tune.apply(s);
-    if(document.body.dataset.view==='clean'&&(s.color!==original.color||s.choice!==original.choice))setView('focus');
+const current=()=>({model:monitor.value,mode:activeVideo.id,grid:gridPolicy,...crt.tune.snapshot()});
+async function apply(s,original){
+  if(monitor.value!==s.model){
+    monitor.value=s.model;
+    // Load a migrated bookmark at its target size in a single resize.
+    await loadMachine(s);
+    if(broken||monitor.value!==s.model)return;
+  }
+  // Picture-only changes must leave the responsive Fit window policy intact.
+  if(s.model!==original.model||s.mode!==original.mode||s.grid!==original.grid)applyVideo(s.mode,s.grid);
+  if(s.model!==original.model||s.color!==original.color||s.choice!==original.choice)crt.tune.apply(s);
+  if(document.body.dataset.view==='clean'&&(s.color!==original.color||s.choice!==original.choice))setView('focus');
+}
+const explore=explorer({crt,monaco:info.monaco,terminal:()=>term,focus:()=>term.focus(),current,apply});
+machineCards({crt,monaco:info.monaco,notice,
+  ready:()=>!broken&&!$('explore').disabled&&!$('explorer').open,
+  current:()=>({...current(),graphics:graphics.checked,view:document.body.dataset.view}),
+  apply:async s=>{
+    const original=current();
+    if(graphics.checked!==s.graphics)graphics.click();
+    await apply(s,original);
+    if(!broken&&monitor.value===s.model)setView(s.view);
   }
 });
 function openThemes(kind){

@@ -48,6 +48,14 @@ Bloom follows the same active raster as the beam. On the IBM and other cabinets 
 
 Under **▾ beside the views → Connect lines and blocks**, choose how to render box drawing and block elements (U+2500–U+259F). With this on, Afterlight draws them directly into each cell on the selected machine’s signal grid. The Mac uses the full height including the leading. The beam, phosphor, bloom and glass still apply. Dense custom grids can merge strokes and round fractional blocks. This is a modern extension, enabled by default. Switch it off for the original system-font fallback. The preference is remembered locally and applies to Themes previews in this window. It does not change the PTY, selected text or Direct Text.
 
+### Share a machine
+
+In a CRT view, use **▾ beside the views → Save machine PNG…**. The resulting picture shows the cabinet with a fixed Afterlight test pattern. It is rendered on a separate surface from scratch. No terminal pixels, scrollback, custom labels, directories, commands, session names or sound settings are included.
+
+Drop that original file onto a compatible Afterlight window or use **Open PNG…**. Check the machine, effect and resulting grid before confirming. This affects every tab in the current window and can reflow applications. A stored Fit window policy follows the receiving window. The file restores the cabinet, colour, effect controls, animation preference, signal, grid policy, line graphics and CRT view. Camera pan and magnification start at the view’s default. Loading a card runs no command and creates no session.
+
+The settings are human-readable JSON in a versioned [PNG iTXt](https://www.w3.org/TR/png-3/#11iTXt) record. Share the file as an original. Screenshots, image optimizers and sites that re-encode images can lose the settings. The reader accepts up to 16 MiB per file and 4 KiB per settings record. It ignores the pixels when importing. The desktop save destination comes from a native dialog. Browser builds use a local download.
+
 ## Themes
 
 **Themes** or **⇧⌘P** opens one gallery. **Current** shows the picture on entry. **Machine default** previews the cabinet’s starting colour and optics at the current text size. Seven editable starters follow on a fresh install. Click a preview to inspect it. Try any of the five letter samples to change just its colour. **Colour** preserves terminal colours where the simulated hardware supports them.

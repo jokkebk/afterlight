@@ -1,7 +1,7 @@
 // Optional desktop integration check. Never start an agent or use the system clipboard.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,readFileSync,renameSync,writeFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const { _electron }=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
@@ -66,6 +66,42 @@ try{
   await page.waitForFunction(()=>!document.querySelector('#explorer').open&&document.activeElement.tagName==='TEXTAREA');
   // The unpinned controls never resize the PTY and vanish on input.
   await page.click('#pin');
+  // Native save is confined to this test's temporary home. Verify that a
+  // second export after changing terminal text is byte-for-byte identical.
+  const path=join(dir,'sample.png');
+  await app.evaluate(({dialog},path)=>{dialog.showSaveDialog=async()=>({canceled:false,filePath:path});},path);
+  await page.evaluate(()=>document.querySelector('#save-card').click());
+  await page.waitForFunction(()=>!document.querySelector('#save-card').disabled);
+  const first=readFileSync(path);
+  renameSync(path,join(dir,'first.png'));
+  const {readCard}=await import('../machine.mjs');
+  assert.equal(readCard(first).model,'terminal-74');
+  await page.evaluate(async()=>{
+    const {term}=await import('./terminal.mjs');
+    await new Promise(done=>term.write('\x1b[?1049hPRIVATE SCREEN',done));
+    document.querySelector('#save-card').click();
+  });
+  await page.waitForFunction(()=>!document.querySelector('#save-card').disabled);
+  assert.deepEqual(readFileSync(path),first);
+  await page.evaluate(async()=>{
+    const {term}=await import('./terminal.mjs');
+    await new Promise(done=>term.write('\x1b[?1049l',done));
+    const el=document.querySelector('#monitor');
+    el.value='commodore-1702';await el.onchange();
+  });
+  await page.waitForFunction(()=>document.body.dataset.front==='commodore-1702');
+  for(const accept of [false,true]){
+    await page.evaluate(({accept,b64})=>{
+      const transfer=new DataTransfer();
+      transfer.items.add(new File([Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0))],'sample.png',{type:'image/png'}));
+      window.confirm=()=>accept;
+      window.dispatchEvent(new DragEvent('drop',{dataTransfer:transfer}));
+    },{accept,b64:first.toString('base64')});
+    await page.waitForFunction(()=>!document.querySelector('#open-card').disabled);
+    assert.equal(await page.getAttribute('body','data-front'),accept?'terminal-74':'commodore-1702');
+  }
+  await page.evaluate(()=>{delete window.confirm;});
+  console.log('Machine PNG export, sample isolation, cancel and drop passed');
   const original=await page.textContent('#size');
   await page.mouse.move(360,285);
   await page.keyboard.press('k');await page.keyboard.press('Control+u');

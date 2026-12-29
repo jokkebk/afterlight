@@ -2,6 +2,7 @@ const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('desktop',{
   info:()=>ipcRenderer.invoke('info'),
   usage:()=>ipcRenderer.invoke('usage'),
+  saveCard:bytes=>ipcRenderer.invoke('save-card',bytes),
   folder:()=>ipcRenderer.invoke('folder'),
   start:(tab,cols,rows)=>ipcRenderer.invoke('start',tab,cols,rows),
   stop:tab=>ipcRenderer.invoke('stop',tab),

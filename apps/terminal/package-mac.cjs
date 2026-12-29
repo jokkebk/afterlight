@@ -1,5 +1,6 @@
 // Local, ad-hoc signed build for the current Mac. No uploads or keychain access.
 const fs=require('node:fs');
+const {createHash}=require('node:crypto');
 const {homedir}=require('node:os');
 const {join,dirname,basename}=require('node:path');
 const {execFileSync}=require('node:child_process');
@@ -26,6 +27,24 @@ run('/usr/bin/ditto','--norsrc',join(dist,'Electron.app'),bundle);
 fs.unlinkSync(join(resources,'default_app.asar'));
 fs.unlinkSync(join(resources,'electron.icns'));
 
+// macOS tracks local network permission by the main executable's UUID. The stock
+// one is shared by every app on this Electron build, which can block the prompt.
+// Derive a stable replacement from the bundle identifier; signing comes later.
+function setUUID(file,id){
+  const bin=fs.readFileSync(file);
+  if(bin.readUInt32LE(0)!==0xfeedfacf)throw Error('Expected a thin 64-bit Mach-O');
+  const uuid=createHash('sha256').update(id).digest().subarray(0,16);
+  uuid[6]=uuid[6]&0x0f|0x80;
+  uuid[8]=uuid[8]&0x3f|0x80;
+  for(let i=0,at=32;i<bin.readUInt32LE(16);i++,at+=bin.readUInt32LE(at+4)){
+    if(bin.readUInt32LE(at)!==0x1b)continue; // LC_UUID
+    uuid.copy(bin,at+8);
+    fs.writeFileSync(file,bin);
+    return;
+  }
+  throw Error('No LC_UUID in '+file);
+}
+
 // Keep Chromium and the helper processes in the expected bundle layout.
 function brand(folder,old,id){
   const title=old.replace('Electron','Afterlight');
@@ -50,6 +69,7 @@ function brand(folder,old,id){
   }
 }
 brand(bundle,'Electron',identifier);
+setUUID(join(contents,'MacOS/Afterlight'),identifier);
 const frameworks=join(contents,'Frameworks');
 for(const framework of fs.readdirSync(frameworks).filter(f=>f.endsWith('.framework')))sign(join(frameworks,framework));
 for(const helper of fs.readdirSync(frameworks).filter(f=>f.endsWith('.app'))){

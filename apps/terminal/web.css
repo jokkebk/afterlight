@@ -1,0 +1,77 @@
+body[data-platform=browser] {
+  --height: max(0px, calc(100dvh - var(--web-reserved, 108px)));
+  background: #111411;
+}
+body[data-platform=browser] main {height:var(--height);min-height:0}
+body[data-platform=browser] #deck {
+  position:relative;
+  inset:auto;
+  margin:0 auto;
+  height:auto;
+  min-height:43px;
+  max-width:calc(100vw - 16px);
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px;
+  padding:4px 6px;
+  opacity:1;
+  visibility:visible;
+}
+body[data-platform=browser] #deck .strip {margin:0}
+body[data-platform=browser] #deck .tools,
+body[data-platform=browser] #open,
+body[data-platform=browser] #meter {display:none!important}
+body[data-platform=browser] :is(#options,#session-panel) {top:var(--web-panel-top,93px)}
+
+#web-heading {
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:10px;
+  padding:8px 8px 4px;
+  color:#b8c2b5;
+  font-size:12px;
+}
+#web-heading h1 {
+  margin:0;
+  color:#f1e4ce;
+  font:24px/1.1 Georgia,serif;
+}
+#web-help {
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 24px;
+  max-width:960px;
+  margin:auto;
+  padding:8px 12px;
+  color:#c0c6b7;
+  font:13px/1.4 system-ui;
+}
+#web-help :is(.web-commands,.web-links) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 10px;
+}
+#web-help button {
+  background:#232b24;
+  border:1px solid #536257;
+  border-radius:5px;
+  padding:5px 8px;
+  color:#dcf4dc;
+}
+#web-help [data-command] {font-family:ui-monospace,monospace}
+#web-help a {color:#ebc88e;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:660px) {
+  body[data-platform=browser] #deck .views {border:0}
+  body[data-platform=browser] #deck button {min-height:32px}
+  body[data-platform=browser].desk .viewport .stage {width:min(93vw,var(--height)*.88)}
+  #web-help {justify-content:center;gap:4px;padding-block:5px}
+  #web-help :is(.web-commands,.web-links) {justify-content:center}
+}

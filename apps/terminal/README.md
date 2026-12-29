@@ -140,3 +140,16 @@ For public distribution, replace ad-hoc signing with a Developer ID signing work
 Run `node test/desktop.mjs --picture --variations` for the seven-cabinet, five-phosphor GPU matrix (385 combinations), real terminal row edits, knob operation, zoom, panning, live tile comparisons and theme recall. Add `--retina` for a simulated 2× display or `--benchmark` for app CPU time, JavaScript submission and WebGL timer queries. These are local diagnostics. The GPU measurements are unavailable on systems without the timer extension. Development tests hide the window and mute sound.
 
 The picture checks also measure bloom alignment on the final 960 × 720 image. They subtract a render with bloom off in linear light and compare the centre of the added glow with the centre of an isolated patch. The tolerance is one output pixel. The checks run with the normal sampler and again with hardware float filtering disabled.
+
+## Browser demo
+
+[Try Afterlight in a browser](https://joonaspihlajamaa.com/share/afterlight/). It runs the same terminal UI, cabinet renderer, keyboards, and theme controls. The browser host interprets `help`, `ls`, `cd`, `cat`, `pwd`, `clear`, and `exit` against sample files in memory. It never starts a process or reads your filesystem. Each cabinet is loaded when selected. The browser uses its available fonts for the Macintosh desk.
+
+Build the static site from this directory.
+
+```sh
+bun install --ignore-scripts --frozen-lockfile
+bun run build:web
+```
+
+The command prints the static site directory under `.build/`. Serve that directory over HTTP (for example with `python3 -m http.server 8770 --directory <printed-path>`). The build uses the same renderer asset list as the desktop package and works under a URL prefix ending in a slash.

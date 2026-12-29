@@ -7,7 +7,7 @@ A macOS terminal that puts your login shell inside one of seven modeled CRT desk
   <img src="docs/media/terminal-preview.gif" width="920" height="378" alt="Four vintage desks cycle on the left as their keys move. On the right a band of light rolls down the green Aster 73 screen.">
 </picture>
 
-[Build on macOS](#build-on-macos) · [Terminal guide](apps/terminal/README.md) · [CRT library](lib/crt/README.md) · [Project write-up and demos with sound](https://codeandlife.com/2026/12/26/i-put-my-terminal-inside-a-crt/)
+[Try the browser terminal](https://joonaspihlajamaa.com/share/afterlight/) · [Build on macOS](#build-on-macos) · [Terminal guide](apps/terminal/README.md) · [CRT library](lib/crt/README.md) · [Project write-up and demos with sound](https://codeandlife.com/2026/12/26/i-put-my-terminal-inside-a-crt/)
 
 ## Build on macOS
 

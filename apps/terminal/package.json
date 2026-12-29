@@ -7,6 +7,7 @@
     "start": "node setup.cjs && electron .",
     "install:mac": "node setup.cjs && node package-mac.cjs --install",
     "package:mac": "node setup.cjs && node package-mac.cjs",
+    "build:web": "node package-web.cjs",
     "test": "node --test test/*.test.cjs",
     "postinstall": "node setup.cjs"
   },

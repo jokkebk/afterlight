@@ -8,6 +8,7 @@ import {explorer} from './explorer.mjs';
 
 const $=id=>document.getElementById(id);
 const {desktop}=window;
+const browserDemo=document.body.dataset.platform==='browser';
 const views=['clean','desk','tube','focus','flat'];
 const board=$('keyboard'),monitor=$('monitor'),mount=$('terminal');
 const deck=$('deck'),tabs=$('tabs'),options=$('options'),pin=$('pin');
@@ -38,7 +39,7 @@ function selectVideo(id,requested){
   $('display-model').textContent=monitor.selectedOptions[0].textContent;
   let stored;
   try{stored=JSON.parse(localStorage.getItem(videoKey(id)));}catch{}
-  choose(requested?.mode??stored?.mode,requested?.grid??stored?.grid);
+  choose(requested?.mode??stored?.mode,requested?.grid??stored?.grid??(browserDemo&&innerWidth<660?'fit':undefined));
 }
 export function applyVideo(mode,grid){
   choose(mode,grid);
@@ -59,7 +60,7 @@ quality.onchange=()=>{
   fit();term.focus();
 };
 function meter(open){
-  if(!open){clearInterval(interval);interval=null;return;}
+  if(!open||browserDemo){clearInterval(interval);interval=null;return;}
   if(interval)return;
   $('meter').textContent='Measuring…';
   let previous;
@@ -125,7 +126,7 @@ for(const [button,panel] of panels)button.onclick=()=>{
   const opening=panel.hidden;
   menu(opening?panel:null);
   if(!opening)term.focus();
-  else if(panel===session)$('open').focus();
+  else if(panel===session)$(browserDemo?'end':'open').focus();
   else (quality.offsetWidth?quality:$('view-options')).focus();
   show();
 };
@@ -373,7 +374,7 @@ function sendKey(name,light,symbol){
 info=await desktop.info();
 await prepareFonts(info.monaco);
 $('folder').textContent=$('folder').title=info.cwd;
-$('open').disabled=false;
+$('open').disabled=browserDemo;
 newTab();
 crt=display(term,()=>{
   broken=true;

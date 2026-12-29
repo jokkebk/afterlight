@@ -110,7 +110,7 @@ function copy(relative){
   if(fs.readFileSync(to).includes(homedir()+'/'))throw Error('Local path in '+relative);
 }
 for(const file of files)copy(file);
-for(const file of ['main.cjs','monaco.cjs','host.cjs','preload.cjs'])copy('apps/terminal/'+file);
+for(const file of ['main.cjs','monaco.cjs','host.cjs','preload.cjs','renderer-files.cjs'])copy('apps/terminal/'+file);
 fs.writeFileSync(join(app,'package.json'),JSON.stringify({name,version,main:'apps/terminal/main.cjs'}));
 const modules='apps/terminal/node_modules/';
 const pty=modules+'node-pty/';

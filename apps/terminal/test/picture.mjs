@@ -227,6 +227,70 @@ async function matrix(){
   return {cases,max:Math.max(...quality.map(q=>q.max)),rms:Math.max(...quality.map(q=>q.rms))};
 }
 
+// Reconstruct the RGBA source texture from the actual uploads. Its contents
+// must match a full raster even while the beam has an independent clock.
+async function textDamage(){
+  const {term,crt}=await import('./terminal.mjs');
+  const {video}=await import('./video.mjs');
+  const {Frame}=await import('./frame.mjs');
+  const ref=new Frame(video('terminal-74'),null,term.options.theme);
+  const bytes=new Uint8Array(ref.bytes.length),heights=[];
+  const gl=document.querySelector('#screen').getContext('webgl2'),upload=gl.texSubImage2D;
+  gl.texSubImage2D=function(...args){
+    const [,,,y,w,h,,,pixels,offset]=args;
+    if(w===ref.v.width&&pixels instanceof Uint8Array){
+      bytes.set(pixels.subarray(offset,offset+w*h*4),y*w*4);
+      heights.push(h);
+    }
+    return upload.apply(this,args);
+  };
+  const frame=()=>new Promise(requestAnimationFrame);
+  const write=async text=>{await new Promise(r=>term.write(text,r));await frame();};
+  const check=label=>{
+    ref.update(term);
+    if(bytes.some((b,i)=>b!==ref.bytes[i]))throw Error('Stale source after '+label);
+  };
+  const visibility=hidden=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
+    document.dispatchEvent(new Event('visibilitychange'));
+  };
+  try{
+    window.dispatchEvent(new Event('focus'));
+    await write('\x1b[?1049h\x1b[2J\x1b[12;1H');await frame();
+    for(const stop of ['trail','worn']){
+      crt.tune.apply({color:'clean',choice:{stop,amount:78,motion:true}});
+      await frame();await frame();
+      heights.length=0;
+      await write(stop);await frame();
+      check(stop);
+      if(heights.length!==1||heights[0]!==ref.y[12]-ref.y[11])throw Error(stop+' upload heights '+heights);
+    }
+    window.dispatchEvent(new Event('blur'));
+    await frame();await frame();
+    const start=performance.now(),before=crt.draws;
+    for(let i=0;i<20;i++)await write('\x1b['+(i%2?3:21)+';5H'+i);
+    const limit=Math.ceil((performance.now()-start)/125)+1;
+    await new Promise(r=>setTimeout(r,200));
+    check('background changes on several rows');
+    if(crt.draws-before>limit)throw Error('Too many background draws');
+    visibility(true);
+    const hidden=crt.draws;
+    await write('\x1b[1;1Hhidden');await frame();
+    if(crt.draws!==hidden)throw Error('Hidden CRT updated');
+    visibility(false);
+    await frame();await frame();
+    check('reveal without focus');
+    const visible=crt.draws;
+    await new Promise(r=>setTimeout(r,250));
+    if(crt.draws!==visible)throw Error('Reveal restarted background animation');
+  }finally{
+    gl.texSubImage2D=upload;
+    delete document.hidden;
+    window.dispatchEvent(new Event('focus'));
+    await write('\x1b[?1049l');
+  }
+}
+
 export async function pictureChecks(page){
   const offsets=[];
   for(const manual of [false,true])offsets.push(...await page.evaluate(bloomRegistration,manual));
@@ -377,6 +441,8 @@ export async function pictureChecks(page){
   await dial.click({modifiers:['Shift']});assert.equal(await selected(),'clean');
   await page.locator('#explore').dispatchEvent('wheel',{deltaY:-10});
   assert.equal(await selected(),'worn');
+  await page.evaluate(textDamage);
+  console.log('Animated row uploads, background output and visibility passed');
   await pick('snow');
   await page.evaluate(()=>{
     const gl=document.querySelector('#screen').getContext('webgl2');

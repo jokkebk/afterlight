@@ -34,29 +34,55 @@ export function display(term,fail,{monaco,model,focus}){
   const plain=()=>document.body.dataset.view==='clean';
 
   const flat=()=>document.body.dataset.view==='flat';
-  let params,choice,timer,awake=true,uploaded=false,lastChange=0,draws=0;
+  const dialog=document.querySelector('#explorer');
+  let params,choice,timer,focused=document.hasFocus(),uploaded=false,lastChange=0,draws=0;
+  let pending,lastPaint=-Infinity;
   let sweepStart=0,lastStop,nextFrame=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function paint(change){
+  // Coalesce presentation only. The PTY and xterm keep consuming every write.
+  function changed({start,end}){
+    if(plain()||document.hidden||dialog.open){uploaded=false;return;}
+    if(pending){
+      pending.start=Math.min(pending.start,start);
+      pending.end=Math.max(pending.end,end);
+    }else pending={start,end};
+    if(!focused){
+      const delay=lastPaint+125-performance.now();
+      if(delay>0){
+        if(!timer&&!frame)timer=setTimeout(refresh,delay);
+        return;
+      }
+    }
+    cancelAnimationFrame(frame);
+    paint();
+  }
+  function paint(){
     frame=0;
-    clearTimeout(timer);
-    if(plain()||!profile||!source?.frame||!projection||source.frame.v.cols!==term.cols||source.frame.v.rows!==term.rows||document.hidden||document.querySelector('#explorer').open)return;
+    clearTimeout(timer);timer=0;
+    const change=pending;
+    pending=null;
+    if(plain()||!profile||!source?.frame||!projection||source.frame.v.cols!==term.cols||source.frame.v.rows!==term.rows||document.hidden||dialog.open){
+      if(change)uploaded=false;
+      return;
+    }
     try{
-      const moving=choice.motion&&!reduced.matches&&awake;
-      const now=performance.now()/1000;
+      const moving=choice.motion&&!reduced.matches&&focused;
+      lastPaint=performance.now();
+      const now=lastPaint/1000;
       const elapsed=(now-(params.sweep||params.pull||params.magnet?sweepStart:0))%86400;
       const wait=moving&&params.magnet?pulseDelay(params,elapsed):Infinity;
       let rows=null;
       const upload=!!change||!uploaded;
       if(upload){
-        const range=change&&uploaded&&!cadence(params)?change:null;
+        // Text damage limits the upload even if the effect needs the entire beam.
+        const range=uploaded?change:null;
         const dirty=source.frame.update(term,range);
         source.upload(dirty);
-        if(range)rows=dirty;
+        if(range&&!cadence(params))rows=dirty;
         uploaded=true;
         lastChange=now;
       }
-      const expired=params.trail&&now-lastChange>7*params.trail;
+      const expired=params.trail&&(!moving||now-lastChange>7*params.trail);
       const rate=moving?Math.max(wait===0?20:0,cadence(params,expired)):0;
       const seconds=moving?elapsed:1.75;
       source.draw(projected,seconds,rows,expired,upload);
@@ -78,11 +104,16 @@ export function display(term,fail,{monaco,model,focus}){
     if(time/1000+.001<nextFrame)frame=requestAnimationFrame(tick);
     else paint();
   }
-  function refresh(){if(!frame&&!plain())frame=requestAnimationFrame(()=>paint());}
-  function pause(){awake=false;clearTimeout(timer);cancelAnimationFrame(frame);frame=0;}
-  function resume(){awake=true;uploaded=false;refresh();}
-  window.addEventListener('blur',pause);
-  window.addEventListener('focus',resume);
+  function refresh(){if(!frame&&!plain()&&!document.hidden&&!dialog.open)frame=requestAnimationFrame(paint);}
+  function pause(){
+    clearTimeout(timer);timer=0;
+    cancelAnimationFrame(frame);frame=0;
+    pending=null;uploaded=false;
+  }
+  // Revealing the window or closing Themes does not imply keyboard focus.
+  function resume(){pause();refresh();}
+  window.addEventListener('blur',()=>{focused=false;resume();});
+  window.addEventListener('focus',()=>{focused=true;resume();});
   document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
   const dark=term.options.theme;
   const commodore={...dark,background:'#292582',foreground:'#adadff',cursor:'#adadff',
@@ -116,13 +147,13 @@ export function display(term,fail,{monaco,model,focus}){
     params.flat=flat();
     if(!choice.motion||reduced.matches)delete params.trail;
     Object.freeze(params);
-    clearTimeout(timer);
+    clearTimeout(timer);timer=0;
     if(source&&profile)layout();
   });
   function layout(){
     const w=area.clientWidth,h=area.clientHeight;
     if(!w||!h||(!plain()&&!profile))return;
-    if(plain())clearTimeout(timer);
+    if(plain())pause();
     type();
     stage.removeAttribute('style');
     const direct=flat()||plain(),v=model(profile?.id);
@@ -270,7 +301,7 @@ export function display(term,fail,{monaco,model,focus}){
       term.loadAddon(addon);
       addon.onContextLoss(fallback);
       uploaded=false;
-      listeners.push(term.onRender(change=>{cancelAnimationFrame(frame);paint(change);}),
+      listeners.push(term.onRender(changed),
         term.onSelectionChange(()=>term.refresh(0,term.rows-1)));
       term.textarea.addEventListener('focus',refresh);
       term.textarea.addEventListener('blur',refresh);
@@ -278,5 +309,5 @@ export function display(term,fail,{monaco,model,focus}){
     observer.observe(surface);
   }
   let lost=false;
-  return {load,layout,dispose,attach,camera,tune,pause,resume,themeFor,get draws(){return draws;}};
+  return {load,layout,dispose,attach,camera,tune,pause,resume,themeFor,get focused(){return focused;},get draws(){return draws;}};
 }

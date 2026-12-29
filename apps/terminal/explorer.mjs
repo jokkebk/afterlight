@@ -199,7 +199,7 @@ export function explorer({crt,monaco,terminal,current,apply,focus}){
   // the work across callbacks. Group equal signal sizes to reuse GPU storage.
   function render(navigate=false){
     stop();
-    if(!dialog.open||!proofs)return;
+    if(!dialog.open||!proofs||document.hidden)return;
     const batch=revision;
     const proof=compare?original:selected;
     $('pan-hint').textContent=kind==='gallery'&&board.scrollHeight>board.clientHeight?
@@ -213,7 +213,7 @@ export function explorer({crt,monaco,terminal,current,apply,focus}){
     const big={state:proof,canvas:$('proof')};
     const jobs=[big,...items.sort((a,b)=>a.state.model.localeCompare(b.state.model)||a.state.mode.localeCompare(b.state.mode))];
     const live=jobs.filter(moving);
-    const animate=$('live').checked&&!reduced.matches;
+    const animate=$('live').checked&&!reduced.matches&&crt.focused;
     const cycle=(list)=>{
       const start=performance.now();
       const time=animate?(start/1000)%86400:0;
@@ -235,6 +235,7 @@ export function explorer({crt,monaco,terminal,current,apply,focus}){
           else{
             if(list===jobs)nav.mark();
             board.dataset.ready='true';
+            if(!crt.focused)return;
             if(animate&&start-pulseStart<2000)timer=setTimeout(()=>cycle([big]),33);
             else if(animate&&live.length)timer=setTimeout(()=>cycle(live),Math.max(33,140-(performance.now()-start)));
           }
@@ -502,6 +503,8 @@ export function explorer({crt,monaco,terminal,current,apply,focus}){
   });
   window.addEventListener('resize',()=>{if(dialog.open)info();});
   document.addEventListener('visibilitychange',render);
+  window.addEventListener('blur',()=>{if(board.dataset.ready==='true')stop();});
+  window.addEventListener('focus',render);
   window.addEventListener('storage',e=>{
     if(dialog.open&&kind==='gallery'&&!manage.open&&e.key===library){
       if(!source)rebuild();

@@ -46,6 +46,8 @@ try{
   const shell=async()=>page.waitForFunction(()=>document.querySelector('#status').textContent==='Shell');
   const key=name=>page.locator('[data-key="'+name+'"]').first().click();
   await page.waitForFunction(()=>document.querySelector('#screen').dataset.raster);
+  // This hidden window otherwise starts in low-power background mode.
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
   await page.mouse.move(240,3);
   await page.click('#pin');
   assert.equal(await page.evaluate(()=>typeof window.require),'undefined');

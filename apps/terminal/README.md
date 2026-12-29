@@ -99,6 +99,8 @@ Under **▾ beside the views → Rendering**, Auto follows the display’s pixel
 
 The same menu shows the viewport in device pixels, the allocated output for the visible cabinet area and the approximate number of device pixels per scanline at the centre. Internal supersampling cannot add detail to the physical panel. CPU and CRT redraws are sampled only while the menu is open. CPU is expressed as a percentage of one core, includes Afterlight and its helpers, excludes shell programs and does not measure GPU time. A stationary picture should settle at zero redraws. For low power, start with Clean or switch Animate off.
 
+The focused CRT uploads changed text rows even with animated effects. Other visible windows pause decorative motion and live previews. They combine bursts of terminal output into about eight CRT updates per second. Hidden windows stop CRT draws and refresh the full screen when revealed. Shells continue running and xterm continues processing their output throughout.
+
 ## Fine adjustments and bezel controls
 
 **Fine adjustments** in either editor exposes the remaining picture parameters. Effect mix blends the ingredients with the clean tube. Range in Discover only changes how far alternatives can vary. Snow speed defaults to 8 Hz and supports a still texture at 0 Hz. Roll time controls how long a sweep takes. **Animate this theme** is saved with the look. Turning it off freezes timed effects and removes temporal trails. **Play previews** only affects the preview session. The system’s reduced-motion preference takes priority. **Test magnetic pulse** briefly disturbs the enlarged preview without changing the saved theme.
@@ -111,7 +113,7 @@ Scroll over Themes or use a bezel dial to step through the machine default and t
 
 The host launches the system account’s login shell with a limited environment. It does not expose a server or route requests through the browser studio. The launched program runs with your normal user permissions and its own configuration. It can read files, contact services, save history and incur usage charges. The selected folder sets the starting directory, without restricting filesystem access. Afterlight does not record transcripts, handle passwords, automatically open hyperlinks or forward tools from a GUI client. Afterlight no longer copies provider keys or custom agent config paths from its parent. If you use these, configure them in your shell or CLI. See the [environment allowlist](host.cjs).
 
-The phosphor view uses xterm's preserved WebGL canvas. When a GPU context fails, the same terminal continues in plain text. Some complex emoji, composition overlays and mouse gestures may differ from a native terminal. See [architecture and test notes](../../docs/architecture/002-local-terminal.md).
+The phosphor view draws from xterm's character cells. When a GPU context fails, the same terminal continues in plain text. Some complex emoji, composition overlays and mouse gestures may differ from a native terminal. See [architecture and test notes](../../docs/architecture/002-local-terminal.md).
 
 ## Build and distribution
 

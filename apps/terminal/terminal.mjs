@@ -149,7 +149,7 @@ window.addEventListener('pointerdown',e=>{
   if(!deck.contains(e.target))hide();
 },true);
 window.addEventListener('keydown',e=>{
-  if($('explorer').open||$('machine-dialog').open)return;
+  if($('explorer').open||$('machine-dialog').open||$('sessions-dialog').open)return;
   if(e.metaKey&&e.shiftKey&&e.code==='KeyE'){
     e.preventDefault();openThemes('discover');return;
   }
@@ -223,6 +223,7 @@ function status(s,mode,text){
   s.wrap.classList.toggle('exited',mode==='exited');
   s.label.textContent=mode==='exited'?'Exited':s.title||'Shell';
   s.button.title=s.title||info.cwd;
+  publishSessions();
   if(s!==tab)return;
   $('status').textContent=text;
   $('end').disabled=mode!=='live'&&mode!=='exited';
@@ -236,6 +237,7 @@ function activate(s){
     if(crt){clearModifiers();crt.attach(term);fit();}
     status(s,s.mode,s.text);
   }
+  s.unread=false;s.attention=false;publishSessions();
   s.button.scrollIntoView({block:'nearest',inline:'nearest'});
   term.focus();show();
 }
@@ -285,6 +287,7 @@ function newTab(){
   mount.append(pane);t.open(pane);
   t.onResize(({cols,rows})=>{if(s.mode==='live')desktop.resize(s.key,s.id,cols,rows);});
   t.onTitleChange(title=>{s.title=title.slice(0,120);status(s,s.mode,s.text);});
+  t.onBell(()=>{if(s!==tab||!document.hasFocus()){s.attention=true;publishSessions();}});
   t.onBinary(data=>{if(s.mode==='live')desktop.input(s.key,s.id,data,true);});
   t.onData(data=>{
     if(s.mode!=='live')return;
@@ -320,6 +323,12 @@ desktop.listen(message=>{
     case 'close-tab':desktop.close(tab.key);return;
     case 'next-tab':cycle(1);return;
     case 'previous-tab':cycle(-1);return;
+    case 'all-sessions':openSessions();return;
+    case 'focus-session':{
+      const target=shells.get(message.tab);
+      if(target&&target.id===message.id)activate(target);
+      return;
+    }
   }
   const s=shells.get(message.tab);
   if(!s)return;
@@ -327,12 +336,13 @@ desktop.listen(message=>{
   if(message.kind==='removed'){
     if(tab===s)cycle(shells.size>1&&s.key===[...shells.keys()][0]?1:-1);
     shells.delete(s.key);
-    t.dispose();s.pane.remove();s.wrap.remove();term.focus();
+    t.dispose();s.pane.remove();s.wrap.remove();publishSessions();term.focus();
   }else if(message.kind==='started'){
     s.id=message.id;
     status(s,'live','Shell');
     desktop.resize(s.key,s.id,t.cols,t.rows);
   }else if(message.id===s.id&&message.kind==='data'){
+    if((s!==tab||!document.hasFocus())&&!s.unread){s.unread=true;publishSessions();}
     t.write(message.data,()=>desktop.consumed(s.key,message.id,message.data.length));
   }else if(message.id===s.id&&message.kind==='exited'){
     s.mode='draining';
@@ -404,7 +414,7 @@ async function loadMachine(requested){
   const m=await crt.load(monitor.value);
   if(m){
     if(!info.startup)try{localStorage.setItem('afterlight.machine',m.id);}catch{}
-    rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;
+    rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;publishSessions();
   }
 }
 const current=()=>({model:monitor.value,mode:activeVideo.id,grid:gridPolicy,...crt.tune.snapshot()});
@@ -472,6 +482,73 @@ $('machine-save-form').onsubmit=async event=>{
     else $('machine-error').textContent='Enter a name for this machine.';
   }catch{$('machine-error').textContent='Could not save this machine.';}
 };
+// Only compact labels and state cross the window boundary; never terminal text.
+function publishSessions(){
+  if(browserDemo||!info||!desktop.sessionsPublish)return;
+  desktop.sessionsPublish({model:monitor.value,tabs:[...shells.values()].filter(s=>Number.isSafeInteger(s.id)).map(s=>({
+    key:s.key,serial:s.id,title:s.title||'',mode:s.mode==='exited'?'exited':s.mode==='live'?'live':'starting',
+    active:s===tab,unread:!!s.unread,attention:!!s.attention
+  }))});
+}
+window.addEventListener('focus',()=>{
+  if(tab&&(tab.unread||tab.attention)){tab.unread=false;tab.attention=false;publishSessions();}
+});
+const sessionsDialog=$('sessions-dialog'),sessionsList=$('sessions-list');
+let sessionsSnapshot=[];
+function renderSessions(){
+  const query=$('sessions-search').value.trim().toLocaleLowerCase();
+  const focused=document.activeElement?.dataset.session;
+  sessionsList.replaceChildren();
+  for(const group of sessionsSnapshot){
+    const tabs=group.tabs.filter(s=>(group.label+' '+group.model+' '+s.title+' tab '+s.key).toLocaleLowerCase().includes(query));
+    if(!tabs.length)continue;
+    const section=document.createElement('section'),heading=document.createElement('div'),image=document.createElement('img');
+    const label=document.createElement('strong');
+    section.className='session-group';heading.className='session-group-head';
+    image.alt='';image.src='../../lib/crt/cabinets/assets/'+group.model+'/room.png';
+    label.textContent=group.label;heading.append(image,label);section.append(heading);
+    for(const s of tabs){
+      const button=document.createElement('button'),name=document.createElement('span'),detail=document.createElement('span');
+      button.type='button';button.className='session-entry';
+      button.dataset.session=group.id+':'+s.key+':'+s.serial;
+      name.textContent='Tab '+String(s.key).padStart(2,'0');
+      detail.textContent=[s.title||'Shell',s.active?'Active':'',s.unread?'Unread output':'',s.attention?'Bell':'',s.mode==='exited'?'Exited':s.mode==='starting'?'Starting':''].filter(Boolean).join(' · ');
+      button.append(name,detail);button.onclick=async()=>{
+        const ok=await desktop.sessionsFocus(group.id,s.key,s.serial);
+        if(ok)sessionsDialog.close();
+        else $('sessions-error').textContent='That session is no longer available.';
+      };
+      section.append(button);
+    }
+    sessionsList.append(section);
+  }
+  if(!sessionsList.children.length)sessionsList.textContent='No matching sessions.';
+  if(focused)for(const button of sessionsList.querySelectorAll('button'))if(button.dataset.session===focused){button.focus();break;}
+}
+async function openSessions(){
+  if(browserDemo||sessionsDialog.open||machineDialog.open||$('explorer').open)return;
+  menu();hide();$('sessions-error').textContent='';$('sessions-search').value='';
+  sessionsDialog.showModal();$('sessions-search').focus();
+  try{sessionsSnapshot=await desktop.sessionsWatch(true);if(sessionsDialog.open)renderSessions();
+    else desktop.sessionsWatch(false);}
+  catch{$('sessions-error').textContent='Could not load sessions.';}
+}
+if(!browserDemo)desktop.sessionsListen(snapshot=>{sessionsSnapshot=snapshot;if(sessionsDialog.open)renderSessions();});
+$('all-sessions').hidden=browserDemo;
+$('all-sessions').onclick=openSessions;
+$('sessions-close').onclick=()=>sessionsDialog.close();
+$('sessions-search').oninput=renderSessions;
+$('sessions-plain').onchange=()=>sessionsDialog.classList.toggle('plain',$('sessions-plain').checked);
+sessionsDialog.addEventListener('keydown',event=>{
+  if(!['ArrowDown','ArrowUp'].includes(event.key))return;
+  const buttons=[...sessionsList.querySelectorAll('button')];
+  if(!buttons.length)return;
+  event.preventDefault();const index=buttons.indexOf(document.activeElement);
+  const next=index<0?(event.key==='ArrowDown'?0:buttons.length-1):
+    (index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;
+  buttons[next].focus();
+});
+sessionsDialog.addEventListener('close',()=>{desktop.sessionsWatch(false);term.focus();});
 function openThemes(kind){
   if(broken||$('explore').disabled||$('explorer').open)return;
   menu();hide();explore(kind);

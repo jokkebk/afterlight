@@ -8,6 +8,17 @@ const {Session,asset,page}=require('./host.cjs');
 app.setName('Afterlight');
 protocol.registerSchemesAsPrivileged([{scheme:'afterlight',privileges:{standard:true,secure:true,supportFetchAPI:true}}]);
 const contexts=new Map();
+let windowSerial=0;
+const cabinetNames={'terminal-74':'Terminal 74','aster-73':'Aster 73','ibm-5153':'IBM 5153',
+  'commodore-1702':'Commodore 1702','adm-3a':'Lear Siegler ADM-3A','dec-vt100':'DEC VT100','mac-128k':'Macintosh 128K'};
+function sessionSnapshot(){
+  return [...contexts.values()].filter(s=>!s.win.isDestroyed()&&!s.closing&&s.overview)
+    .map(s=>({id:s.id,label:(s.startup?.label||cabinetNames[s.overview.model])+' · '+s.id,...s.overview}));
+}
+function sessionsChanged(){
+  const snapshot=sessionSnapshot();
+  for(const s of contexts.values())if(s.watching&&!s.win.isDestroyed())s.win.webContents.send('sessions-changed',snapshot);
+}
 const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.wav':'audio/wav'};
 const csp="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 async function serve(request){
@@ -27,6 +38,37 @@ function context(event){
 ipcMain.handle('info',event=>{
   const state=context(event);
   if(state)return {cwd:state.cwd,monaco:require('./monaco.cjs'),screenReader:app.isAccessibilitySupportEnabled(),startup:state.startup};
+});
+// Renderers publish display metadata only. PTYs stay owned by their window.
+ipcMain.on('sessions-publish',(event,overview)=>{
+  const state=context(event);
+  if(!state||!overview||!Object.hasOwn(cabinetNames,overview.model)||!Array.isArray(overview.tabs))return;
+  const tabs=[];
+  for(const item of overview.tabs.slice(0,200)){
+    const shell=state.sessions.get(item.key);
+    if(!shell||item.serial!==shell.serial||typeof item.title!=='string'||
+       !['starting','live','exited'].includes(item.mode))continue;
+    tabs.push({key:item.key,serial:item.serial,title:item.title.slice(0,120),mode:item.mode,
+      active:item.active===true,unread:item.unread===true,attention:item.attention===true});
+  }
+  const next={model:overview.model,tabs};
+  if(JSON.stringify(next)===JSON.stringify(state.overview))return;
+  state.overview=next;sessionsChanged();
+});
+ipcMain.handle('sessions-watch',(event,watch)=>{
+  const state=context(event);
+  if(!state||typeof watch!=='boolean')return [];
+  state.watching=watch;return watch?sessionSnapshot():[];
+});
+ipcMain.handle('sessions-focus',(event,id,key,serial)=>{
+  if(!context(event)||!Number.isSafeInteger(id)||!Number.isSafeInteger(key)||!Number.isSafeInteger(serial))return false;
+  const target=[...contexts.values()].find(s=>s.id===id);
+  const shell=target?.sessions.get(key);
+  if(!target||target.closing||target.win.isDestroyed()||!shell||shell.serial!==serial)return false;
+  target.win.webContents.send('terminal',{kind:'focus-session',tab:key,id:serial});
+  if(target.win.isMinimized())target.win.restore();
+  target.win.show();target.win.focus();
+  return true;
 });
 // Requested once a second only while the settings popover is visible.
 ipcMain.handle('usage',event=>{
@@ -192,7 +234,7 @@ function openWindow(cwd,startup=null){
     webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,
       nodeIntegration:false,webviewTag:false,spellcheck:false,devTools:false}});
   const web=win.webContents;
-  const state={win,cwd,startup,sessions:new Map()};
+  const state={win,cwd,startup,id:++windowSerial,sessions:new Map()};
   if(startup)win.on('page-title-updated',event=>event.preventDefault());
   contexts.set(web,state);
   web.setWindowOpenHandler(()=>({action:'deny'}));
@@ -202,7 +244,7 @@ function openWindow(cwd,startup=null){
   win.on('close',e=>{
     if(live(state).length){e.preventDefault();confirmEnd(state,'window');}
   });
-  win.once('closed',()=>{contexts.delete(web);for(const shell of live(state))shell.stop();});
+  win.once('closed',()=>{contexts.delete(web);for(const shell of live(state))shell.stop();sessionsChanged();});
   win.on('enter-full-screen',()=>web.send('terminal',{kind:'fullscreen'}));
   win.once('ready-to-show',()=>win.show());
   win.loadURL(page);
@@ -235,6 +277,7 @@ app.whenReady().then(()=>{
     {label:'Session',submenu:[
       command('New tab','CmdOrCtrl+T','new-tab'),command('Close tab','CmdOrCtrl+W','close-tab'),
       command('Previous tab','CmdOrCtrl+Shift+[','previous-tab'),command('Next tab','CmdOrCtrl+Shift+]','next-tab'),
+      command('All sessions…','CmdOrCtrl+Shift+K','all-sessions'),
       {type:'separator'},{label:'New window',accelerator:'CmdOrCtrl+N',click:create},
       {label:'New window in folder…',accelerator:'CmdOrCtrl+O',click:()=>openFolder(current())},
       {label:'Close window',accelerator:'CmdOrCtrl+Shift+W',click:()=>current()?.win.close()}]},

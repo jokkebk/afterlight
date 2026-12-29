@@ -39,3 +39,29 @@ Borrow the attention shortcut from [cmux](https://github.com/manaflow-ai/cmux#wh
 * The existing maps already own window and tab lifetimes. Add a plain settings record and a list projection. Defer a workspace controller, global PTY broker, process restoration and split panes. There is no need to change the Electron boundary to manage CLI-specific accounts.
 * Arcade can try CabinetRenderer.finish({}, processedTexture) followed by draw with its current external GPU. The texture must already have surface effects, live in the same context and remain valid through draw. Compare its 960 × 720 output, 4 × 3 means, tint and disposal against the current path before changing the library. Keep this independent of session work. A second public linear-light API is premature.
 * A later web-link format can use the same validated machine record as PNG. Keep directories, names, sessions, shell commands and arbitrary URLs outside the format. Plain PNG metadata survives exact file transfers. For services that re-encode images, a companion link or visible opt-in code is easier to recover than hidden pixel bits.
+
+## Media and zoom study, 29 December 2026
+
+Joonas prefers the machine previews and wants the storage objects to reflect each cabinet, with crisp labels at roughly two terminal lines per item. The overview can borrow the material, colours and edge details while keeping labels horizontal and states aligned. Keep an untextured list with the same ordering for long names, narrow widths and fast keyboard navigation. The desk view can use physical perspective. Offer the same actions, selection, unread and explicit attention state everywhere.
+
+### Starting points for the seven designs
+
+These are proposed props. Research the physical object, actual dimensions, typical placement and reference photographs again before making each asset. The monitors and terminals do not all own a storage device.
+
+| Desk | Candidate | Reference and interpretation |
+| --- | --- | --- |
+| Commodore 1702 with C64 | Short cassette cases with paper spine labels and side stripes. Pull out the active case slightly. | [Commodore 1530 Datasette](https://www.computinghistory.org.uk/det/37102/Commodore%201530%20Datasette/) |
+| Macintosh 128K | Indexed box of rigid 3½-inch disks. Raise the selected disk to expose its metal shutter. | [Apple's 1984 guide](https://s3data.computerhistory.org/brochures/apple.macintosh.1984.102646178.pdf#page=12) |
+| IBM 5153 with PC | Soft 5¼-inch disks in paper sleeves with projecting write-on tabs. | [IBM disk history](https://www.ibm.com/history/floppy-disk) |
+| DEC VT100 | Ivory line selector with recessed keys and named host strips. Depress the active key. | Invented accessory borrowing the [VT100 keyboard indicators](https://vt100.net/dec/ek-vt100-tm-002.pdf#page=23). |
+| Lear Siegler ADM-3A | Low bank of mechanical switches with engraved legends and small numbered flags. | Interpret the [front panel switches](https://bitsavers.trailing-edge.com/www.computer.museum.uq.edu.au/pdf/DP-104%20ADM-3A%20Operators%20Manual.pdf#page=31). Avoid the keypad and dial. |
+| Aster 73 | Buff punched job cards in a bent-metal index tray with an amber position marker. | Original design for the fictional desk. |
+| Terminal 74 | A charcoal rack of removable program cartridges, with colour keys matching the desk. | Original design for the fictional desk. |
+
+### Fitting the desk
+
+Measure after cabinet projection and keyboard placement. Use each camera's [geometry](../../lib/crt/cabinets/model.mjs), silhouette, feet, control hit zones and desk plane to position the stack. Match perspective and contact shadows with the monitor. Render label text at device resolution, outside the CRT effects. Measure the longest displayed label, keep one short line and use progressive detail on focus. Let two to six exposed objects fit before offering an overflow action. Keep the cabinet size and PTY geometry independent of the stack.
+
+When the free rectangle disappears or a zoom omits the keyboard or monitor, collapse to a small edge handle showing count and attention. Prefer existing chrome or a gutter away from terminal content. Hover or keyboard focus reveals a temporary shelf, click or tap pins it, and Escape or selection dismisses it. Keep the route from handle to shelf open, provide a short departure grace period, and never require exact hover timing. Suppress hover while dragging, selecting, scrolling or reporting terminal mouse input. Never steal shell focus on pointer entry. Support a keyboard action from every view and a plain list even when the artwork is off.
+
+Check every cabinet with 1, 4 and 12 sessions, long labels, full desk, tube, focus, direct text, split-screen sizes, display scaling and live resizing. A show/hide cycle must issue zero PTY resizes. Require visible focus, status text independent of colour, stable hit targets, and direct access to every obscured control. The conversation mock uses illustrative CSS breakpoints. Production should use measured fit and a small margin between the hide and show thresholds.

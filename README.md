@@ -1,6 +1,13 @@
 # Afterlight
 
-A macOS terminal that runs your login shell inside a modeled CRT workstation. Choose from seven desks, tune the picture, and pan or zoom in to see how the display draws the text. Tabs run regular shell sessions, so installed command-line tools work as they do in other terminals.
+A macOS terminal that puts your login shell inside one of seven modeled CRT desks. Type on an animated keyboard, tune the picture, or zoom in to see individual scanlines and phosphors.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/terminal-preview.jpg">
+  <img src="docs/media/terminal-preview.gif" width="920" height="378" alt="Four vintage desks cycle on the left as their keys move. On the right a band of light rolls down the green Aster 73 screen.">
+</picture>
+
+[Build on macOS](#build-on-macos) · [Terminal guide](apps/terminal/README.md) · [CRT library](lib/crt/README.md) · [Project write-up and demos with sound](https://codeandlife.com/2026/12/26/i-put-my-terminal-inside-a-crt/)
 
 ## Build on macOS
 
@@ -15,6 +22,15 @@ cd afterlight
 The build prints the path to `Afterlight.app` under `.build/`. Run `./build.sh --install` to install or update `~/Applications/Afterlight.app`. Finish your active sessions and quit the app before updating. The local bundle uses ad hoc signing and requires no Apple Developer Program membership.
 
 See the [terminal guide](apps/terminal/README.md) for controls, development startup, and tests. The build downloads Electron and JavaScript dependencies. The baked cabinets and keyboard audio are included.
+
+## Tune the picture
+
+Use **Discover** to explore new looks and **Compare** to see how two settings interact. Pan and zoom the previews together, then save the result as a theme.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/theme-preview.jpg">
+  <img src="docs/media/theme-preview.gif" width="680" height="462" alt="Discover previews different picture settings, then Compare shows a grid of colour and bloom variations on the same terminal text.">
+</picture>
 
 ## CRT library and browser apps
 

@@ -44,6 +44,8 @@
     <div class="identity"><b>Session</b><span id="status" role="status">Starting…</span></div>
     <div id="folder"></div>
     <button id="open" disabled>New window in folder… <kbd>⌘O</kbd></button>
+    <button id="save-machine" type="button">Save machine as…</button>
+    <button id="open-machine" type="button">Open saved machine…</button>
     <button id="end" disabled>End session</button>
   </section>
   <section id="options" aria-label="Display settings" hidden>
@@ -82,6 +84,17 @@
   </div>
   <div id="notice" role="alert" hidden></div>
 </main>
+<dialog id="machine-dialog" aria-labelledby="machine-title">
+  <h2 id="machine-title">Saved machines</h2>
+  <form id="machine-save-form" hidden>
+    <label>Name <input id="machine-name" maxlength="80" required></label>
+    <label><input id="machine-folder" type="checkbox"> Remember this window’s starting folder</label>
+    <button type="submit">Save machine</button>
+  </form>
+  <div id="machine-list"></div>
+  <p id="machine-error" role="alert"></p>
+  <button id="machine-cancel" type="button">Close</button>
+</dialog>
 <dialog id="explorer" aria-labelledby="explore-title">
   <div class="ex-head">
     <h2 id="explore-title">Themes</h2>

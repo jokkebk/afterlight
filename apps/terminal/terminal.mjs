@@ -149,7 +149,7 @@ window.addEventListener('pointerdown',e=>{
   if(!deck.contains(e.target))hide();
 },true);
 window.addEventListener('keydown',e=>{
-  if($('explorer').open)return;
+  if($('explorer').open||$('machine-dialog').open)return;
   if(e.metaKey&&e.shiftKey&&e.code==='KeyE'){
     e.preventDefault();openThemes('discover');return;
   }
@@ -256,7 +256,7 @@ async function launch(s){
 }
 function newTab(){
   const t=new Terminal({
-  cols:term?.cols??80,rows:term?.rows??24,scrollback:5000,allowProposedApi:true,logLevel:'off',
+  cols:term?.cols??model().cols,rows:term?.rows??model().rows,scrollback:5000,allowProposedApi:true,logLevel:'off',
   fontFamily:'Menlo, monospace',fontSize:18,fontWeight:500,minimumContrastRatio:4.5,
   cursorBlink:false,macOptionIsMeta:false,linkHandler:{activate(){}},
   theme:{background:'#030805',foreground:'#e7f6e8',cursor:'#aaffba',cursorAccent:'#041308',
@@ -380,6 +380,11 @@ function sendKey(name,light,symbol){
 }
 
 info=await desktop.info();
+if(info.startup){
+  monitor.value=info.startup.picture.model;
+  graphics.checked=info.startup.picture.graphics;
+  selectVideo(monitor.value,info.startup.picture);
+}
 await prepareFonts(info.monaco);
 $('folder').textContent=$('folder').title=info.cwd;
 $('open').disabled=browserDemo;
@@ -398,7 +403,7 @@ async function loadMachine(requested){
   selectVideo(monitor.value,requested);
   const m=await crt.load(monitor.value);
   if(m){
-    try{localStorage.setItem('afterlight.machine',m.id);}catch{}
+    if(!info.startup)try{localStorage.setItem('afterlight.machine',m.id);}catch{}
     rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;
   }
 }
@@ -426,6 +431,47 @@ machineCards({crt,monaco:info.monaco,notice,
     if(!broken&&monitor.value===s.model)setView(s.view);
   }
 });
+// Local labels and folders never enter the portable PNG record.
+const machineDialog=$('machine-dialog'),machineList=$('machine-list');
+async function showMachines(saving){
+  if(browserDemo||broken||$('explore').disabled)return;
+  menu();hide();$('machine-error').textContent='';
+  $('machine-save-form').hidden=!saving;machineList.hidden=saving;
+  if(saving){$('machine-name').value='';$('machine-folder').checked=false;}
+  else{
+    machineList.replaceChildren();
+    try{
+      const items=await desktop.machinesList();
+      if(!items.length)machineList.textContent='No saved machines yet.';
+      for(const item of items){
+        const row=document.createElement('div'),open=document.createElement('button'),remove=document.createElement('button');
+        open.type=remove.type='button';open.textContent=item.label+' · '+item.picture.model;
+        remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+item.label);
+        open.onclick=async()=>{try{if(await desktop.machinesOpen(item.id))machineDialog.close();}
+          catch{$('machine-error').textContent='Could not open this machine.';}};
+        remove.onclick=async()=>{if(!confirm('Delete saved machine “'+item.label+'”?'))return;
+          try{await desktop.machinesDelete(item.id);machineDialog.close();await showMachines(false);}
+          catch{$('machine-error').textContent='Could not delete this machine.';}};
+        row.append(open,remove);machineList.append(row);
+      }
+    }catch{$('machine-error').textContent='Could not read the saved machines.';}
+  }
+  machineDialog.showModal();
+  (saving?$('machine-name'):(machineList.querySelector('button')??$('machine-cancel'))).focus();
+}
+$('save-machine').hidden=$('open-machine').hidden=browserDemo;
+$('save-machine').onclick=()=>showMachines(true);
+$('open-machine').onclick=()=>showMachines(false);
+$('machine-cancel').onclick=()=>machineDialog.close();
+machineDialog.addEventListener('close',()=>term.focus());
+$('machine-save-form').onsubmit=async event=>{
+  event.preventDefault();
+  const picture={...current(),graphics:graphics.checked,view:document.body.dataset.view==='clean'?previousCRT:document.body.dataset.view};
+  try{
+    if(await desktop.machinesSave($('machine-name').value,$('machine-folder').checked,picture))machineDialog.close();
+    else $('machine-error').textContent='Enter a name for this machine.';
+  }catch{$('machine-error').textContent='Could not save this machine.';}
+};
 function openThemes(kind){
   if(broken||$('explore').disabled||$('explorer').open)return;
   menu();hide();explore(kind);
@@ -436,7 +482,9 @@ window.addEventListener('pagehide',()=>{
   crt.dispose();
   for(const s of shells.values())s.term.dispose();
 },{once:true});
-monitor.onchange();
-setView('desk');
+await loadMachine(info.startup?.picture);
+if(info.startup&&!broken)crt.tune.apply(info.startup.picture,false);
+setView(info.startup?.picture.view??'desk');
+info.startup=null;
 show(3400);
 await launch(tab);

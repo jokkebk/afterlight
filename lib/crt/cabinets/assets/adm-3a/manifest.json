@@ -1,0 +1,104 @@
+{
+  "id": "adm-3a",
+  "title": "Lear Siegler ADM-3A",
+  "family": "classic",
+  "version": 1,
+  "geometryStatus": "Photograph-guided interpretation. Dimensions and radii are estimated for this fixed view. No physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    400,
+    300
+  ],
+  "tube": {
+    "center": [
+      0,
+      13,
+      -10
+    ],
+    "size": [
+      277,
+      207.75
+    ],
+    "radius": 495,
+    "shape": "sphere",
+    "cornerRadius": 22
+  },
+  "camera": {
+    "distance": 1380,
+    "viewWidth": 436,
+    "viewHeight": 324
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "curved hood",
+      "blue lower shell",
+      "integral keyboard apron"
+    ],
+    "horizontalZones": [],
+    "verticalZones": []
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "https://commons.wikimedia.org/wiki/File:Adm3aimage.jpg",
+    "https://vintagecomputer.ca/wp-content/uploads/2015/01/LSI-ADM3A-full-keyboard.jpg",
+    "https://deramp.com/downloads/mfe_archive/030-Terminals/LearSiegler/ADM-3A/Lear%20Siegler%20ADM3A%20operators%20manual.pdf",
+    "https://ergosplits.ru/imgs/terminal_ADM-3A_keyboard.jpg"
+  ],
+  "markings": [
+    "LSi",
+    "ADM",
+    "Information Displays"
+  ],
+  "designRevision": 2,
+  "nativeTube": {
+    "center": [
+      0,
+      13,
+      -10
+    ],
+    "size": [
+      277,
+      207.75
+    ],
+    "radius": 495,
+    "shape": "sphere",
+    "cornerRadius": 22
+  },
+  "nativeFrontSize": [
+    400,
+    300
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 128,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1744,
+      1296
+    ],
+    "basisSize": [
+      436,
+      324
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective, parallel to Z, off-axis shift from eyeY and aimY",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 56.96,
+    "scriptSha256": "2ee8df96e531f46357e671a410b67a95902df5696fd4a6c8cb7c86e242d0db2f"
+  },
+  "mesh": {
+    "vertices": 12749,
+    "polygons": 12354
+  }
+}

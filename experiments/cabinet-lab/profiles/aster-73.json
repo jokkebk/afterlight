@@ -1,0 +1,120 @@
+{
+  "id": "aster-73",
+  "title": "Aster 73 \u00b7 imaginary 1973 picture monitor",
+  "family": "walnut-instrument",
+  "version": 1,
+  "designRevision": 2,
+  "geometryStatus": "Original fictional design inspired by early-1970s domestic and laboratory equipment. All dimensions, materials and controls are authored, not historical measurements.",
+  "units": "mm",
+  "frontSize": [
+    400,
+    310
+  ],
+  "tube": {
+    "center": [
+      -21,
+      14,
+      -12
+    ],
+    "size": [
+      300,
+      225
+    ],
+    "radius": 530,
+    "shape": "sphere",
+    "cornerRadius": 28
+  },
+  "camera": {
+    "distance": 1300,
+    "viewWidth": 420,
+    "viewHeight": 330
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "walnut rim",
+      "knob dimensions",
+      "speaker grille"
+    ],
+    "horizontalZones": [
+      [
+        -155,
+        60
+      ]
+    ],
+    "verticalZones": [
+      [
+        -65,
+        95
+      ]
+    ]
+  },
+  "controls": [
+    {
+      "id": "texture",
+      "type": "dial",
+      "center": [
+        -145,
+        -117,
+        8.2
+      ],
+      "radius": 8,
+      "defaultBinding": "texture"
+    },
+    {
+      "id": "grain",
+      "type": "dial",
+      "center": [
+        -60,
+        -117,
+        8.2
+      ],
+      "radius": 8,
+      "defaultBinding": "grain"
+    },
+    {
+      "id": "band",
+      "type": "dial",
+      "center": [
+        25,
+        -117,
+        8.2
+      ],
+      "radius": 8,
+      "defaultBinding": "band"
+    },
+    {
+      "id": "weave",
+      "type": "dial",
+      "center": [
+        110,
+        -117,
+        8.2
+      ],
+      "radius": 8,
+      "defaultBinding": "weave"
+    }
+  ],
+  "mounts": [
+    {
+      "id": "lower-instrument-panel",
+      "center": [
+        0,
+        -117,
+        -0.8
+      ],
+      "size": [
+        356,
+        32
+      ],
+      "purpose": "Flush control strip entirely inside the continuous gold rim, with labels beside the dials."
+    }
+  ],
+  "referenceLinks": [],
+  "wear": {
+    "version": 1,
+    "kind": "material-endpoint-blend",
+    "prefix": "worn-",
+    "description": "Authored abrasion, scratches, patina and crevice dirt; same mesh and glass, separate material/lighting bake."
+  }
+}

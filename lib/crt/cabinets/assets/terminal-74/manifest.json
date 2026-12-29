@@ -1,0 +1,110 @@
+{
+  "id": "terminal-74",
+  "title": "Symmetric molded terminal housing",
+  "family": "symmetric-terminal",
+  "version": 1,
+  "geometryStatus": "Original fictional enclosure informed by the upper frame of the Commodore 1084 reference, mirrored vertically. Not a historical replica or physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    380,
+    300
+  ],
+  "tube": {
+    "center": [
+      0,
+      0,
+      -15
+    ],
+    "size": [
+      318,
+      238.5
+    ],
+    "radius": 580,
+    "shape": "sphere",
+    "cornerRadius": 22
+  },
+  "camera": {
+    "distance": 1300,
+    "viewWidth": 420,
+    "viewHeight": 330
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "symmetric top and bottom frame",
+      "continuous perimeter seam",
+      "unbroken lower face"
+    ],
+    "horizontalZones": [
+      [
+        -120,
+        120
+      ]
+    ],
+    "verticalZones": [
+      [
+        -80,
+        80
+      ]
+    ]
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "../../../references/images/commodore1084.jpg"
+  ],
+  "markings": [
+    "VIDEO TERMINAL",
+    "01 / MONOCHROME"
+  ],
+  "designRevision": 3,
+  "nativeTube": {
+    "center": [
+      0,
+      0,
+      -15
+    ],
+    "size": [
+      318,
+      238.5
+    ],
+    "radius": 580,
+    "shape": "sphere",
+    "cornerRadius": 22
+  },
+  "nativeFrontSize": [
+    380,
+    300
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 96,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1680,
+      1320
+    ],
+    "basisSize": [
+      420,
+      330
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective, parallel to Z, off-axis shift from eyeY and aimY",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 87.02,
+    "scriptSha256": "7c486d1c12ab4e5275b8017bdb3a7e6e5ba4e39bc4308d1676a5d28f29bf688b"
+  },
+  "mesh": {
+    "vertices": 14365,
+    "polygons": 13092
+  }
+}

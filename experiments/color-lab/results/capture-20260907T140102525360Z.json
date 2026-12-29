@@ -1,0 +1,59 @@
+{
+  "model": "color-0.1",
+  "kind": "capture",
+  "settings": {
+    "mode": "mono",
+    "display": "amber",
+    "dither": 0.5,
+    "spread": 0.65,
+    "drive": 0.85,
+    "exposure": 1,
+    "transfer": "srgb",
+    "gamma": 2.4,
+    "phase": 0
+  },
+  "input": {
+    "kind": "authored",
+    "scene": "landscape"
+  },
+  "palette": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "background": null,
+  "source": [
+    320,
+    200
+  ],
+  "output": [
+    960,
+    720
+  ],
+  "info": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "timerAvailable": true
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "saved": "2026-09-07T14:01:02.525360+00:00",
+  "sourceSha256": {
+    "experiments/color-lab/app.mjs": "abd1d2fb612cf4f172a555d89300356e8225b94a056f4bf1c06b661cac73146e",
+    "experiments/color-lab/gpu.mjs": "39908a40f6d768f1a3673b6d781c48236e9ca28f23f15916f974687aaea6e272",
+    "experiments/color-lab/model.mjs": "d8b05274f4cc2ff8e1cb68518752153aa8c4c6449cea2820e9a471836220dbb7",
+    "experiments/color-lab/source.mjs": "660478552519f27b4dc689ae4a788d60253c62860133b9d8c92ce948e805686f",
+    "experiments/color-lab/test-model.mjs": "a038e433a5bf20027965a6bddb6505e41b83500764f05ac8e947c48cda62cb7f",
+    "experiments/color-lab/validate.mjs": "819dad71ab01497134c229457d427b5de8c508296746f29f6042acb39ac5d18d",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  },
+  "image": "experiments/color-lab/results/capture-20260907T140102525360Z.png"
+}

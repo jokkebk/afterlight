@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <title>Phase Break · Afterlight arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><p class="eyebrow"><span class="brand-mark">a/</span> AFTERLIGHT ARCADE <span class="edition">NO. 001</span></p>
+      <h1>PHASE<span>BREAK</span><span class="title-dot">.</span></h1></div>
+    <p class="tagline">A familiar game.<br>A change of polarity.</p>
+  </header>
+  <section class="machine" aria-label="Phase Break game">
+    <div class="machine-top"><span>DUAL-POLARITY SYSTEM</span><span><i class="power-light"></i> READY TO PLAY</span></div>
+    <div class="screen-well">
+      <div class="screen" id="arena" tabindex="0" aria-label="Game arena. Move with arrow keys or A and D. Space launches or switches polarity. P pauses." aria-describedby="instructions">
+        <canvas id="native" width="320" height="240" aria-label="Breakout game board"></canvas>
+        <canvas id="crt" width="640" height="480" aria-hidden="true"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="overlay-kicker">BREAKOUT, WITH A SWITCH</p>
+            <h2 id="overlay-title">Same ball.<br>Two possibilities.</h2>
+            <p id="overlay-copy">Cyan breaks cyan. Amber breaks amber.<br>Switch at the right moment. Keep the rally alive.</p>
+            <button class="start-button" id="start">Start game <span>↗</span></button>
+            <p class="overlay-hint" id="overlay-hint">3 sectors · 3 lives · one more try</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="machine-bottom"><span class="machine-name">AFTERLIGHT <b>PB—01</b></span><span class="vents" aria-hidden="true">||||||||||||||||||||||||</span><span id="display-label">PHOSPHOR / RGB</span></div>
+  </section>
+  <div class="playbar">
+    <p id="instructions"><span class="keyboard-instructions"><kbd>←</kbd><kbd>→</kbd> move <span class="separator">/</span> <kbd>SPACE</kbd> switch <span class="separator">/</span> <kbd>P</kbd> pause</span><span class="touch-instructions">Drag inside the screen to move. Tap below to switch.</span></p>
+    <div class="game-actions"><button id="phase" class="phase-button">− Cyan <span>Switch polarity</span></button><button id="pause" disabled>Pause</button></div>
+  </div>
+  <section class="lower" aria-label="Game and display settings">
+    <div class="rule"><span class="rule-number">01 / THE TWIST</span><p>Match the brick. Make the break.<br><span>Opposite colors bounce. Consecutive breaks build a ×5 chain.</span></p></div>
+    <details id="settings"><summary>Tune the display <span>＋</span></summary><div class="settings-body">
+      <label>Output <select id="output"><option value="crt">CRT phosphor</option><option value="native">Clean pixels</option></select></label>
+      <label>Afterglow <select id="decay"><option value="0">Off</option><option value="0.012" selected>Short</option><option value="0.032">Long</option></select></label>
+      <label>Detail <select id="quality"><option value="2" selected>640 × 480</option><option value="3">960 × 720</option></select></label>
+      <label class="check"><input id="frame" type="checkbox" checked> Surround</label>
+      <label class="check"><input id="sound" type="checkbox"> Sound</label>
+      <button id="restart">New game</button>
+    </div></details>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer><a href="../afterlight-arcade/">Starward + Sunskimmer · Two new games ↗</a><a href="README.md">About this game ↗</a></footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

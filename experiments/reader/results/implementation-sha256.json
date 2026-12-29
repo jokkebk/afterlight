@@ -1,0 +1,20 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "experiments/reader/README.md": "31627cc5bfd9829401813846e82b9c567fddca04c2150534124c611ef8889407",
+    "experiments/reader/app.mjs": "5c096475077824da877ad0b29f382aea4876b5684ce8804b421c1274c0c28e5f",
+    "experiments/reader/index.html": "7ac8dadd47123275cfce3d1f9fd31835ff1c8ff4f231a8e5b141f2e3d830aa69",
+    "experiments/reader/interaction-checks.html": "b30fe1c60473a2dc4f6d01d4821a141db6f7676f34347c3765723e00a97e5af0",
+    "experiments/reader/interaction-checks.mjs": "bcceeff3397d8018af7fd05c8c7f10135f8d8352187d800f32615faa8ae36c0b",
+    "experiments/reader/markdown.mjs": "e0be09f2c8cd2da69cb8cc4b9f9d54e1cd26303a9d4f8311c7f720443aaf86c2",
+    "experiments/reader/renderer.mjs": "b6e0d45d3f3d3ab3dabbfe30c501a1f50cdf274443f5165a1af543b3d45203f0",
+    "experiments/reader/serve.py": "75cbc277bc0b1b5475dbddd757826806df53e92f3d0b3baaa11930cacbf78733",
+    "experiments/reader/style.css": "ca2fdfd9a0494157fa91e73a93f5df46d0609e632ce6c44128217bcfd661c28b",
+    "experiments/reader/test-markdown.mjs": "cced71d92561ca618a2f50980c6f6acee21b8f3e9edf9874512559fb786d7bd8",
+    "experiments/reader/validate.html": "e50aa1e28cbcfe750c008eb847ab929e2e41f6b7a17f1241d1cf1c8154136432",
+    "experiments/reader/validate.mjs": "073a8c4eb5393edac0b3efae2ccda409796327fb5e4c8f9420d015f7ef36a255",
+    "experiments/reader/welcome.md": "469df066d544e80a62e74e8d66f4bb3d13dfb74ea62d8044c28a8a40e3a18a35",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  }
+}

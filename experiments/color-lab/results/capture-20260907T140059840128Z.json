@@ -1,0 +1,129 @@
+{
+  "model": "color-0.1",
+  "kind": "capture",
+  "settings": {
+    "mode": "c64",
+    "display": "rgb",
+    "dither": 0.5,
+    "spread": 0.65,
+    "drive": 0.85,
+    "exposure": 1,
+    "transfer": "srgb",
+    "gamma": 2.4,
+    "phase": 0
+  },
+  "input": {
+    "kind": "authored",
+    "scene": "landscape"
+  },
+  "palette": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0.5058823529411764,
+      0.2,
+      0.2196078431372549
+    ],
+    [
+      0.4588235294117647,
+      0.807843137254902,
+      0.7843137254901961
+    ],
+    [
+      0.5568627450980392,
+      0.23529411764705882,
+      0.592156862745098
+    ],
+    [
+      0.33725490196078434,
+      0.6745098039215687,
+      0.30196078431372547
+    ],
+    [
+      0.1803921568627451,
+      0.17254901960784313,
+      0.6078431372549019
+    ],
+    [
+      0.9294117647058824,
+      0.9450980392156862,
+      0.44313725490196076
+    ],
+    [
+      0.5568627450980392,
+      0.3137254901960784,
+      0.1607843137254902
+    ],
+    [
+      0.3333333333333333,
+      0.2196078431372549,
+      0
+    ],
+    [
+      0.7686274509803922,
+      0.4235294117647059,
+      0.44313725490196076
+    ],
+    [
+      0.2901960784313726,
+      0.2901960784313726,
+      0.2901960784313726
+    ],
+    [
+      0.4823529411764706,
+      0.4823529411764706,
+      0.4823529411764706
+    ],
+    [
+      0.6627450980392157,
+      1,
+      0.6235294117647059
+    ],
+    [
+      0.4392156862745098,
+      0.42745098039215684,
+      0.9215686274509803
+    ],
+    [
+      0.6980392156862745,
+      0.6980392156862745,
+      0.6980392156862745
+    ]
+  ],
+  "background": 11,
+  "source": [
+    320,
+    200
+  ],
+  "output": [
+    960,
+    720
+  ],
+  "info": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "timerAvailable": true
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "saved": "2026-09-07T14:00:59.840128+00:00",
+  "sourceSha256": {
+    "experiments/color-lab/app.mjs": "abd1d2fb612cf4f172a555d89300356e8225b94a056f4bf1c06b661cac73146e",
+    "experiments/color-lab/gpu.mjs": "39908a40f6d768f1a3673b6d781c48236e9ca28f23f15916f974687aaea6e272",
+    "experiments/color-lab/model.mjs": "d8b05274f4cc2ff8e1cb68518752153aa8c4c6449cea2820e9a471836220dbb7",
+    "experiments/color-lab/source.mjs": "660478552519f27b4dc689ae4a788d60253c62860133b9d8c92ce948e805686f",
+    "experiments/color-lab/test-model.mjs": "a038e433a5bf20027965a6bddb6505e41b83500764f05ac8e947c48cda62cb7f",
+    "experiments/color-lab/validate.mjs": "819dad71ab01497134c229457d427b5de8c508296746f29f6042acb39ac5d18d",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  },
+  "image": "experiments/color-lab/results/capture-20260907T140059840128Z.png"
+}

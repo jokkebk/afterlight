@@ -1,0 +1,61 @@
+{
+  "id": "terminal-74",
+  "title": "Symmetric molded terminal housing",
+  "family": "symmetric-terminal",
+  "version": 1,
+  "geometryStatus": "Original fictional enclosure informed by the upper frame of the Commodore 1084 reference, mirrored vertically. Not a historical replica or physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    380,
+    300
+  ],
+  "tube": {
+    "center": [
+      0,
+      0,
+      -15
+    ],
+    "size": [
+      318,
+      238.5
+    ],
+    "radius": 580,
+    "shape": "sphere",
+    "cornerRadius": 22
+  },
+  "camera": {
+    "distance": 1300,
+    "viewWidth": 420,
+    "viewHeight": 330
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "symmetric top and bottom frame",
+      "continuous perimeter seam",
+      "unbroken lower face"
+    ],
+    "horizontalZones": [
+      [
+        -120,
+        120
+      ]
+    ],
+    "verticalZones": [
+      [
+        -80,
+        80
+      ]
+    ]
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "../../../references/images/commodore1084.jpg"
+  ],
+  "markings": [
+    "VIDEO TERMINAL",
+    "01 / MONOCHROME"
+  ],
+  "designRevision": 3
+}

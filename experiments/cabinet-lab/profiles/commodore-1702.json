@@ -1,0 +1,12 @@
+{
+  "designRevision": 2,
+  "id":"commodore-1702", "title":"Commodore 1702 study", "family":"layered-rim", "version":1,
+  "geometryStatus":"Photo-proportioned reconstruction; dimensions and radius are authored estimates, not physical measurements.",
+  "units":"mm", "frontSize":[360,328],
+  "tube":{"center":[0,22,-10],"size":[286,214.5],"radius":520,"shape":"sphere","cornerRadius":16},
+  "camera":{"distance":1200,"viewWidth":400,"viewHeight":360},
+  "stretch":{"policy":"rebuild-and-rebake","preserve":["rim cross section","corner radii","controls"],"horizontalZones":[[-120,120]],"verticalZones":[[-65,100]]},
+  "controls":[{"id":"power","type":"button","center":[157,-113,3],"size":[17,12],"defaultBinding":"power"}],
+  "mounts":[{"id":"lower-panel","center":[-23,-143,1],"size":[280,23],"purpose":"Optional replacement panel for app controls; original cover is closed in this study."}],
+  "referenceLinks":["https://www.zimmers.net/anonftp/pub/cbm/manuals/monitors/1702_Monitor_Users_Manual.pdf","https://commons.wikimedia.org/wiki/File:Commodore_1702_(made_by_JVC)_front.jpg"]
+}

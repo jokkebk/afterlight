@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141713"><title>Aster 73 · Afterlight picture lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="wordmark" href="../cabinet-lab/">◈ AFTERLIGHT</a><h1>Aster 73</h1><nav><a href="#adjustments">Adjustments ↓</a><a href="../cabinet-lab/">Visual studio ↗</a></nav></header>
+<main>
+<section class="instrument" aria-label="Aster 73 monitor and chassis controls">
+  <div class="monitor" id="monitor"><canvas id="screen" width="1260" height="990" aria-label="CRT picture in the walnut Aster 73 chassis"></canvas><div id="chassis-controls"></div><div id="loading" role="status">Warming up the picture…</div></div>
+  <div class="transport"><span class="live-light" id="live-light"></span><span id="transport-label">LIVE PICTURE</span><span class="transport-spacer"></span><button id="power" aria-pressed="true">Power on</button><button id="pause" aria-pressed="false">Pause motion</button><button id="compare" aria-pressed="false">Bypass effects</button><button id="capture" title="Pause and save the displayed monitor as a PNG">Save picture ↓</button></div>
+</section>
+<section id="adjustments" class="console" aria-label="Picture adjustments">
+ <div class="console-top"><div><p class="eyebrow">01 / CHARACTER</p><div class="presets" role="group" aria-label="Effect presets"><button data-preset="off" aria-pressed="false">Off</button><button data-preset="subtle" aria-pressed="true">Subtle</button><button data-preset="exaggerated" aria-pressed="false">Exaggerated</button></div></div><p id="preset-note">A quiet, gently imperfect picture.</p></div>
+ <div class="effects" id="effect-controls"></div>
+ <div class="wear-control"><label class="slider-label" for="wear"><span>CABINET WEAR <output id="wear-value">Lightly used</output></span><input id="wear" type="range" min="0" max="1" step="0.01" value="0.25"></label><p>Pristine <span>Scratches, chipped edges, dirt around the controls.</span> Well used</p></div>
+ <div class="lower-controls">
+  <label class="select-label">PICTURE<select id="scene"><option value="ident">Station ident</option><option value="text">After-hours text</option><option value="grid">Crosshatch</option><option value="gray">Mid-gray field</option><option value="bars">Color bars</option></select></label>
+  <label class="select-label">PHOSPHOR<select id="phosphor"><option value="clean">Warm color</option><option value="amber">Amber</option><option value="green">Green</option></select></label>
+  <label class="slider-label" for="brightness"><span>PICTURE LEVEL <output id="brightness-value">100%</output></span><input id="brightness" type="range" min="0.25" max="1.5" step="0.01" value="1"></label>
+  <label class="slider-label" for="room"><span>ROOM LIGHT <output id="room-value">85%</output></span><input id="room" type="range" min="0.1" max="1.4" step="0.01" value="0.85"></label>
+ </div>
+ <details id="fine-tune"><summary>Fine adjustments <span>Roll timing, saved looks & the instrument</span></summary><div class="fine-grid">
+  <label class="slider-label" for="speed"><span>ROLL SPEED <output id="speed-value"></output></span><input id="speed" type="range" min="0" max="0.4" step="0.005" value="0.085"></label>
+  <label class="select-label">DIRECTION<select id="direction"><option value="1">Down the screen ↓</option><option value="-1">Up the screen ↑</option></select></label>
+  <label class="slider-label" for="width"><span>BAND WIDTH <output id="width-value"></output></span><input id="width" type="range" min="0.08" max="0.8" step="0.01" value="0.28"></label>
+  <label class="slider-label" for="seed"><span>GRAIN PATTERN <output id="seed-value"></output></span><input id="seed" type="range" min="0" max="65535" step="1" value="1973"></label>
+ </div><div class="file-actions"><button id="save-look">Save look ↓</button><button id="load-look">Load look ↑</button><input type="file" id="look-file" accept="application/json,.json" hidden><button id="reset">Reset instrument</button><a href="../../lib/crt/cabinets/assets/aster-73/front.glb" download="aster-73.glb">Download 3D chassis ↗</a></div>
+ <p class="about">The Aster 73 is an original, fictional design: walnut, satin aluminum, a curved glass tube and four inset dials. Cabinet wear blends pristine and worn material bakes, including their response to light; it does not age the phosphor. Its 3D front assembly is rendered from a fixed viewpoint, with baked screen-to-chassis lighting. Grain and weave affect the signal; texture stays on the tube. The rolling band is an artistic interference effect. These are appearance studies, not a calibrated historical monitor.</p><p class="about">Drag a chassis dial horizontally or vertically. Tab to a dial and use the arrow keys for small changes. The sliders offer the same adjustments. Motion starts paused when your device requests reduced motion. <a href="README.md">Model notes</a> · <a href="validate.html">Validation</a></p>
+ </details>
+</section>
+<p id="status" role="status" aria-live="polite">Preparing the instrument.</p>
+<footer><span>ASTER ELECTRONIC INSTRUMENTS <span class="footer-dot">•</span> MODEL 73</span><span>BUILT FOR THE BEAUTY OF A SIGNAL.</span></footer>
+</main><script type="module" src="app.mjs"></script></body></html>

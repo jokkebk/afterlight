@@ -1,0 +1,882 @@
+{
+  "created": "2026-09-11T20:06:43.869Z",
+  "suite": "gpu",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "effects CPU/GPU comparison",
+    "cabinet CPU/GPU comparison",
+    "No browser JavaScript errors"
+  ],
+  "errors": [],
+  "physicalCalibration": false,
+  "results": {
+    "effects": {
+      "created": "2026-09-11T20:06:44.454Z",
+      "model": "aster-effects-1",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "renderer": "WebKit WebGL",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "absoluteTolerance": 0.00025,
+      "cases": [
+        {
+          "name": "signal/off/80x60/0s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "signal/off/80x60/0.137s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "signal/off/80x60/127.19s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "signal/off/80x60/86400s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/80x60/0s",
+          "maxAbsolute": 0.000011324882507324219,
+          "rmse": 7.462668790031056e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/80x60/0.137s",
+          "maxAbsolute": 0.000010877847671508789,
+          "rmse": 6.989657970427454e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/80x60/127.19s",
+          "maxAbsolute": 0.000011622905731201172,
+          "rmse": 6.961543903519743e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/80x60/86400s",
+          "maxAbsolute": 0.000012166798114776611,
+          "rmse": 6.981653941960649e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/80x60/0s",
+          "maxAbsolute": 0.0001405477523803711,
+          "rmse": 0.000010541596809036523,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/80x60/0.137s",
+          "maxAbsolute": 0.00013968348503112793,
+          "rmse": 0.000010372740022068597,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/80x60/127.19s",
+          "maxAbsolute": 0.0001391768455505371,
+          "rmse": 0.000010455374361839756,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/80x60/86400s",
+          "maxAbsolute": 0.00013905763626098633,
+          "rmse": 0.000010395854165996986,
+          "pass": true
+        },
+        {
+          "name": "surface/off/80x60/0s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "surface/off/80x60/0.137s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "surface/off/80x60/127.19s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "surface/off/80x60/86400s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 80",
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/80x60/0s",
+          "maxAbsolute": 0.0000029802322387695312,
+          "rmse": 3.747456819400003e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/80x60/0.137s",
+          "maxAbsolute": 0.000003337860107421875,
+          "rmse": 3.616649422467219e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/80x60/127.19s",
+          "maxAbsolute": 0.0000032782554626464844,
+          "rmse": 4.3384246925007884e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/80x60/86400s",
+          "maxAbsolute": 0.0000029802322387695312,
+          "rmse": 3.747456819400003e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/80x60/0s",
+          "maxAbsolute": 0.00003898143768310547,
+          "rmse": 0.000003971125080537639,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/80x60/0.137s",
+          "maxAbsolute": 0.000035881996154785156,
+          "rmse": 0.0000038965724950179986,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/80x60/127.19s",
+          "maxAbsolute": 0.00003826618194580078,
+          "rmse": 0.000005174738284476878,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/80x60/86400s",
+          "maxAbsolute": 0.00003898143768310547,
+          "rmse": 0.000003971125080537639,
+          "pass": true
+        },
+        {
+          "name": "signal/off/320x240/0s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "signal/off/320x240/0.137s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "signal/off/320x240/127.19s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "signal/off/320x240/86400s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "signal zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/320x240/0s",
+          "maxAbsolute": 0.00002086162567138672,
+          "rmse": 9.977086797357386e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/320x240/0.137s",
+          "maxAbsolute": 0.00002269446849822998,
+          "rmse": 9.838966386449827e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/320x240/127.19s",
+          "maxAbsolute": 0.00002282857894897461,
+          "rmse": 9.667584731456304e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/subtle/320x240/86400s",
+          "maxAbsolute": 0.000019498169422149658,
+          "rmse": 9.682414863203934e-7,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/320x240/0s",
+          "maxAbsolute": 0.00015282630920410156,
+          "rmse": 0.00000960800150099703,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/320x240/0.137s",
+          "maxAbsolute": 0.00015312433242797852,
+          "rmse": 0.000009543513284678299,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/320x240/127.19s",
+          "maxAbsolute": 0.00014916807413101196,
+          "rmse": 0.00000954561686680758,
+          "pass": true
+        },
+        {
+          "name": "signal/exaggerated/320x240/86400s",
+          "maxAbsolute": 0.00015339255332946777,
+          "rmse": 0.000009213799986304094,
+          "pass": true
+        },
+        {
+          "name": "surface/off/320x240/0s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "surface/off/320x240/0.137s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "surface/off/320x240/127.19s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "surface/off/320x240/86400s",
+          "maxAbsolute": 0,
+          "rmse": 0,
+          "pass": true
+        },
+        {
+          "name": "surface zero-cost texture bypass 320",
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/320x240/0s",
+          "maxAbsolute": 0.000003337860107421875,
+          "rmse": 3.68464997527038e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/320x240/0.137s",
+          "maxAbsolute": 0.000003337860107421875,
+          "rmse": 3.710041650823598e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/320x240/127.19s",
+          "maxAbsolute": 0.0000034570693969726562,
+          "rmse": 4.742539981814214e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/subtle/320x240/86400s",
+          "maxAbsolute": 0.000003337860107421875,
+          "rmse": 3.68464997527038e-7,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/320x240/0s",
+          "maxAbsolute": 0.000041365623474121094,
+          "rmse": 0.0000037394515147736532,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/320x240/0.137s",
+          "maxAbsolute": 0.00004029273986816406,
+          "rmse": 0.0000037526341347795793,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/320x240/127.19s",
+          "maxAbsolute": 0.000041484832763671875,
+          "rmse": 0.000004967684186148032,
+          "pass": true
+        },
+        {
+          "name": "surface/exaggerated/320x240/86400s",
+          "maxAbsolute": 0.000041365623474121094,
+          "rmse": 0.000003739451365166597,
+          "pass": true
+        },
+        {
+          "name": "Full-size surface, narrow reverse roll, alternate seed, one hour",
+          "maxAbsolute": 0.000057816505432128906,
+          "rmse": 0.0000028337446636731222,
+          "pass": true
+        },
+        {
+          "name": "Feedback texture rejected",
+          "pass": true
+        },
+        {
+          "name": "Identical time after arbitrary call history",
+          "pass": true
+        },
+        {
+          "name": "No WebGL errors",
+          "pass": true,
+          "error": 0
+        },
+        {
+          "name": "Dispose is idempotent and prevents reuse",
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "performance": {
+        "gpuMs": null,
+        "cpuSubmissionMs": {
+          "median": 0,
+          "p95": 0,
+          "samples": 12
+        },
+        "conditions": "3 warm-ups, 12 samples; 320×240 signal + 960×720 surface at exaggerated settings; excludes upload, phosphor, cabinet, readback, and browser presentation. GPU timings require non-disjoint timer queries."
+      },
+      "physicalCalibration": false
+    },
+    "cabinet": {
+      "model": "cabinet-0.1",
+      "kind": "validation",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "info": {
+        "renderer": "WebKit WebGL",
+        "vendor": "WebKit",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "timerAvailable": false
+      },
+      "meansCases": [
+        {
+          "name": "linear region means / basis row orientation",
+          "maxAbsolute": 0.000004857033487848383,
+          "pass": true
+        }
+      ],
+      "cases": [
+        {
+          "cabinet": "commodore-1702",
+          "name": "exposure scale",
+          "parameters": {
+            "name": "exposure scale",
+            "exposure": 0.7,
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "commodore-1702",
+          "name": "flat reading plane",
+          "parameters": {
+            "name": "flat reading plane",
+            "readingRect": [
+              0.16,
+              0.18,
+              0.68,
+              0.56
+            ],
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "commodore-1702",
+          "name": "room plus screen",
+          "parameters": {
+            "name": "room plus screen",
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "commodore-1702",
+          "name": "no external light",
+          "parameters": {
+            "name": "no external light",
+            "room": 0,
+            "bounce": 1,
+            "glass": 0,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "commodore-1702",
+          "name": "housing transport only",
+          "parameters": {
+            "name": "housing transport only",
+            "room": 0,
+            "bounce": 2,
+            "glass": 0,
+            "power": true,
+            "lightingOnly": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "commodore-1702",
+          "name": "power off retains room",
+          "parameters": {
+            "name": "power off retains room",
+            "room": 0.4,
+            "bounce": 1,
+            "glass": 0.5,
+            "power": false
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "commodore-1702",
+          "name": "no housing response",
+          "parameters": {
+            "name": "no housing response",
+            "room": 0.5,
+            "bounce": 0,
+            "glass": 1,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "exposure scale",
+          "parameters": {
+            "name": "exposure scale",
+            "exposure": 0.7,
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "flat reading plane",
+          "parameters": {
+            "name": "flat reading plane",
+            "readingRect": [
+              0.16,
+              0.18,
+              0.68,
+              0.56
+            ],
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 1,
+          "worst": {
+            "x": 972,
+            "y": 777,
+            "channel": 0,
+            "expected": 159,
+            "actual": 160,
+            "base": [
+              0.30946892499923706,
+              0.28744083642959595,
+              0.23074005544185638,
+              1
+            ],
+            "mask": 0,
+            "light": [
+              0.3490786402852762,
+              0.3326867188340175,
+              0.19607538247330225
+            ],
+            "contributions": [
+              0.00003778278690945942,
+              0.00022732906933621927,
+              0.007789447168222471,
+              0.1311219782120109,
+              0.00003778278690945942,
+              0.00008840574918630821,
+              0.002089841914372905,
+              0.006076297036202941,
+              0,
+              0,
+              0.0001895462824298494,
+              0.0002654280301915939
+            ]
+          },
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "room plus screen",
+          "parameters": {
+            "name": "room plus screen",
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 1,
+          "worst": {
+            "x": 972,
+            "y": 777,
+            "channel": 0,
+            "expected": 159,
+            "actual": 160,
+            "base": [
+              0.30946892499923706,
+              0.28744083642959595,
+              0.23074005544185638,
+              1
+            ],
+            "mask": 0,
+            "light": [
+              0.3490786402852762,
+              0.3326867188340175,
+              0.19607538247330225
+            ],
+            "contributions": [
+              0.00003778278690945942,
+              0.00022732906933621927,
+              0.007789447168222471,
+              0.1311219782120109,
+              0.00003778278690945942,
+              0.00008840574918630821,
+              0.002089841914372905,
+              0.006076297036202941,
+              0,
+              0,
+              0.0001895462824298494,
+              0.0002654280301915939
+            ]
+          },
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "no external light",
+          "parameters": {
+            "name": "no external light",
+            "room": 0,
+            "bounce": 1,
+            "glass": 0,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "housing transport only",
+          "parameters": {
+            "name": "housing transport only",
+            "room": 0,
+            "bounce": 2,
+            "glass": 0,
+            "power": true,
+            "lightingOnly": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "power off retains room",
+          "parameters": {
+            "name": "power off retains room",
+            "room": 0.4,
+            "bounce": 1,
+            "glass": 0.5,
+            "power": false
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "ibm-5153",
+          "name": "no housing response",
+          "parameters": {
+            "name": "no housing response",
+            "room": 0.5,
+            "bounce": 0,
+            "glass": 1,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "exposure scale",
+          "parameters": {
+            "name": "exposure scale",
+            "exposure": 0.7,
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "flat reading plane",
+          "parameters": {
+            "name": "flat reading plane",
+            "readingRect": [
+              0.16,
+              0.18,
+              0.68,
+              0.56
+            ],
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "room plus screen",
+          "parameters": {
+            "name": "room plus screen",
+            "room": 0.65,
+            "bounce": 1,
+            "glass": 0.3,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "no external light",
+          "parameters": {
+            "name": "no external light",
+            "room": 0,
+            "bounce": 1,
+            "glass": 0,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "housing transport only",
+          "parameters": {
+            "name": "housing transport only",
+            "room": 0,
+            "bounce": 2,
+            "glass": 0,
+            "power": true,
+            "lightingOnly": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "power off retains room",
+          "parameters": {
+            "name": "power off retains room",
+            "room": 0.4,
+            "bounce": 1,
+            "glass": 0.5,
+            "power": false
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        },
+        {
+          "cabinet": "aster-73",
+          "name": "no housing response",
+          "parameters": {
+            "name": "no housing response",
+            "room": 0.5,
+            "bounce": 0,
+            "glass": 1,
+            "power": true
+          },
+          "samplePoints": 42,
+          "maxByteError": 0,
+          "worst": null,
+          "pass": true
+        }
+      ],
+      "allPass": true,
+      "notes": "Delivered PNGs are decoded to linear RGB before interpolation; CPU evaluates 16 projected source samples and twelve transport terms. Output error is measured in 8-bit sRGB, threshold 3 levels; assets are uploaded to half-float linear textures. No physical calibration."
+    }
+  },
+  "pass": true,
+  "sourceSha256": {
+    "lib/crt/effects-model.mjs": "fa2dac879cb6b7d2fcc18a7b3b5b7b9c9228510911e5cb0b8b5073765a7ea82e",
+    "lib/crt/effects.mjs": "dc7933a3ce83125f0a12867f41d1aa0cb1545c5a70fcfdd267667b315473e37c",
+    "lib/crt/frame.mjs": "0f63ac5704c442bfbf0a9c014ab9d4b9fe3b5f811209c9ebad26517caee9ce7c",
+    "lib/crt/index.mjs": "e08e63a17b2f93a05265cc49ac4cea9e239b6866ea6577511f6cda0151798247",
+    "lib/crt/internal/motion-gpu.mjs": "8c296f92ec1679b59a8c008352d1febe2924e2fc66afdf37c840eaf5fd38fe9d",
+    "lib/crt/internal/motion-model.mjs": "c17285c0039804b3cdb761fc57671d407bf08a4346fd5a40170ba631c00a4d8b",
+    "lib/crt/internal/spatial-gpu.mjs": "8143b868d2bd3ec2140a4edae66dc8f764e549d3c96b184f15aa80cca9aac929",
+    "lib/crt/internal/spatial-model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01",
+    "lib/crt/test-api.mjs": "4770c3c30d554f3a157c8d59e36e6cbc14a1e8e3405055e2f6755aa92919c7ce",
+    "lib/crt/validate.html": "b6113cc8eea4429f4be596254bf8dadc40c8a866d0b389ec76090b8eb1707240",
+    "lib/crt/validate.mjs": "1e2f3381399304785adfb6d9200c0a881c5d8396c5cf293a20a134f2783ca829",
+    "experiments/texture-lab/app.mjs": "4379cb5e8dcef83ca5648303d2c3f0722ee055b7c1aaa0a138296a0b2eecb904",
+    "experiments/texture-lab/index.html": "1509e6402c9337a84706f94c654d70f6afdc801f9cf46d2c190a91781b9b536b",
+    "experiments/texture-lab/look.mjs": "78415b93e09a337b46401c9fd83150c4db0032fc2621876898ccc3b5a09c2a16",
+    "experiments/texture-lab/source.mjs": "05f02b4832ec66b12604c84a87eb41cdc41531b204c19744ae00d49dad21426d",
+    "experiments/texture-lab/style.css": "bffc715b9576dbda4dc12f744bba95bef484f8629b011cdec42033a5c0ff43ea",
+    "experiments/texture-lab/test-model.mjs": "2ee2ecf5ead13c530f8d10f14ba4f6c419105c2f02ff6d40f94fea0ad4005758",
+    "experiments/texture-lab/validate.html": "9220d04bab3eb86fd3415cf46c44e2a715859f24be872263773b6475702514a5",
+    "experiments/texture-lab/validate.mjs": "db2f96473627ce7164df25c04670383f63965a56548e3853cea22ed8eb1d352b",
+    "experiments/cabinet-lab/app.mjs": "c85d736acbd8b7a0bc4f17a65a259ac115343358979a5ccdd4e430766293288a",
+    "experiments/cabinet-lab/build.py": "07ce1f62576272278ee4a854a90ccbb0456efaade56496c2a720750cfbddc06f",
+    "experiments/cabinet-lab/device-checks.html": "d1551f3de223579c995ae8c9a467ee7ef39dd3e7c5fd654508d82fc3ae7b7dd6",
+    "experiments/cabinet-lab/device-checks.mjs": "ab879d593e340ce3eb6e6579859a309ebf628c75fc0b3b425c32f2724cee03f4",
+    "experiments/cabinet-lab/gpu.mjs": "8cad14ce8bd04af1994f72da0b3110f975e76b9f8a231ca4a16909f017a01954",
+    "experiments/cabinet-lab/index.html": "09166af326afa54444a6cec8f19c792d58b80ec79d97690ffaa3337d8c3a0bbb",
+    "experiments/cabinet-lab/interaction-checks.html": "07ce763be64a9644cd226f2dc657282921d0b2ec52529dd4e0944631216be816",
+    "experiments/cabinet-lab/interaction-checks.mjs": "665fb7660399f0b77eebe53bd2f503844ec187ff9e66bb2793928aff2928ee92",
+    "experiments/cabinet-lab/looks/c64-pal-1702.json": "3532c2826f4057986dde81c9882577e875a2be368f8f4c598ebd6257cc7f9259",
+    "experiments/cabinet-lab/model.mjs": "f4a633d6ee96afe10f9c24261b0e90a99726dd4871f8690e8f0c2f2ea9450df2",
+    "experiments/cabinet-lab/profile.mjs": "d8fc062c49a1ae444ee4d7510ce3e2874fc9842347de9765ab6394b1919c5d0d",
+    "experiments/cabinet-lab/profiles/aster-73.json": "3169bbeb0f160cbcfc86807dc07803a08d643fb16846c42943b335e42fef62d2",
+    "experiments/cabinet-lab/profiles/commodore-1702.json": "a584f7f9eaf62cadff8862b51e285d662b6c51d50807f6aad834c2d1e01f9175",
+    "experiments/cabinet-lab/profiles/ibm-5153.json": "2a33a96ceb4aa025e9525b3d2b6d0ec05ee754df9d9bc1a789c7321acd77840d",
+    "experiments/cabinet-lab/review.html": "1457a2c7661cf964f856589380f79436a129780b5ad60c807d423ce147b88281",
+    "experiments/cabinet-lab/serve.py": "fae0d055c91ff87e273df1eaa8b1279129b3108fbce1144cdba06e554023ba1b",
+    "experiments/cabinet-lab/signal-checks.html": "edd537251eda4b71cafcce47c5f130447fd02012a0a7b6c33a6c6764d731ac1f",
+    "experiments/cabinet-lab/signal-checks.mjs": "5365c829cfcb2c63386f8aac5e29d6af665d4d1c97351499eba72cb94e74fc93",
+    "experiments/cabinet-lab/style.css": "ac22ad7cf5a2c34bfe8d57356269f94c3259b87ed25df96ef65bc98c66fe5ba5",
+    "experiments/cabinet-lab/test-model.mjs": "17db83d24d395675b793234608f2b2f2532d86d2a2fe0d7d32957c742760ae0d",
+    "experiments/cabinet-lab/test-profile.mjs": "7a1aed660f3992f9a61c7fa340b63b1ac5e8f6c5d585e5a8f55f28ca1bee5638",
+    "experiments/cabinet-lab/validate.html": "20b71a75ba36ab6ecfe3c48104b768ef94022acf839f785841f9f7310dc30edc",
+    "experiments/cabinet-lab/validate.mjs": "f2bdf4572cfd934bc96a44f26a491f51afb4cf5fcc8ea2391cf4ace1712b0390",
+    "experiments/cabinet-lab/verify-bakes.py": "db74e9d3350f49122d69d926598c350e6625942e66b6be36ee7b73318d536c2f"
+  },
+  "harnessSha256": "72c2d4baefd1df077ec721ce45c3a092fa969247bbd723af77950c0b956854f1"
+}

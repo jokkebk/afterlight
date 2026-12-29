@@ -1,0 +1,163 @@
+{
+  "model": "spatial-0.1",
+  "created": "2026-09-07T05:09:47.939Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "dpr": 2,
+    "screen": {
+      "width": 1512,
+      "height": 982
+    },
+    "webgl": {
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "timerAvailable": true
+    }
+  },
+  "benchmarks": [],
+  "validation": {
+    "purpose": "GPU coupled and cached integration vs CPU reference. Checks implementation agreement, not physical validity.",
+    "thresholds": {
+      "maxAbsolute": 0.0003,
+      "rmse": 3e-05
+    },
+    "pass": true,
+    "records": [
+      {
+        "name": "mono reader",
+        "method": "coupled",
+        "metrics": {
+          "mae": 1.3556237598629524e-08,
+          "rmse": 3.947625791440961e-08,
+          "maxAbsolute": 3.5762786865234375e-07,
+          "relativeL2": 1.6244515142499252e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "mono reader",
+        "method": "cached",
+        "metrics": {
+          "mae": 8.948525256329796e-09,
+          "rmse": 2.7207832134947043e-08,
+          "maxAbsolute": 2.384185791015625e-07,
+          "relativeL2": 1.1196047053623954e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "color fractional",
+        "method": "coupled",
+        "metrics": {
+          "mae": 6.704102399095871e-07,
+          "rmse": 4.183575202984873e-06,
+          "maxAbsolute": 0.00010287761688232422,
+          "relativeL2": 3.829017833936666e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "color fractional",
+        "method": "cached",
+        "metrics": {
+          "mae": 1.994209708678187e-07,
+          "rmse": 1.2601539069662872e-06,
+          "maxAbsolute": 2.1576881408691406e-05,
+          "relativeL2": 1.153356052936794e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "subpixel mask",
+        "method": "coupled",
+        "metrics": {
+          "mae": 1.8766227040686429e-06,
+          "rmse": 3.145997195862028e-06,
+          "maxAbsolute": 2.5928020477294922e-05,
+          "relativeL2": 2.5361412557172422e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "subpixel mask",
+        "method": "cached",
+        "metrics": {
+          "mae": 8.944119978462145e-09,
+          "rmse": 1.4732155654567337e-08,
+          "maxAbsolute": 5.960464477539063e-08,
+          "relativeL2": 1.1876306752701528e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "isolated impulse",
+        "method": "coupled",
+        "metrics": {
+          "mae": 7.627711477476467e-09,
+          "rmse": 2.5513944983572665e-07,
+          "maxAbsolute": 2.4080276489257812e-05,
+          "relativeL2": 1.3965301633487157e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "isolated impulse",
+        "method": "cached",
+        "metrics": {
+          "mae": 1.2617436982548305e-10,
+          "rmse": 3.1489499697181374e-09,
+          "maxAbsolute": 1.7881393432617188e-07,
+          "relativeL2": 1.7236078616689155e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "white field",
+        "method": "coupled",
+        "metrics": {
+          "mae": 6.712738973470146e-06,
+          "rmse": 9.422654897699593e-06,
+          "maxAbsolute": 4.64320182800293e-05,
+          "relativeL2": 3.1971038686026505e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "white field",
+        "method": "cached",
+        "metrics": {
+          "mae": 3.25250935188874e-08,
+          "rmse": 3.916219424131721e-08,
+          "maxAbsolute": 8.940696716308594e-08,
+          "relativeL2": 1.328772029446296e-07
+        },
+        "pass": true
+      }
+    ]
+  },
+  "sweep": null,
+  "current": {
+    "fixture": "reader",
+    "width": 768,
+    "height": 480,
+    "params": {
+      "sx": 0.3,
+      "sy": 0.25,
+      "pitch": 0.9,
+      "phase": 0.13,
+      "fill": 0.8,
+      "shift": 0,
+      "mask": true
+    },
+    "quality": "cached",
+    "referenceMs": 32.699999928474426,
+    "metrics": {
+      "mae": 4.283632463915909e-09,
+      "rmse": 2.283888266295417e-08,
+      "maxAbsolute": 3.5762786865234375e-07,
+      "relativeL2": 2.0822360963439052e-07
+    }
+  },
+  "saved": "2026-09-07T05:11:11.762Z"
+}

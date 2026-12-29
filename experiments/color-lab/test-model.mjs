@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {decode,encode,transform,excitation,splitBands,C64,RGBI,oklab} from './model.mjs';
+let passed=0;const test=(name,fn)=>{fn();passed++;console.log('PASS',name);};
+const fixture=(w,h)=>Uint8ClampedArray.from({length:w*h*4},(_,i)=>i%4===3?255:(Math.imul(i+1,73)+(i>>5)*17)%256);
+test('sRGB round trip preserves all byte values; 50% is linear .214',()=>{for(let i=0;i<256;i++)assert.equal(Math.round(encode(decode(i/255))*255),i);assert.ok(Math.abs(decode(.5)-.21404114)<1e-7);});
+test('Oklab neutrals and red agree with published transform',()=>{const w=oklab([1,1,1]),r=oklab([1,0,0]);assert.ok(Math.abs(w[0]-1)<1e-7&&Math.abs(w[1])<1e-7&&Math.abs(w[2])<1e-7);[.62795536,.22486306,.12584630].forEach((v,i)=>assert.ok(Math.abs(r[i]-v)<1e-7));});
+test('full RGB is byte-exact and independent of dither',()=>{const b=fixture(32,24);assert.deepEqual(transform(b,32,24,'rgb',1).bytes,b);});
+test('RGB copies opaque bytes without changing the source',()=>{
+ const source=new Uint8Array([5,6,7,9]),result=transform(source,1,1);
+ assert.deepEqual([...result.bytes],[5,6,7,255]);assert.equal(source[3],9);assert.equal(result.palette,null);
+});
+test('adaptive palettes satisfy source DAC and color-count constraints',()=>{for(const [mode,max,grid] of [['amiga',32,15],['ega',16,3]]){const r=transform(fixture(64,48),64,48,mode,1);assert.ok(r.palette.length<=max);r.palette.flat().forEach(v=>assert.ok(Math.abs(v*grid-Math.round(v*grid))<1e-10));const permitted=new Set(r.palette.map(c=>c.map(v=>Math.round(v*255)).join(',')));for(let i=0;i<r.bytes.length;i+=4)assert.ok(permitted.has([...r.bytes.slice(i,i+3)].join(',')));assert.deepEqual(transform(fixture(64,48),64,48,mode,1),r);}});
+test('C64 cells contain only background plus three local colors, doubled horizontally',()=>{const w=16,h=16,r=transform(fixture(w,h),w,h,'c64',1);assert.equal(r.width,32);assert.deepEqual(r.palette,C64);for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=4){const allowed=r.cells[(y/8)*(w/4)+x/4];assert.equal(allowed.length,4);assert.equal(allowed[0],r.background);for(let yy=0;yy<8;yy++)for(let xx=0;xx<4;xx++)assert.ok(allowed.includes(r.indices[(y+yy)*w+x+xx]));}for(let i=0;i<r.bytes.length;i+=8)assert.deepEqual(r.bytes.slice(i,i+4),r.bytes.slice(i+4,i+8));assert.throws(()=>transform(fixture(15,16),15,16,'c64'));});
+test('RGBI brown and one-bit monochrome remain palette members',()=>{assert.deepEqual(RGBI[6],[170/255,85/255,0]);const r=transform(fixture(32,24),32,24,'mono',1);for(let i=0;i<r.bytes.length;i+=4){assert.ok(r.bytes[i]===0||r.bytes[i]===255);assert.equal(r.bytes[i],r.bytes[i+1]);assert.equal(r.bytes[i],r.bytes[i+2]);}});
+test('uniform images do not produce empty adaptive palette boxes',()=>{for(const mode of ['amiga','ega']){const b=new Uint8ClampedArray(128*4).fill(255),r=transform(b,16,8,mode,0);assert.equal(r.palette.length,1);assert.deepEqual(r.palette[0],[1,1,1]);}});
+test('transfer choice is explicit and light splitting conserves each channel',()=>{const bytes=new Uint8ClampedArray([128,64,255,255]),a=excitation(bytes,{display:'clean'}),b=excitation(bytes,{display:'clean',transfer:'power',gamma:2.4});assert.ok(Math.abs(a[0]-decode(128/255))<1e-7);assert.ok(Math.abs(b[0]-(128/255)**2.4)<1e-7);const bands=splitBands(a,{display:'clean',spread:1});for(let c=0;c<3;c++)assert.ok(Math.abs(bands.reduce((s,b)=>s+b[c],0)-a[c])<1e-7);assert.equal(bands[4][0],0);assert.equal(bands[4][2],1);});
+test('monochrome emission has a shared beam shape',()=>{const a=excitation(new Uint8ClampedArray([255,255,255,255]),{display:'amber'}),bands=splitBands(a,{display:'amber',spread:.73});for(const b of bands)if(b[0])assert.ok(Math.abs(b[1]/b[0]-a[1]/a[0])<1e-7);});
+console.log(`${passed} color test groups passed.`);

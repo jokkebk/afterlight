@@ -1,0 +1,164 @@
+{
+  "model": "color-0.1",
+  "kind": "validation",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "cases": [
+    {
+      "name": "independent color guns",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "rgb",
+        "spread": 1,
+        "phase": 0.13,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.92827748039666e-07,
+      "rmse": 3.7391712902240526e-07,
+      "maxAbsolute": 2.384185791015625e-06,
+      "relativeL2": 9.412126117823837e-07,
+      "pass": true
+    },
+    {
+      "name": "fractional soft mask",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "soft",
+        "spread": 0.65,
+        "phase": 0.43,
+        "transfer": "power",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.6791311003099757e-07,
+      "rmse": 3.960080655040566e-07,
+      "maxAbsolute": 3.2186508178710938e-06,
+      "relativeL2": 8.807272929689377e-07,
+      "pass": true
+    },
+    {
+      "name": "unmasked RGB",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "clean",
+        "spread": 0,
+        "phase": 0,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 3.400086652816943e-07,
+      "rmse": 5.823129312938993e-07,
+      "maxAbsolute": 3.814697265625e-06,
+      "relativeL2": 1.4823807731521314e-06,
+      "pass": true
+    },
+    {
+      "name": "shared green spot",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "green",
+        "spread": 0.85,
+        "phase": 0,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.1621531391092596e-07,
+      "rmse": 1.9390188597105995e-07,
+      "maxAbsolute": 1.3113021850585938e-06,
+      "relativeL2": 1.0403810152199076e-06,
+      "pass": true
+    },
+    {
+      "name": "shared amber spot",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "amber",
+        "spread": 1,
+        "phase": 0,
+        "transfer": "power",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.0511262448337989e-07,
+      "rmse": 1.8100241223423363e-07,
+      "maxAbsolute": 1.1324882507324219e-06,
+      "relativeL2": 1.0034514406614565e-06,
+      "pass": true
+    },
+    {
+      "name": "dark RGB",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "rgb",
+        "spread": 0.7,
+        "phase": -0.27,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 0,
+      "rmse": 0,
+      "maxAbsolute": 0,
+      "relativeL2": 0,
+      "pass": true
+    }
+  ],
+  "allPass": true,
+  "notes": "CPU reference uses full-support spatial integrals; GPU uses existing 15-tap cached reconstruction and a new five-bank sum. No physical calibration or performance measurement.",
+  "saved": "2026-09-07T14:03:56.269483+00:00",
+  "sourceSha256": {
+    "experiments/color-lab/app.mjs": "abd1d2fb612cf4f172a555d89300356e8225b94a056f4bf1c06b661cac73146e",
+    "experiments/color-lab/gpu.mjs": "39908a40f6d768f1a3673b6d781c48236e9ca28f23f15916f974687aaea6e272",
+    "experiments/color-lab/model.mjs": "d8b05274f4cc2ff8e1cb68518752153aa8c4c6449cea2820e9a471836220dbb7",
+    "experiments/color-lab/source.mjs": "660478552519f27b4dc689ae4a788d60253c62860133b9d8c92ce948e805686f",
+    "experiments/color-lab/test-model.mjs": "a038e433a5bf20027965a6bddb6505e41b83500764f05ac8e947c48cda62cb7f",
+    "experiments/color-lab/validate.mjs": "819dad71ab01497134c229457d427b5de8c508296746f29f6042acb39ac5d18d",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  }
+}

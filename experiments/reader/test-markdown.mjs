@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {markdown,safeLink} from './markdown.mjs';
+const source='# Title\n\nHello **bold** and *soft* with `code`.\n\n- One\n- Two\n\n> Quote\n\n```js\n<script>no()</script>\n```\n\n| A | B |\n| --- | --- |\n| 1 | 2 |';
+const rendered=markdown(source);
+assert.equal(rendered.headings[0].text,'Title');
+for(const tag of ['h1','strong','em','code','ul','li','blockquote','pre','table','th','td'])assert.ok(rendered.html.includes('<'+tag));
+const hostile=markdown('<img src=x onerror=alert(1)>\n\n[bad](javascript:alert) [good](https://example.com) ![picture](https://example.com/a.png)');
+assert.ok(!hostile.html.includes('<img'));assert.ok(!hostile.html.includes('href="javascript:'));assert.ok(hostile.html.includes('rel="noopener noreferrer"'));assert.ok(hostile.html.includes('[Image: picture]'));
+for(const url of ['javascript:alert(1)','data:text/html,test','//example.com','file:///etc/passwd','https://example.com\n'])assert.equal(safeLink(url),null);
+assert.equal(markdown('```\nUnclosed fence').html,'<pre><code>Unclosed fence</code></pre>');
+assert.equal(markdown('# One\n# One').headings[1].id,'section-1');
+console.log('PASS Markdown subset, HTML escaping, link schemes, image fallback, unclosed fence and unique headings');

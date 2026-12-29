@@ -1,0 +1,106 @@
+{
+  "id": "dec-vt100",
+  "title": "DEC VT100",
+  "family": "classic",
+  "version": 1,
+  "geometryStatus": "Photograph-guided interpretation. Dimensions and radii are estimated for this fixed view. No physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    460,
+    296
+  ],
+  "tube": {
+    "center": [
+      -64,
+      36,
+      -13
+    ],
+    "size": [
+      260,
+      195
+    ],
+    "radius": 590,
+    "shape": "sphere",
+    "cornerRadius": 17
+  },
+  "camera": {
+    "distance": 1380,
+    "viewWidth": 496,
+    "viewHeight": 364,
+    "eyeY": 341,
+    "aimY": 25
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "wraparound graphite hood",
+      "offset aperture",
+      "inset lower plinth"
+    ],
+    "horizontalZones": [],
+    "verticalZones": []
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg",
+    "https://vintagecomputer.net/digital/VT100/DEC_VT100_SYSBOOT.jpg",
+    "https://www.kermitproject.org/vt100-keyboard.jpg",
+    "https://deskthority.net/wiki/images/c/cd/VT100_Top.JPG",
+    "https://vt100.net/dec/ek-vt100-tm-002.pdf"
+  ],
+  "markings": [
+    "digital",
+    "VT100"
+  ],
+  "designRevision": 3,
+  "nativeTube": {
+    "center": [
+      -64,
+      36,
+      -13
+    ],
+    "size": [
+      260,
+      195
+    ],
+    "radius": 590,
+    "shape": "sphere",
+    "cornerRadius": 17
+  },
+  "nativeFrontSize": [
+    460,
+    296
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 128,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1984,
+      1456
+    ],
+    "basisSize": [
+      496,
+      364
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective, parallel to Z, off-axis shift from eyeY and aimY",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 126.59,
+    "scriptSha256": "7c486d1c12ab4e5275b8017bdb3a7e6e5ba4e39bc4308d1676a5d28f29bf688b"
+  },
+  "mesh": {
+    "vertices": 101505,
+    "polygons": 99180
+  }
+}

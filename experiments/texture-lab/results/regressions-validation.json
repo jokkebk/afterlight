@@ -1,0 +1,1335 @@
+{
+  "created": "2026-09-11T20:30:09.773Z",
+  "suite": "regressions",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "spatial CPU/GPU comparison",
+    "temporal CPU/GPU comparison",
+    "motion CPU/GPU comparison",
+    "reader CPU/GPU comparison",
+    "library CPU/GPU comparison",
+    "No browser JavaScript errors"
+  ],
+  "errors": [],
+  "physicalCalibration": false,
+  "results": {
+    "spatial": {
+      "model": "spatial-0.1",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+        "dpr": 1,
+        "screen": {
+          "width": 1440,
+          "height": 1000
+        },
+        "webgl": {
+          "renderer": "WebKit WebGL",
+          "vendor": "WebKit",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "timerAvailable": false
+        }
+      },
+      "current": {
+        "fixture": "reader",
+        "width": 768,
+        "height": 480,
+        "params": {
+          "sx": 0.3,
+          "sy": 0.25,
+          "pitch": 0.9,
+          "phase": 0.13,
+          "fill": 0.8,
+          "shift": 0,
+          "mask": true
+        },
+        "quality": "cached",
+        "referenceMs": 25.600000001490116,
+        "metrics": {
+          "mae": 3.887037457511852e-9,
+          "rmse": 2.2833188028672767e-8,
+          "maxAbsolute": 3.5762786865234375e-7,
+          "relativeL2": 2.081716912755496e-7
+        }
+      },
+      "benchmarks": [],
+      "validation": {
+        "purpose": "GPU coupled and cached integration vs CPU reference. Checks implementation agreement, not physical validity.",
+        "thresholds": {
+          "maxAbsolute": 0.0003,
+          "rmse": 0.00003
+        },
+        "pass": true,
+        "records": [
+          {
+            "name": "mono reader",
+            "method": "coupled",
+            "metrics": {
+              "mae": 1.508681444585731e-8,
+              "rmse": 4.3855592205117645e-8,
+              "maxAbsolute": 3.5762786865234375e-7,
+              "relativeL2": 1.8046615087071388e-7
+            },
+            "pass": true
+          },
+          {
+            "name": "mono reader",
+            "method": "cached",
+            "metrics": {
+              "mae": 1.1861162373504156e-8,
+              "rmse": 3.502888994883354e-8,
+              "maxAbsolute": 2.384185791015625e-7,
+              "relativeL2": 1.4414419280381188e-7
+            },
+            "pass": true
+          },
+          {
+            "name": "color fractional",
+            "method": "coupled",
+            "metrics": {
+              "mae": 0.0000010317393126134972,
+              "rmse": 0.000006366463496622972,
+              "maxAbsolute": 0.00014322996139526367,
+              "relativeL2": 0.00005826906673097108
+            },
+            "pass": true
+          },
+          {
+            "name": "color fractional",
+            "method": "cached",
+            "metrics": {
+              "mae": 8.630367707941998e-8,
+              "rmse": 5.772345896617213e-7,
+              "maxAbsolute": 0.000013232231140136719,
+              "relativeL2": 0.0000052831404503088505
+            },
+            "pass": true
+          },
+          {
+            "name": "subpixel mask",
+            "method": "coupled",
+            "metrics": {
+              "mae": 0.000006965379340761186,
+              "rmse": 0.000009957136859939307,
+              "maxAbsolute": 0.00003759562969207764,
+              "relativeL2": 0.0000802693200506667
+            },
+            "pass": true
+          },
+          {
+            "name": "subpixel mask",
+            "method": "cached",
+            "metrics": {
+              "mae": 1.005145245482619e-8,
+              "rmse": 1.630510211591482e-8,
+              "maxAbsolute": 5.960464477539063e-8,
+              "relativeL2": 1.3144335350725985e-7
+            },
+            "pass": true
+          },
+          {
+            "name": "isolated impulse",
+            "method": "coupled",
+            "metrics": {
+              "mae": 1.0664966393796199e-8,
+              "rmse": 3.789986803826181e-7,
+              "maxAbsolute": 0.000030875205993652344,
+              "relativeL2": 0.00002074485499457132
+            },
+            "pass": true
+          },
+          {
+            "name": "isolated impulse",
+            "method": "cached",
+            "metrics": {
+              "mae": 1.2850799631364022e-10,
+              "rmse": 3.27505630343703e-9,
+              "maxAbsolute": 1.7881393432617188e-7,
+              "relativeL2": 1.7926333686773937e-7
+            },
+            "pass": true
+          },
+          {
+            "name": "white field",
+            "method": "coupled",
+            "metrics": {
+              "mae": 0.000009337910338487105,
+              "rmse": 0.000011970011038939762,
+              "maxAbsolute": 0.00003336835652589798,
+              "relativeL2": 0.000040614210130049084
+            },
+            "pass": true
+          },
+          {
+            "name": "white field",
+            "method": "cached",
+            "metrics": {
+              "mae": 4.169648525055015e-8,
+              "rmse": 4.871346801477674e-8,
+              "maxAbsolute": 8.940696716308594e-8,
+              "relativeL2": 1.652846450750482e-7
+            },
+            "pass": true
+          }
+        ]
+      },
+      "sweep": null
+    },
+    "temporal": {
+      "model": "temporal-0.1",
+      "created": "2026-09-11T20:30:10.753Z",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+        "dpr": 1,
+        "screen": {
+          "width": 1440,
+          "height": 1000
+        },
+        "webgl": {
+          "renderer": "WebKit WebGL",
+          "vendor": "WebKit",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "timerAvailable": false
+        }
+      },
+      "validation": {
+        "purpose": "Finite-history CPU reference versus GPU state recurrence and interval integration; not physical calibration.",
+        "thresholds": {
+          "maxAbsolute": 0.001,
+          "rmse": 0.0001
+        },
+        "pass": true,
+        "results": [
+          {
+            "name": "short pulse",
+            "params": {
+              "name": "short pulse",
+              "tau": 0.002,
+              "scene": "pulse",
+              "sourceHz": 60,
+              "hz": 144,
+              "end": 0.509
+            },
+            "interval": [
+              0.5069444444444436,
+              0.509
+            ],
+            "metrics": {
+              "maxAbsolute": 0.0000965222716331482,
+              "rmse": 0.000012165752524417983,
+              "relativeL2": 0.000015636392933842145
+            },
+            "pass": true
+          },
+          {
+            "name": "scroll at mismatched cadence",
+            "params": {
+              "name": "scroll at mismatched cadence",
+              "tau": 0.024,
+              "scene": "scroll",
+              "sourceHz": 60,
+              "hz": 50
+            },
+            "interval": [
+              0.5200000000000001,
+              0.537
+            ],
+            "metrics": {
+              "maxAbsolute": 0.0000021457672119140625,
+              "rmse": 2.5174267724958093e-7,
+              "relativeL2": 0.0000011163051062747859
+            },
+            "pass": true
+          },
+          {
+            "name": "long tail",
+            "params": {
+              "name": "long tail",
+              "tau": 0.06,
+              "scene": "bar",
+              "sourceHz": 50,
+              "hz": 144
+            },
+            "interval": [
+              0.5347222222222213,
+              0.537
+            ],
+            "metrics": {
+              "maxAbsolute": 0.000005125999450683594,
+              "rmse": 3.701121609412499e-7,
+              "relativeL2": 0.000003783736318405686
+            },
+            "pass": true
+          },
+          {
+            "name": "steady short response",
+            "params": {
+              "name": "steady short response",
+              "tau": 0.002,
+              "scene": "steady",
+              "sourceHz": 60,
+              "hz": 59.94
+            },
+            "interval": [
+              0.5338672005338674,
+              0.537
+            ],
+            "metrics": {
+              "maxAbsolute": 0.00010548532009124756,
+              "rmse": 0.000026896251442309354,
+              "relativeL2": 0.000023668980579883267
+            },
+            "pass": true
+          },
+          {
+            "name": "jittered intervals",
+            "params": {
+              "name": "jittered intervals",
+              "tau": 0.016,
+              "scene": "bar",
+              "sourceHz": 60,
+              "hz": 60,
+              "jitter": true
+            },
+            "interval": [
+              0.5305555555555553,
+              0.537
+            ],
+            "metrics": {
+              "maxAbsolute": 0.0000066980719566345215,
+              "rmse": 3.1835539702079136e-7,
+              "relativeL2": 0.00000278041862743246
+            },
+            "pass": true
+          }
+        ]
+      },
+      "energySweep": {
+        "cases": 42,
+        "maxIntegratedRelativeError": 2.3618679752478217e-15,
+        "shortPulse": [
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 30,
+            "integratedEnergy": 0.013333333333333336,
+            "endpointSampleEnergy": 8.57560358151047e-7,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 1.3010426069826053e-16
+          },
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 50,
+            "integratedEnergy": 0.013333333333333336,
+            "endpointSampleEnergy": 0.0004043264807107254,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 1.3010426069826053e-16
+          },
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 59.94,
+            "integratedEnergy": 0.013333333333333334,
+            "endpointSampleEnergy": 0.0013790765083803154,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 0
+          },
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 60,
+            "integratedEnergy": 0.013333333333333332,
+            "endpointSampleEnergy": 0.0017842666678449313,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 1.3010426069826053e-16
+          },
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 90,
+            "integratedEnergy": 0.013333333333333334,
+            "endpointSampleEnergy": 0.019200823791149235,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 0
+          },
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 120,
+            "integratedEnergy": 0.013333333333333332,
+            "endpointSampleEnergy": 0.0009059648385220912,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 1.3010426069826053e-16
+          },
+          {
+            "tau": 0.002,
+            "scene": "pulse",
+            "outputHz": 144,
+            "integratedEnergy": 0.01333333333333333,
+            "endpointSampleEnergy": 0.003076299503388927,
+            "referenceEnergy": 0.013333333333333334,
+            "relativeEnergyError": 2.6020852139652106e-16
+          }
+        ]
+      },
+      "timing": {
+        "gpuMs": null,
+        "samples": 0
+      },
+      "currentCheck": {
+        "preset": "reading",
+        "params": {
+          "scene": "scroll",
+          "tau": 0.002,
+          "sourceHz": 60
+        },
+        "interval": [
+          0.733333333333334,
+          0.75
+        ],
+        "integratedVsDirect": {
+          "maxAbsolute": 0.0000010132789611816406,
+          "rmse": 2.409187290107287e-7,
+          "relativeL2": 9.96294615556718e-7
+        },
+        "alternativeVsIntegrated": {
+          "maxAbsolute": 0.00007040838681859896,
+          "rmse": 0.000002133263328227156,
+          "relativeL2": 0.000008821891001187674
+        },
+        "alternative": "no afterglow: intentionally different model"
+      },
+      "saved": "2026-09-11T20:30:11.563Z"
+    },
+    "motion": {
+      "model": "motion-0.1",
+      "kind": "validation",
+      "created": "2026-09-11T20:30:11.665Z",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+        "dpr": 1,
+        "screen": {
+          "width": 1440,
+          "height": 1000
+        },
+        "webgl": {
+          "renderer": "WebKit WebGL",
+          "vendor": "WebKit",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "timerAvailable": false
+        }
+      },
+      "physicalCalibration": false,
+      "thresholds": {
+        "maxAbsolute": 0.001,
+        "rmse": 0.0001
+      },
+      "results": [
+        {
+          "name": "changing RGB / 60 → 50",
+          "params": {
+            "name": "changing RGB / 60 → 50",
+            "w": 12,
+            "h": 8,
+            "ow": 37,
+            "oh": 23,
+            "hz": 60,
+            "outputHz": 50,
+            "tau": 0.024,
+            "kind": "motion"
+          },
+          "interval": [
+            0.34,
+            0.36000000000000004
+          ],
+          "bandMetrics": [
+            {
+              "mae": 1.8377161520927782e-10,
+              "rmse": 4.6262902057313216e-10,
+              "maxAbsolute": 2.9103830456733704e-9,
+              "relativeL2": 2.1820723836536833e-7
+            },
+            {
+              "mae": 2.242712879605177e-9,
+              "rmse": 5.557139747242022e-9,
+              "maxAbsolute": 3.3527612686157227e-8,
+              "relativeL2": 2.2792378993331559e-7
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 2.6328861066657634e-9,
+              "rmse": 6.405272152186294e-9,
+              "maxAbsolute": 3.725290298461914e-8,
+              "relativeL2": 1.5410673361480764e-7
+            },
+            {
+              "mae": 5.538620623863405e-9,
+              "rmse": 1.2637807549767995e-8,
+              "maxAbsolute": 7.450580596923828e-8,
+              "relativeL2": 1.7103228388029473e-7
+            }
+          ],
+          "spatial": {
+            "mae": 1.5715655201883337e-8,
+            "rmse": 2.782031993253165e-8,
+            "maxAbsolute": 2.086162567138672e-7,
+            "relativeL2": 2.4996080404056843e-7
+          },
+          "pass": true
+        },
+        {
+          "name": "active short pulse / 75 → 144",
+          "params": {
+            "name": "active short pulse / 75 → 144",
+            "w": 17,
+            "h": 11,
+            "ow": 51,
+            "oh": 33,
+            "hz": 75,
+            "outputHz": 144,
+            "tau": 0.002,
+            "kind": "pulse",
+            "steps": 3
+          },
+          "interval": [
+            0.013888888888888888,
+            0.020833333333333332
+          ],
+          "bandMetrics": [
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 3.346784867067388e-9,
+              "rmse": 2.8830244762893577e-8,
+              "maxAbsolute": 3.5762786865234375e-7,
+              "relativeL2": 1.7579511792506604e-7
+            }
+          ],
+          "spatial": {
+            "mae": 7.710235581007996e-9,
+            "rmse": 3.0990958070725394e-8,
+            "maxAbsolute": 3.5762786865234375e-7,
+            "relativeL2": 3.2099753809937453e-7
+          },
+          "pass": true
+        },
+        {
+          "name": "long tail / 30 → 90 / jitter",
+          "params": {
+            "name": "long tail / 30 → 90 / jitter",
+            "w": 13,
+            "h": 9,
+            "ow": 39,
+            "oh": 27,
+            "hz": 30,
+            "outputHz": 90,
+            "tau": 0.08,
+            "kind": "motion",
+            "jitter": true
+          },
+          "interval": [
+            0.23555555555555555,
+            0.2425
+          ],
+          "bandMetrics": [
+            {
+              "mae": 2.696042869802554e-10,
+              "rmse": 5.833774690107034e-10,
+              "maxAbsolute": 3.259629011154175e-9,
+              "relativeL2": 3.376979196527351e-7
+            },
+            {
+              "mae": 2.992304938810843e-9,
+              "rmse": 6.667365019036222e-9,
+              "maxAbsolute": 3.725290298461914e-8,
+              "relativeL2": 3.356101057804009e-7
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 6.397204351561022e-9,
+              "rmse": 1.821221940702211e-8,
+              "maxAbsolute": 2.3096799850463867e-7,
+              "relativeL2": 5.518216549176371e-7
+            },
+            {
+              "mae": 1.2969529187237775e-8,
+              "rmse": 3.4460203641836483e-8,
+              "maxAbsolute": 4.172325134277344e-7,
+              "relativeL2": 5.873216807809412e-7
+            }
+          ],
+          "spatial": {
+            "mae": 2.474163244848398e-8,
+            "rmse": 4.2357452404281816e-8,
+            "maxAbsolute": 3.427267074584961e-7,
+            "relativeL2": 4.512585870844729e-7
+          },
+          "pass": true
+        },
+        {
+          "name": "black input",
+          "params": {
+            "name": "black input",
+            "w": 12,
+            "h": 8,
+            "ow": 37,
+            "oh": 23,
+            "hz": 60,
+            "outputHz": 60,
+            "tau": 0.032,
+            "kind": "black"
+          },
+          "interval": [
+            0.2833333333333333,
+            0.3
+          ],
+          "bandMetrics": [
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            }
+          ],
+          "spatial": {
+            "mae": 0,
+            "rmse": 0,
+            "maxAbsolute": 0,
+            "relativeL2": 0
+          },
+          "pass": true
+        },
+        {
+          "name": "fixed width / 75 → 50",
+          "params": {
+            "name": "fixed width / 75 → 50",
+            "w": 12,
+            "h": 8,
+            "ow": 37,
+            "oh": 23,
+            "hz": 75,
+            "outputHz": 50,
+            "tau": 0.016,
+            "kind": "steady",
+            "broadening": 0
+          },
+          "interval": [
+            0.34,
+            0.36000000000000004
+          ],
+          "bandMetrics": [
+            {
+              "mae": 1.1046520537800259e-8,
+              "rmse": 1.9892453332246337e-8,
+              "maxAbsolute": 8.940696716308594e-8,
+              "relativeL2": 9.670899077561186e-8
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            }
+          ],
+          "spatial": {
+            "mae": 6.098681753325422e-8,
+            "rmse": 1.2492601246265898e-7,
+            "maxAbsolute": 6.258487701416016e-7,
+            "relativeL2": 5.116410401801806e-7
+          },
+          "pass": true
+        },
+        {
+          "name": "held input / no persistence",
+          "params": {
+            "name": "held input / no persistence",
+            "w": 12,
+            "h": 8,
+            "ow": 48,
+            "oh": 32,
+            "hz": 60,
+            "outputHz": 50,
+            "tau": 0.032,
+            "kind": "motion",
+            "persistence": false
+          },
+          "interval": [
+            0.34,
+            0.36000000000000004
+          ],
+          "bandMetrics": [
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            },
+            {
+              "mae": 0,
+              "rmse": 0,
+              "maxAbsolute": 0,
+              "relativeL2": 0
+            }
+          ],
+          "spatial": {
+            "mae": 1.1450644198172755e-8,
+            "rmse": 3.158342426423343e-8,
+            "maxAbsolute": 2.980232238769531e-7,
+            "relativeL2": 2.7962030207481926e-7
+          },
+          "pass": true
+        }
+      ],
+      "approximation": [
+        {
+          "name": "five-profile mixture versus continuous per-cell Gaussian",
+          "fixture": "mixed RGB drive .23 / .91",
+          "metrics": {
+            "mae": 0.0002942113796675622,
+            "rmse": 0.0006275894080066985,
+            "maxAbsolute": 0.005014926195144653,
+            "relativeL2": 0.005587118808737234
+          },
+          "interpretation": "Model approximation error, separate from GPU implementation agreement."
+        }
+      ],
+      "timing": {
+        "source": [
+          192,
+          120
+        ],
+        "output": [
+          768,
+          480
+        ],
+        "warmups": 3,
+        "samples": 0,
+        "gpuMedianMs": null,
+        "gpuP95Ms": null,
+        "rawMs": [],
+        "cpuSubmissionMs": [
+          0,
+          0,
+          0,
+          0.10000000149011612,
+          0.09999999776482582,
+          0.10000000149011612,
+          0.10000000149011612,
+          0,
+          0.10000000149011612,
+          0.10000000149011612,
+          0,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.09999999776482582,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0,
+          0.10000000149011612,
+          0.10000000149011612,
+          0,
+          0,
+          0.09999999776482582,
+          0.09999999776482582
+        ],
+        "scope": "Five cached spatial profiles, composition and final display. Excludes source generation/upload, temporal updates, readback, browser presentation and cache construction. CPU submission is not GPU execution time."
+      },
+      "profileCount": 5,
+      "pass": true
+    },
+    "reader": {
+      "created": "2026-09-11T20:30:19.110Z",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "pass": true,
+      "results": [
+        {
+          "kind": "spatial",
+          "source": [
+            37,
+            23
+          ],
+          "output": [
+            74,
+            46
+          ],
+          "metrics": {
+            "mae": 5.082915959753657e-8,
+            "rmse": 6.57875961252594e-8,
+            "maxAbsolute": 1.7881393432617188e-7,
+            "relativeL2": 1.729236617945719e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "temporal changing input",
+          "source": [
+            37,
+            23
+          ],
+          "metrics": {
+            "mae": 1.445173330041786e-8,
+            "rmse": 3.968659262987795e-8,
+            "maxAbsolute": 4.76837158203125e-7,
+            "relativeL2": 2.0487392446568233e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "spatial",
+          "source": [
+            64,
+            48
+          ],
+          "output": [
+            192,
+            144
+          ],
+          "metrics": {
+            "mae": 8.748880353789305e-8,
+            "rmse": 1.1598547853090488e-7,
+            "maxAbsolute": 6.258487701416016e-7,
+            "relativeL2": 3.448701948384241e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "temporal changing input",
+          "source": [
+            64,
+            48
+          ],
+          "metrics": {
+            "mae": 3.234890755265951e-8,
+            "rmse": 4.7671628114173535e-8,
+            "maxAbsolute": 1.7881393432617188e-7,
+            "relativeL2": 1.9233087437193124e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "spatial",
+          "source": [
+            192,
+            120
+          ],
+          "output": [
+            384,
+            240
+          ],
+          "metrics": {
+            "mae": 3.548380231290206e-8,
+            "rmse": 4.927978771726246e-8,
+            "maxAbsolute": 1.7881393432617188e-7,
+            "relativeL2": 1.3819928601026666e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "temporal changing input",
+          "source": [
+            192,
+            120
+          ],
+          "metrics": {
+            "mae": 2.8299702400410615e-8,
+            "rmse": 4.450699614769247e-8,
+            "maxAbsolute": 2.980232238769531e-7,
+            "relativeL2": 1.5501226329423165e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "green",
+          "parameters": {
+            "display": "green",
+            "drive": 0.85,
+            "spread": 0.55,
+            "beamScale": 0.8,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 9.859765814775371e-8,
+            "rmse": 1.6501931346927034e-7,
+            "maxAbsolute": 0.000001043081283569336,
+            "relativeL2": 7.800306278693419e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "amber",
+          "parameters": {
+            "display": "amber",
+            "drive": 0.85,
+            "spread": 0.8,
+            "beamScale": 1.2,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 5.366457768149651e-8,
+            "rmse": 8.84494821546086e-8,
+            "maxAbsolute": 4.470348358154297e-7,
+            "relativeL2": 4.948687257007506e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "paperwhite",
+          "parameters": {
+            "display": "clean",
+            "drive": 0.85,
+            "spread": 0.35,
+            "beamScale": 0.7,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 2.384448182331433e-7,
+            "rmse": 3.754078227769515e-7,
+            "maxAbsolute": 0.0000017285346984863281,
+            "relativeL2": 9.334851061381859e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "color",
+          "parameters": {
+            "display": "rgb",
+            "drive": 0.85,
+            "spread": 0.6,
+            "beamScale": 0.9,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 1.4641355154888089e-7,
+            "rmse": 2.6455005023472426e-7,
+            "maxAbsolute": 0.0000014901161193847656,
+            "relativeL2": 6.624228974819608e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "home",
+          "parameters": {
+            "display": "soft",
+            "drive": 0.85,
+            "spread": 0.8,
+            "beamScale": 1.1,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 6.274868936111207e-8,
+            "rmse": 1.2414258654535995e-7,
+            "maxAbsolute": 8.940696716308594e-7,
+            "relativeL2": 4.147700214108759e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "workbench",
+          "parameters": {
+            "display": "rgb",
+            "drive": 0.85,
+            "spread": 0.35,
+            "beamScale": 0.7,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 2.3751490418614337e-7,
+            "rmse": 4.5433656261965304e-7,
+            "maxAbsolute": 0.0000029802322387695312,
+            "relativeL2": 9.290180641302921e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "office",
+          "parameters": {
+            "display": "clean",
+            "drive": 0.85,
+            "spread": 0.2,
+            "beamScale": 1.3,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 1.1430430602581228e-7,
+            "rmse": 1.7980502884405415e-7,
+            "maxAbsolute": 9.5367431640625e-7,
+            "relativeL2": 5.786770539192408e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "midnight",
+          "parameters": {
+            "display": "clean",
+            "drive": 0.85,
+            "spread": 0.85,
+            "beamScale": 1.2,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 1.03645078648517e-7,
+            "rmse": 1.4248066160108272e-7,
+            "maxAbsolute": 4.76837158203125e-7,
+            "relativeL2": 4.999002357536223e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "afterlight",
+          "parameters": {
+            "display": "clean",
+            "drive": 0.85,
+            "spread": 0.2,
+            "beamScale": 0.7,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 2.5687852271094466e-7,
+            "rmse": 3.9780704888335036e-7,
+            "maxAbsolute": 0.0000019073486328125,
+            "relativeL2": 9.372852647346994e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "focus-min",
+          "parameters": {
+            "display": "clean",
+            "drive": 0.85,
+            "spread": 0.2,
+            "beamScale": 0.5,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 3.1097206261454797e-7,
+            "rmse": 4.7677479149617646e-7,
+            "maxAbsolute": 0.0000019073486328125,
+            "relativeL2": 9.403909060892691e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "GPU reading look",
+          "look": "focus-max",
+          "parameters": {
+            "display": "clean",
+            "drive": 0.85,
+            "spread": 0.2,
+            "beamScale": 2,
+            "transfer": "srgb",
+            "gamma": 2.4,
+            "phase": 0
+          },
+          "metrics": {
+            "mae": 9.776457222925937e-8,
+            "rmse": 1.246314204055241e-7,
+            "maxAbsolute": 4.172325134277344e-7,
+            "relativeL2": 4.475641598891471e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "Large-tier CPU signal/excitation vs GPU; shared spatial path",
+          "source": [
+            960,
+            720
+          ],
+          "path": "rgb",
+          "metrics": {
+            "mae": 6.743755760334699e-8,
+            "rmse": 1.1071439538680592e-7,
+            "maxAbsolute": 5.960464477539062e-7,
+            "relativeL2": 3.1022469406888095e-7
+          },
+          "pass": true
+        },
+        {
+          "kind": "Large-tier CPU signal/excitation vs GPU; shared spatial path",
+          "source": [
+            960,
+            600
+          ],
+          "path": "pal",
+          "metrics": {
+            "mae": 0.0000018385232474571132,
+            "rmse": 0.00006580568879023744,
+            "maxAbsolute": 0.0051250457763671875,
+            "relativeL2": 0.00018471137430745848
+          },
+          "pass": true
+        }
+      ]
+    },
+    "library": {
+      "kind": "library-api",
+      "created": "2026-09-11T20:30:19.173Z",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "dpr": 1,
+      "physicalCalibration": false,
+      "comparisons": [
+        {
+          "persistence": 0,
+          "maxByteError": 0,
+          "pass": true
+        },
+        {
+          "persistence": 0.002,
+          "maxByteError": 0,
+          "pass": true
+        },
+        {
+          "persistence": 0.012,
+          "maxByteError": 0,
+          "pass": true
+        },
+        {
+          "persistence": 0.08,
+          "maxByteError": 0,
+          "pass": true
+        }
+      ],
+      "lifecycle": [
+        {
+          "persistence": 0,
+          "rejectsGap": true,
+          "resetSucceeded": true,
+          "doubleDisposeSucceeded": true,
+          "rejectsDisposed": true
+        },
+        {
+          "persistence": 0.002,
+          "rejectsGap": true,
+          "resetSucceeded": true,
+          "doubleDisposeSucceeded": true,
+          "rejectsDisposed": true
+        },
+        {
+          "persistence": 0.012,
+          "rejectsGap": true,
+          "resetSucceeded": true,
+          "doubleDisposeSucceeded": true,
+          "rejectsDisposed": true
+        },
+        {
+          "persistence": 0.08,
+          "rejectsGap": true,
+          "resetSucceeded": true,
+          "doubleDisposeSucceeded": true,
+          "rejectsDisposed": true
+        }
+      ],
+      "timing": {
+        "source": [
+          320,
+          240
+        ],
+        "output": [
+          640,
+          480
+        ],
+        "sourceHz": 60,
+        "persistence": 0.012,
+        "warmups": 3,
+        "samples": 12,
+        "capabilities": {
+          "renderer": "WebKit WebGL",
+          "vendor": "WebKit",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "timerAvailable": false,
+          "backend": "webgl2",
+          "timing": "one output interval per source frame"
+        },
+        "gpuMs": [],
+        "cpuSubmissionMs": [
+          0.5,
+          0.30000000074505806,
+          0.5,
+          0.3999999985098839,
+          0.3999999985098839,
+          0.4000000022351742,
+          0.30000000074505806,
+          0.3999999985098839,
+          0.3999999985098839,
+          0.4000000022351742,
+          0.3999999985098839,
+          3.900000002235174
+        ],
+        "gpuMedianMs": null,
+        "cpuSubmissionMedianMs": 0.3999999985098839,
+        "scope": "Public present(): byte decoding, float upload, temporal integration, five spatial profiles, composition and display submission. GPU queries measure GPU execution only. Excludes game logic, Canvas painting/readback, browser composition and physical panel scanout."
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "sourceSha256": {
+    "lib/crt/effects-model.mjs": "7b198559dde01185363e7f20a403c101b216d5ef9fcbe9fb5bdb0eb0354fe09a",
+    "lib/crt/effects.mjs": "dc7933a3ce83125f0a12867f41d1aa0cb1545c5a70fcfdd267667b315473e37c",
+    "lib/crt/frame.mjs": "0f63ac5704c442bfbf0a9c014ab9d4b9fe3b5f811209c9ebad26517caee9ce7c",
+    "lib/crt/index.mjs": "e08e63a17b2f93a05265cc49ac4cea9e239b6866ea6577511f6cda0151798247",
+    "lib/crt/internal/motion-gpu.mjs": "8c296f92ec1679b59a8c008352d1febe2924e2fc66afdf37c840eaf5fd38fe9d",
+    "lib/crt/internal/motion-model.mjs": "c17285c0039804b3cdb761fc57671d407bf08a4346fd5a40170ba631c00a4d8b",
+    "lib/crt/internal/spatial-gpu.mjs": "8143b868d2bd3ec2140a4edae66dc8f764e549d3c96b184f15aa80cca9aac929",
+    "lib/crt/internal/spatial-model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01",
+    "lib/crt/test-api.mjs": "4770c3c30d554f3a157c8d59e36e6cbc14a1e8e3405055e2f6755aa92919c7ce",
+    "lib/crt/validate.html": "b6113cc8eea4429f4be596254bf8dadc40c8a866d0b389ec76090b8eb1707240",
+    "lib/crt/validate.mjs": "1e2f3381399304785adfb6d9200c0a881c5d8396c5cf293a20a134f2783ca829",
+    "experiments/texture-lab/app.mjs": "b8bbf5dedda530a95437aa3a7562c7ee46b8382523172c7e54e679dc91d98e39",
+    "experiments/texture-lab/index.html": "230464b2e8b461cfd865fef70ffdcd3c238a2ad716fc92df7ab9aa1c2406bdd9",
+    "experiments/texture-lab/look.mjs": "d54a9e4a4eab8c9ac7ee586f041fc09113f454a2fd601a8a6a0c54f2ff4c6ff7",
+    "experiments/texture-lab/source.mjs": "05f02b4832ec66b12604c84a87eb41cdc41531b204c19744ae00d49dad21426d",
+    "experiments/texture-lab/style.css": "74d9258af1309f83418e3f0551e365852043ba6221265e3f6e9fe8c846c91157",
+    "experiments/texture-lab/test-model.mjs": "bff06ae0315cf92b9449212541bc4e7cb5cbac6bb92d6c7af1924526b907886c",
+    "experiments/texture-lab/validate.html": "9220d04bab3eb86fd3415cf46c44e2a715859f24be872263773b6475702514a5",
+    "experiments/texture-lab/validate.mjs": "db2f96473627ce7164df25c04670383f63965a56548e3853cea22ed8eb1d352b",
+    "experiments/cabinet-lab/app.mjs": "c85d736acbd8b7a0bc4f17a65a259ac115343358979a5ccdd4e430766293288a",
+    "experiments/cabinet-lab/build.py": "f66d7f79863ea33cb63cca919088f8a223c5533d8c13a03153e74ba1d7403498",
+    "experiments/cabinet-lab/device-checks.html": "d1551f3de223579c995ae8c9a467ee7ef39dd3e7c5fd654508d82fc3ae7b7dd6",
+    "experiments/cabinet-lab/device-checks.mjs": "ab879d593e340ce3eb6e6579859a309ebf628c75fc0b3b425c32f2724cee03f4",
+    "experiments/cabinet-lab/gpu.mjs": "10d733a66ddfed60b74de5e3411d261f403c04cf446fcc63a613e5b11bbd60a3",
+    "experiments/cabinet-lab/index.html": "09166af326afa54444a6cec8f19c792d58b80ec79d97690ffaa3337d8c3a0bbb",
+    "experiments/cabinet-lab/interaction-checks.html": "07ce763be64a9644cd226f2dc657282921d0b2ec52529dd4e0944631216be816",
+    "experiments/cabinet-lab/interaction-checks.mjs": "665fb7660399f0b77eebe53bd2f503844ec187ff9e66bb2793928aff2928ee92",
+    "experiments/cabinet-lab/looks/c64-pal-1702.json": "3532c2826f4057986dde81c9882577e875a2be368f8f4c598ebd6257cc7f9259",
+    "experiments/cabinet-lab/model.mjs": "f4a633d6ee96afe10f9c24261b0e90a99726dd4871f8690e8f0c2f2ea9450df2",
+    "experiments/cabinet-lab/profile.mjs": "d8fc062c49a1ae444ee4d7510ce3e2874fc9842347de9765ab6394b1919c5d0d",
+    "experiments/cabinet-lab/profiles/aster-73.json": "3033dafdb7ef76012569017207374d083f59511b0a58138b9728950d2df5737a",
+    "experiments/cabinet-lab/profiles/commodore-1702.json": "a584f7f9eaf62cadff8862b51e285d662b6c51d50807f6aad834c2d1e01f9175",
+    "experiments/cabinet-lab/profiles/ibm-5153.json": "2a33a96ceb4aa025e9525b3d2b6d0ec05ee754df9d9bc1a789c7321acd77840d",
+    "experiments/cabinet-lab/review.html": "1457a2c7661cf964f856589380f79436a129780b5ad60c807d423ce147b88281",
+    "experiments/cabinet-lab/serve.py": "fae0d055c91ff87e273df1eaa8b1279129b3108fbce1144cdba06e554023ba1b",
+    "experiments/cabinet-lab/signal-checks.html": "edd537251eda4b71cafcce47c5f130447fd02012a0a7b6c33a6c6764d731ac1f",
+    "experiments/cabinet-lab/signal-checks.mjs": "5365c829cfcb2c63386f8aac5e29d6af665d4d1c97351499eba72cb94e74fc93",
+    "experiments/cabinet-lab/style.css": "ac22ad7cf5a2c34bfe8d57356269f94c3259b87ed25df96ef65bc98c66fe5ba5",
+    "experiments/cabinet-lab/test-model.mjs": "6051f3dd92ccf41fd5141d1db9e18cb7b41c19bffd3fc9a74754814043a718ac",
+    "experiments/cabinet-lab/test-profile.mjs": "7a1aed660f3992f9a61c7fa340b63b1ac5e8f6c5d585e5a8f55f28ca1bee5638",
+    "experiments/cabinet-lab/validate.html": "20b71a75ba36ab6ecfe3c48104b768ef94022acf839f785841f9f7310dc30edc",
+    "experiments/cabinet-lab/validate.mjs": "453c1c6098abe4b5a8b0bfcd25a97ad9dbf1a45e3b63d1172ab1e95f6d082c9c",
+    "experiments/cabinet-lab/verify-bakes.py": "0dc4e4be909fe2b82a900370839f5e0aea5bf802d6872a012de1335b094e1a75",
+    "experiments/cabinet-lab/wear.py": "873fb397aca92d55fe349d3b4e154418327f319e1e1ba9fc90ddaddc853a4ca6"
+  },
+  "harnessSha256": "a203b73cbcfd199819c60b87e8678238d358e59277368173ba9cfcaf7f00a8ff"
+}

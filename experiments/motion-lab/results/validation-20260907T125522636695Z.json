@@ -1,0 +1,465 @@
+{
+  "model": "motion-0.1",
+  "kind": "validation",
+  "created": "2026-09-07T12:55:21.879Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "dpr": 1,
+    "screen": {
+      "width": 3840,
+      "height": 2160
+    },
+    "webgl": {
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "timerAvailable": true
+    }
+  },
+  "physicalCalibration": false,
+  "thresholds": {
+    "maxAbsolute": 0.001,
+    "rmse": 0.0001
+  },
+  "results": [
+    {
+      "name": "changing RGB / 60 \u2192 50",
+      "params": {
+        "name": "changing RGB / 60 \u2192 50",
+        "w": 12,
+        "h": 8,
+        "ow": 37,
+        "oh": 23,
+        "hz": 60,
+        "outputHz": 50,
+        "tau": 0.024,
+        "kind": "motion"
+      },
+      "interval": [
+        0.34,
+        0.36000000000000004
+      ],
+      "bandMetrics": [
+        {
+          "mae": 1.5063821794885573e-10,
+          "rmse": 3.1407536658164646e-10,
+          "maxAbsolute": 1.862645149230957e-09,
+          "relativeL2": 1.4813925485147558e-07
+        },
+        {
+          "mae": 1.5850471552564866e-09,
+          "rmse": 3.312842881692169e-09,
+          "maxAbsolute": 2.2351741790771484e-08,
+          "relativeL2": 1.358748815743973e-07
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 3.3133902535256414e-09,
+          "rmse": 6.162302275373059e-09,
+          "maxAbsolute": 2.9802322387695312e-08,
+          "relativeL2": 1.4826103444811423e-07
+        },
+        {
+          "mae": 5.295280263655716e-09,
+          "rmse": 1.1322894601598215e-08,
+          "maxAbsolute": 5.960464477539063e-08,
+          "relativeL2": 1.5323706396231315e-07
+        }
+      ],
+      "spatial": {
+        "mae": 1.8070232604848804e-08,
+        "rmse": 3.057029079115111e-08,
+        "maxAbsolute": 1.7881393432617188e-07,
+        "relativeL2": 2.746688206476981e-07
+      },
+      "pass": true
+    },
+    {
+      "name": "active short pulse / 75 \u2192 144",
+      "params": {
+        "name": "active short pulse / 75 \u2192 144",
+        "w": 17,
+        "h": 11,
+        "ow": 51,
+        "oh": 33,
+        "hz": 75,
+        "outputHz": 144,
+        "tau": 0.002,
+        "kind": "pulse",
+        "steps": 3
+      },
+      "interval": [
+        0.013888888888888888,
+        0.020833333333333332
+      ],
+      "bandMetrics": [
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 1.992133849444874e-09,
+          "rmse": 1.6704490759577317e-08,
+          "maxAbsolute": 2.384185791015625e-07,
+          "relativeL2": 1.0185719708969058e-07
+        }
+      ],
+      "spatial": {
+        "mae": 1.0517285098708376e-08,
+        "rmse": 4.535101204552622e-08,
+        "maxAbsolute": 5.960464477539062e-07,
+        "relativeL2": 4.697358237104753e-07
+      },
+      "pass": true
+    },
+    {
+      "name": "long tail / 30 \u2192 90 / jitter",
+      "params": {
+        "name": "long tail / 30 \u2192 90 / jitter",
+        "w": 13,
+        "h": 9,
+        "ow": 39,
+        "oh": 27,
+        "hz": 30,
+        "outputHz": 90,
+        "tau": 0.08,
+        "kind": "motion",
+        "jitter": true
+      },
+      "interval": [
+        0.23555555555555555,
+        0.2425
+      ],
+      "bandMetrics": [
+        {
+          "mae": 1.3113307084707792e-10,
+          "rmse": 2.790860499178287e-10,
+          "maxAbsolute": 1.3969838619232178e-09,
+          "relativeL2": 1.6155368259452094e-07
+        },
+        {
+          "mae": 1.4517090132093837e-09,
+          "rmse": 3.1408665719471827e-09,
+          "maxAbsolute": 2.2351741790771484e-08,
+          "relativeL2": 1.5809942300199608e-07
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 3.26559902765812e-09,
+          "rmse": 6.644108050584715e-09,
+          "maxAbsolute": 4.470348358154297e-08,
+          "relativeL2": 2.013133390272912e-07
+        },
+        {
+          "mae": 4.890770187065472e-09,
+          "rmse": 1.0353069555451329e-08,
+          "maxAbsolute": 7.450580596923828e-08,
+          "relativeL2": 1.7645230062330576e-07
+        }
+      ],
+      "spatial": {
+        "mae": 2.574907964326609e-08,
+        "rmse": 4.2055846209972116e-08,
+        "maxAbsolute": 2.086162567138672e-07,
+        "relativeL2": 4.4804540080024865e-07
+      },
+      "pass": true
+    },
+    {
+      "name": "black input",
+      "params": {
+        "name": "black input",
+        "w": 12,
+        "h": 8,
+        "ow": 37,
+        "oh": 23,
+        "hz": 60,
+        "outputHz": 60,
+        "tau": 0.032,
+        "kind": "black"
+      },
+      "interval": [
+        0.2833333333333333,
+        0.3
+      ],
+      "bandMetrics": [
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        }
+      ],
+      "spatial": {
+        "mae": 0,
+        "rmse": 0,
+        "maxAbsolute": 0,
+        "relativeL2": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "fixed width / 75 \u2192 50",
+      "params": {
+        "name": "fixed width / 75 \u2192 50",
+        "w": 12,
+        "h": 8,
+        "ow": 37,
+        "oh": 23,
+        "hz": 75,
+        "outputHz": 50,
+        "tau": 0.016,
+        "kind": "steady",
+        "broadening": 0
+      },
+      "interval": [
+        0.34,
+        0.36000000000000004
+      ],
+      "bandMetrics": [
+        {
+          "mae": 7.398840453889635e-09,
+          "rmse": 1.3966388850413253e-08,
+          "maxAbsolute": 5.960464477539063e-08,
+          "relativeL2": 6.789888345816719e-08
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        }
+      ],
+      "spatial": {
+        "mae": 7.147747887827343e-08,
+        "rmse": 1.3694004086807652e-07,
+        "maxAbsolute": 7.450580596923828e-07,
+        "relativeL2": 5.608451240129164e-07
+      },
+      "pass": true
+    },
+    {
+      "name": "held input / no persistence",
+      "params": {
+        "name": "held input / no persistence",
+        "w": 12,
+        "h": 8,
+        "ow": 48,
+        "oh": 32,
+        "hz": 60,
+        "outputHz": 50,
+        "tau": 0.032,
+        "kind": "motion",
+        "persistence": false
+      },
+      "interval": [
+        0.34,
+        0.36000000000000004
+      ],
+      "bandMetrics": [
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        },
+        {
+          "mae": 0,
+          "rmse": 0,
+          "maxAbsolute": 0,
+          "relativeL2": 0
+        }
+      ],
+      "spatial": {
+        "mae": 1.0074289193937971e-08,
+        "rmse": 2.616465949134782e-08,
+        "maxAbsolute": 2.384185791015625e-07,
+        "relativeL2": 2.316458763130584e-07
+      },
+      "pass": true
+    }
+  ],
+  "approximation": [
+    {
+      "name": "five-profile mixture versus continuous per-cell Gaussian",
+      "fixture": "mixed RGB drive .23 / .91",
+      "metrics": {
+        "mae": 0.0002942113796675622,
+        "rmse": 0.0006275894080066985,
+        "maxAbsolute": 0.005014926195144653,
+        "relativeL2": 0.005587118808737234
+      },
+      "interpretation": "Model approximation error, separate from GPU implementation agreement."
+    }
+  ],
+  "timing": {
+    "source": [
+      192,
+      120
+    ],
+    "output": [
+      768,
+      480
+    ],
+    "warmups": 3,
+    "samples": 24,
+    "gpuMedianMs": 3.662083,
+    "gpuP95Ms": 4.303125,
+    "rawMs": [
+      4.303125,
+      1.584083,
+      1.851083,
+      1.876416,
+      1.642875,
+      1.6515,
+      1.846708,
+      1.926124,
+      2.535375,
+      2.636749,
+      3.548249,
+      2.466375,
+      2.502124,
+      3.662083,
+      4.06925,
+      3.820374,
+      3.765749,
+      3.712125,
+      3.738374,
+      3.892374,
+      4.3605,
+      3.864,
+      3.764749,
+      3.768791
+    ],
+    "cpuSubmissionMs": [
+      0.09999990463256836,
+      0.10000002384185791,
+      0.10000002384185791,
+      0.10000002384185791,
+      0.19999992847442627,
+      0,
+      0.10000002384185791,
+      0.19999992847442627,
+      0.10000002384185791,
+      0.10000002384185791,
+      0.20000004768371582,
+      0.20000004768371582,
+      0.10000002384185791,
+      0.10000002384185791,
+      0.09999990463256836,
+      0.19999992847442627,
+      0.10000002384185791,
+      0.20000004768371582,
+      0.10000002384185791,
+      0.10000002384185791,
+      0.10000002384185791,
+      0,
+      0.09999990463256836,
+      0.20000004768371582
+    ],
+    "scope": "Five cached spatial profiles, composition and final display. Excludes source generation/upload, temporal updates, readback, browser presentation and cache construction. CPU submission is not GPU execution time."
+  },
+  "profileCount": 5,
+  "pass": true,
+  "saved": "2026-09-07T12:55:22.636695+00:00",
+  "sourceSha256": {
+    "experiments/motion-lab/app.mjs": "f98bd7e65c4e97f7b0472f68791fb556b631c9eb0720a1268ae48c8d4ecde748",
+    "experiments/motion-lab/gpu.mjs": "cbf390ff70d3f7192baaea9b98ae69a284493a9efd04d95f0ea1fa495ecda8a1",
+    "experiments/motion-lab/model.mjs": "b47db3130168edaca4bf40d084c6275e2e966c259d12f272790bff3c409a36a0",
+    "experiments/motion-lab/source.mjs": "bbab410847867071dd36dde44d059f7ce58566644dea0853cf2d1c8a778b7677",
+    "experiments/motion-lab/test-model.mjs": "b75c92b1e311d78b1873ebd71e6baed55b0484cbcf89576de7a5db1cf9a29ad6",
+    "experiments/motion-lab/validate.mjs": "15fd84ef90fa402695cf9530508a9d50382ea914513280e898e9633f4dfa2ffc",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-09-08",
+  "browser": "Codex in-app browser / Chromium 152 / WebGL2",
+  "gpu": {
+    "passed": 15,
+    "report": "../cabinet-lab/results/validation-20260908T110749263499Z.json"
+  },
+  "profiles": {
+    "passed": 17,
+    "created": "2026-09-08T11:04:52.639Z"
+  },
+  "deviceChecks": {
+    "passed": 12,
+    "created": "2026-09-08T11:06:49.848Z",
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        820,
+        1180
+      ]
+    ],
+    "sceneCpuMs": [
+      32,
+      36.1,
+      45.4,
+      29.3,
+      24.7,
+      21.8,
+      37.4,
+      37.3
+    ],
+    "scope": "Desktop iframe layouts, synchronous C64 PAL orbit-frame preparation, simulated WebGL/float unavailability and context loss. Not actual mobile hardware."
+  },
+  "spatialGPU": {
+    "passed": 10
+  },
+  "readerGPU": {
+    "passed": 6,
+    "maxSpatialAbsolute": 2.682209014892578e-06,
+    "maxTemporalAbsolute": 2.980232238769531e-07
+  },
+  "node": {
+    "signal": 10,
+    "spatial": 11,
+    "color": 9,
+    "cabinet": 11,
+    "profiles": "pass",
+    "markdown": "pass"
+  },
+  "sourceSha256": {
+    "experiments/signal-lab/model.mjs": "f487c574a2c3286106c113a8e105fb17c3353d97299849b8cd7d5dcc15642e72",
+    "experiments/signal-lab/gpu.mjs": "43cdbfd9c37757e1c43b431e7f96db85b4aae0aec798678fbbc1c23b577446fa",
+    "experiments/signal-lab/validate.mjs": "d52273b0818ddae4938eac6fc886db7d76bfccd5cb0e663a5d3ee9fcd33e006e",
+    "experiments/cabinet-lab/app.mjs": "c85d736acbd8b7a0bc4f17a65a259ac115343358979a5ccdd4e430766293288a",
+    "experiments/cabinet-lab/gpu.mjs": "209c60cd4efe45cfedb0c883663c52c5038f3888f4d8645b31eb721b10661da5",
+    "experiments/cabinet-lab/device-checks.mjs": "ab879d593e340ce3eb6e6579859a309ebf628c75fc0b3b425c32f2724cee03f4",
+    "experiments/cabinet-lab/signal-checks.mjs": "5365c829cfcb2c63386f8aac5e29d6af665d4d1c97351499eba72cb94e74fc93",
+    "experiments/color-lab/gpu.mjs": "271bfbcf19b87f76b567a0b3667cade1c1e02d6f7115acea39e56b473c005ea0"
+  }
+}

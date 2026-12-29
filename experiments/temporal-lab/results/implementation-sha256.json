@@ -1,0 +1,14 @@
+{
+  "run": "run-20260906T190353028792Z.json",
+  "algorithm": "sha256",
+  "files": {
+    "experiments/temporal-lab/app.mjs": "ee80c4b7d9d25ef96b935abbdcd78b07fe9ff782ea419c42bc1a8d5f4c0b3a59",
+    "experiments/temporal-lab/gpu.mjs": "111dc3405cac914f0df4b6d6c4744082132d41a34f09a657a92be1271b2989a8",
+    "experiments/temporal-lab/model.mjs": "e648143b66e4932c90ae5f47e55f20789adddc7d439ee89f19db87d33ce72cc2",
+    "experiments/temporal-lab/index.html": "fde3c21f1c1f6ce9d89f84808f7f657bc93e9bf70c02315807c17602ad62a406",
+    "experiments/temporal-lab/test-model.mjs": "d8d0c4df790064d2264c09069e8b6b7ebeb5ad84dcf736473fc88cbd309598d5",
+    "experiments/temporal-lab/serve.py": "0c7388a43f59a5b3c1cd3e1c692bb84757572b0f5525d55c0e9eeca9021ececd",
+    "experiments/spatial-lab/gpu.mjs": "1ebd94238d13a5f4041860194b98a5fba3fef4c40cf1b3f9d96ff32e0bc74894",
+    "experiments/spatial-lab/model.mjs": "a7723acc80acfe4d5aaf840c89709ec25b43b0f16c8cfaf9dbfd765dfdbd6c39"
+  }
+}

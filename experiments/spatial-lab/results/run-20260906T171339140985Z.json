@@ -1,0 +1,1708 @@
+{
+  "model": "spatial-0.1",
+  "created": "2026-09-06T17:09:13.537Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "dpr": 1,
+    "screen": {
+      "width": 3440,
+      "height": 1440
+    },
+    "webgl": {
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "timerAvailable": true
+    }
+  },
+  "benchmarks": [
+    {
+      "fixture": "reader",
+      "width": 768,
+      "height": 480,
+      "params": {
+        "sx": 0.3,
+        "sy": 0.25,
+        "pitch": 0.9,
+        "phase": 0.13,
+        "fill": 0.8,
+        "shift": 0,
+        "mask": true
+      },
+      "results": [
+        {
+          "cachedWeightsBuildMs": null,
+          "method": "coupled",
+          "metrics": {
+            "mae": 5.555472972256573e-07,
+            "rmse": 3.6754651676056397e-06,
+            "maxAbsolute": 7.2479248046875e-05,
+            "relativeL2": 3.350945996695812e-05
+          },
+          "gpuMs": {
+            "median": 2.226083,
+            "p95": 8.601333,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0,
+            "p95": 0.19999992847442627,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        },
+        {
+          "cachedWeightsBuildMs": null,
+          "method": "decoupled",
+          "metrics": {
+            "mae": 0.0004624107812073979,
+            "rmse": 0.0031071407081888283,
+            "maxAbsolute": 0.04550826549530029,
+            "relativeL2": 0.028328008136337988
+          },
+          "gpuMs": {
+            "median": 0.737583,
+            "p95": 3.158916,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0,
+            "p95": 0.10000002384185791,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        },
+        {
+          "cachedWeightsBuildMs": null,
+          "method": "point",
+          "metrics": {
+            "mae": 0.01094189828458995,
+            "rmse": 0.05546345671291766,
+            "maxAbsolute": 0.5428282022476196,
+            "relativeL2": 0.5056640173688193
+          },
+          "gpuMs": {
+            "median": 0.714708,
+            "p95": 2.697708,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0,
+            "p95": 0.19999992847442627,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        },
+        {
+          "cachedWeightsBuildMs": 10.100000023841858,
+          "method": "cached",
+          "metrics": {
+            "mae": 4.283632463915909e-09,
+            "rmse": 2.283888266295417e-08,
+            "maxAbsolute": 3.5762786865234375e-07,
+            "relativeL2": 2.0822360963439052e-07
+          },
+          "gpuMs": {
+            "median": 0.593833,
+            "p95": 2.35375,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0,
+            "p95": 0.10000002384185791,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        }
+      ]
+    },
+    {
+      "fixture": "reader",
+      "width": 1536,
+      "height": 960,
+      "params": {
+        "sx": 0.3,
+        "sy": 0.25,
+        "pitch": 0.9,
+        "phase": 0.13,
+        "fill": 0.8,
+        "shift": 0,
+        "mask": true
+      },
+      "results": [
+        {
+          "cachedWeightsBuildMs": null,
+          "method": "coupled",
+          "metrics": {
+            "mae": 6.112381284534784e-07,
+            "rmse": 5.5916378522696195e-06,
+            "maxAbsolute": 0.00016808509826660156,
+            "relativeL2": 4.494894723247316e-05
+          },
+          "gpuMs": {
+            "median": 4.819,
+            "p95": 13.007833,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0.09999990463256836,
+            "p95": 0.19999992847442627,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        },
+        {
+          "cachedWeightsBuildMs": null,
+          "method": "decoupled",
+          "metrics": {
+            "mae": 0.0001177383556082445,
+            "rmse": 0.0011311159613991509,
+            "maxAbsolute": 0.027948826551437378,
+            "relativeL2": 0.00909259022239823
+          },
+          "gpuMs": {
+            "median": 2.21525,
+            "p95": 9.078458,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0,
+            "p95": 0.10000002384185791,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        },
+        {
+          "cachedWeightsBuildMs": null,
+          "method": "point",
+          "metrics": {
+            "mae": 0.005560195338560583,
+            "rmse": 0.040186627153013986,
+            "maxAbsolute": 0.6624888777732849,
+            "relativeL2": 0.3230442727292704
+          },
+          "gpuMs": {
+            "median": 2.17275,
+            "p95": 8.639249,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0,
+            "p95": 0.10000002384185791,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        },
+        {
+          "cachedWeightsBuildMs": 4.100000023841858,
+          "method": "cached",
+          "metrics": {
+            "mae": 1.1019509979764333e-08,
+            "rmse": 6.479741055097095e-08,
+            "maxAbsolute": 1.0728836059570312e-06,
+            "relativeL2": 5.208805478119961e-07
+          },
+          "gpuMs": {
+            "median": 1.95575,
+            "p95": 6.212666,
+            "samples": 12
+          },
+          "cpuSubmissionMs": {
+            "median": 0.09999990463256836,
+            "p95": 0.20000004768371582,
+            "samples": 12
+          },
+          "includes": "Two render passes; excludes source upload, reference, comparison, display and readback. CPU submission timing covers JavaScript draw submission only; it does not measure GPU completion."
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "purpose": "GPU coupled and cached integration vs CPU reference. Checks implementation agreement, not physical validity.",
+    "thresholds": {
+      "maxAbsolute": 0.0003,
+      "rmse": 3e-05
+    },
+    "pass": true,
+    "records": [
+      {
+        "name": "mono reader",
+        "method": "coupled",
+        "metrics": {
+          "mae": 1.3556237598629524e-08,
+          "rmse": 3.947625791440961e-08,
+          "maxAbsolute": 3.5762786865234375e-07,
+          "relativeL2": 1.6244515142499252e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "mono reader",
+        "method": "cached",
+        "metrics": {
+          "mae": 8.948525256329796e-09,
+          "rmse": 2.7207832134947043e-08,
+          "maxAbsolute": 2.384185791015625e-07,
+          "relativeL2": 1.1196047053623954e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "color fractional",
+        "method": "coupled",
+        "metrics": {
+          "mae": 6.704102399095871e-07,
+          "rmse": 4.183575202984873e-06,
+          "maxAbsolute": 0.00010287761688232422,
+          "relativeL2": 3.829017833936666e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "color fractional",
+        "method": "cached",
+        "metrics": {
+          "mae": 1.994209708678187e-07,
+          "rmse": 1.2601539069662872e-06,
+          "maxAbsolute": 2.1576881408691406e-05,
+          "relativeL2": 1.153356052936794e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "subpixel mask",
+        "method": "coupled",
+        "metrics": {
+          "mae": 1.8766227040686429e-06,
+          "rmse": 3.145997195862028e-06,
+          "maxAbsolute": 2.5928020477294922e-05,
+          "relativeL2": 2.5361412557172422e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "subpixel mask",
+        "method": "cached",
+        "metrics": {
+          "mae": 8.944119978462145e-09,
+          "rmse": 1.4732155654567337e-08,
+          "maxAbsolute": 5.960464477539063e-08,
+          "relativeL2": 1.1876306752701528e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "isolated impulse",
+        "method": "coupled",
+        "metrics": {
+          "mae": 7.627711477476467e-09,
+          "rmse": 2.5513944983572665e-07,
+          "maxAbsolute": 2.4080276489257812e-05,
+          "relativeL2": 1.3965301633487157e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "isolated impulse",
+        "method": "cached",
+        "metrics": {
+          "mae": 1.2617436982548305e-10,
+          "rmse": 3.1489499697181374e-09,
+          "maxAbsolute": 1.7881393432617188e-07,
+          "relativeL2": 1.7236078616689155e-07
+        },
+        "pass": true
+      },
+      {
+        "name": "white field",
+        "method": "coupled",
+        "metrics": {
+          "mae": 6.712738973470146e-06,
+          "rmse": 9.422654897699593e-06,
+          "maxAbsolute": 4.64320182800293e-05,
+          "relativeL2": 3.1971038686026505e-05
+        },
+        "pass": true
+      },
+      {
+        "name": "white field",
+        "method": "cached",
+        "metrics": {
+          "mae": 3.25250935188874e-08,
+          "rmse": 3.916219424131721e-08,
+          "maxAbsolute": 8.940696716308594e-08,
+          "relativeL2": 1.328772029446296e-07
+        },
+        "pass": true
+      }
+    ]
+  },
+  "sweep": {
+    "fixedParams": {
+      "sx": 0.3,
+      "sy": 0.25,
+      "phase": 0.13,
+      "fill": 0.8,
+      "mask": true
+    },
+    "records": [
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.45,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 3.569969069182083e-07,
+            "rmse": 1.4475528865046532e-06,
+            "maxAbsolute": 1.868605613708496e-05,
+            "relativeL2": 2.2217057927942405e-05
+          },
+          "decoupled": {
+            "mae": 0.0006565638677725153,
+            "rmse": 0.002487187722630469,
+            "maxAbsolute": 0.022166088223457336,
+            "relativeL2": 0.03817338504624691
+          },
+          "point": {
+            "mae": 0.031724778423344036,
+            "rmse": 0.10861237611316314,
+            "maxAbsolute": 0.6344998478889465,
+            "relativeL2": 1.6669839660396109
+          },
+          "cached": {
+            "mae": 1.1028227438251393e-09,
+            "rmse": 5.471056313457862e-09,
+            "maxAbsolute": 5.960464477539063e-08,
+            "relativeL2": 8.396983362496138e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.45,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.8814186212156588e-06,
+            "rmse": 3.328279628081971e-06,
+            "maxAbsolute": 2.0518898963928223e-05,
+            "relativeL2": 2.3246715851408675e-05
+          },
+          "decoupled": {
+            "mae": 0.004462669934359421,
+            "rmse": 0.00778116226107583,
+            "maxAbsolute": 0.024619832634925842,
+            "relativeL2": 0.054348338568287954
+          },
+          "point": {
+            "mae": 0.15532960957313421,
+            "rmse": 0.23850304819058335,
+            "maxAbsolute": 0.7049999237060547,
+            "relativeL2": 1.6658493908387346
+          },
+          "cached": {
+            "mae": 4.2816782729177675e-09,
+            "rmse": 7.708392949058012e-09,
+            "maxAbsolute": 2.9802322387695312e-08,
+            "relativeL2": 5.384007372632347e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.45,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 3.8695962130089434e-07,
+            "rmse": 1.66908854242845e-06,
+            "maxAbsolute": 2.0295381546020508e-05,
+            "relativeL2": 2.6007309255698107e-05
+          },
+          "decoupled": {
+            "mae": 0.0006620894419824614,
+            "rmse": 0.0028590128796053835,
+            "maxAbsolute": 0.02151888608932495,
+            "relativeL2": 0.04454840485438695
+          },
+          "point": {
+            "mae": 0.02771207707009616,
+            "rmse": 0.09231418711029202,
+            "maxAbsolute": 0.6119999289512634,
+            "relativeL2": 1.4384159688572444
+          },
+          "cached": {
+            "mae": 8.694608657691658e-10,
+            "rmse": 3.675265589614936e-09,
+            "maxAbsolute": 5.960464477539063e-08,
+            "relativeL2": 5.7267045070521624e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.45,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 2.2400947254364085e-06,
+            "rmse": 3.938130484633141e-06,
+            "maxAbsolute": 2.193450927734375e-05,
+            "relativeL2": 2.8579506478359156e-05
+          },
+          "decoupled": {
+            "mae": 0.005385046732038095,
+            "rmse": 0.009353357737014276,
+            "maxAbsolute": 0.023127257823944092,
+            "relativeL2": 0.06787848931935837
+          },
+          "point": {
+            "mae": 0.13678054177427165,
+            "rmse": 0.19859497756937194,
+            "maxAbsolute": 0.6799998879432678,
+            "relativeL2": 1.4412286413973876
+          },
+          "cached": {
+            "mae": 3.718059169966556e-09,
+            "rmse": 7.375310665811584e-09,
+            "maxAbsolute": 2.9802322387695312e-08,
+            "relativeL2": 5.3523553822292706e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.9,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 3.1458508733488287e-07,
+            "rmse": 1.344887388195545e-06,
+            "maxAbsolute": 1.6987323760986328e-05,
+            "relativeL2": 2.0557995383324593e-05
+          },
+          "decoupled": {
+            "mae": 0.0015050327875760388,
+            "rmse": 0.0057753921713765595,
+            "maxAbsolute": 0.04558803141117096,
+            "relativeL2": 0.08828284556623786
+          },
+          "point": {
+            "mae": 0.03202231714137309,
+            "rmse": 0.10875164838827563,
+            "maxAbsolute": 0.6839998662471771,
+            "relativeL2": 1.6623814790134972
+          },
+          "cached": {
+            "mae": 5.952686447862762e-10,
+            "rmse": 2.6783273520850255e-09,
+            "maxAbsolute": 2.9802322387695312e-08,
+            "relativeL2": 4.094100504063179e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.9,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.721806302856208e-06,
+            "rmse": 3.0737332435475677e-06,
+            "maxAbsolute": 1.8835067749023438e-05,
+            "relativeL2": 2.132924272599583e-05
+          },
+          "decoupled": {
+            "mae": 0.010496269030913703,
+            "rmse": 0.018567440523548504,
+            "maxAbsolute": 0.05062590539455414,
+            "relativeL2": 0.12884314101056385
+          },
+          "point": {
+            "mae": 0.15946614732443162,
+            "rmse": 0.24028495020595478,
+            "maxAbsolute": 0.7599999457597733,
+            "relativeL2": 1.6673847794389178
+          },
+          "cached": {
+            "mae": 4.3738780397709026e-09,
+            "rmse": 8.024542816813436e-09,
+            "maxAbsolute": 4.470348358154297e-08,
+            "relativeL2": 5.568388924584024e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.9,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 3.204577473040383e-07,
+            "rmse": 1.3956286647774638e-06,
+            "maxAbsolute": 1.817941665649414e-05,
+            "relativeL2": 2.150866210218724e-05
+          },
+          "decoupled": {
+            "mae": 0.0019872058922312925,
+            "rmse": 0.008655418390835107,
+            "maxAbsolute": 0.06352540105581284,
+            "relativeL2": 0.13339255220242568
+          },
+          "point": {
+            "mae": 0.03548412794176373,
+            "rmse": 0.11853719373699595,
+            "maxAbsolute": 0.6839999258518219,
+            "relativeL2": 1.82683009526541
+          },
+          "cached": {
+            "mae": 9.457823200776555e-10,
+            "rmse": 3.848773400759507e-09,
+            "maxAbsolute": 4.470348358154297e-08,
+            "relativeL2": 5.93151808027833e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 0.9,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.8938230175600319e-06,
+            "rmse": 3.301865313405257e-06,
+            "maxAbsolute": 2.0235776901245117e-05,
+            "relativeL2": 2.347531470211475e-05
+          },
+          "decoupled": {
+            "mae": 0.016304667960394783,
+            "rmse": 0.028019448381745093,
+            "maxAbsolute": 0.0705738365650177,
+            "relativeL2": 0.19921023606585694
+          },
+          "point": {
+            "mae": 0.1747740400509861,
+            "rmse": 0.25468246190194105,
+            "maxAbsolute": 0.7599998861551285,
+            "relativeL2": 1.8107192071052267
+          },
+          "cached": {
+            "mae": 5.575015153357524e-09,
+            "rmse": 9.220796389415893e-09,
+            "maxAbsolute": 2.9802322387695312e-08,
+            "relativeL2": 6.555721584610074e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 1.8,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 2.6689646639343815e-07,
+            "rmse": 1.1878544130606575e-06,
+            "maxAbsolute": 1.3999640941619873e-05,
+            "relativeL2": 1.4862582349652639e-05
+          },
+          "decoupled": {
+            "mae": 0.0017319634458088286,
+            "rmse": 0.007380715185819827,
+            "maxAbsolute": 0.052916765213012695,
+            "relativeL2": 0.09234842758712496
+          },
+          "point": {
+            "mae": 0.02223900719662916,
+            "rmse": 0.08177045742508046,
+            "maxAbsolute": 0.4679998755455017,
+            "relativeL2": 1.023122146861076
+          },
+          "cached": {
+            "mae": 9.915043098931515e-10,
+            "rmse": 4.842739174605123e-09,
+            "maxAbsolute": 5.960464477539063e-08,
+            "relativeL2": 6.059295565944247e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 1.8,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.4696532511475515e-06,
+            "rmse": 2.7670753641526478e-06,
+            "maxAbsolute": 1.5057623386383057e-05,
+            "relativeL2": 1.563431793384841e-05
+          },
+          "decoupled": {
+            "mae": 0.007870429496581788,
+            "rmse": 0.015600804440879659,
+            "maxAbsolute": 0.058773502707481384,
+            "relativeL2": 0.08814647400368074
+          },
+          "point": {
+            "mae": 0.10945328998707969,
+            "rmse": 0.17867641238018966,
+            "maxAbsolute": 0.5199999511241913,
+            "relativeL2": 1.0095438218346948
+          },
+          "cached": {
+            "mae": 4.363074821839074e-09,
+            "rmse": 9.862613300839072e-09,
+            "maxAbsolute": 5.960464477539063e-08,
+            "relativeL2": 5.572498458174046e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 1.8,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 2.1286184572955084e-07,
+            "rmse": 1.0347336119911764e-06,
+            "maxAbsolute": 1.2643635272979736e-05,
+            "relativeL2": 1.3002834872645545e-05
+          },
+          "decoupled": {
+            "mae": 0.002846404846858333,
+            "rmse": 0.013699862195392152,
+            "maxAbsolute": 0.11315564811229706,
+            "relativeL2": 0.17215739765318694
+          },
+          "point": {
+            "mae": 0.02227452067896533,
+            "rmse": 0.0829536045890605,
+            "maxAbsolute": 0.4679999351501465,
+            "relativeL2": 1.0424248425511504
+          },
+          "cached": {
+            "mae": 1.2810017715893445e-09,
+            "rmse": 7.315315132648628e-09,
+            "maxAbsolute": 8.940696716308594e-08,
+            "relativeL2": 9.192688205822618e-08
+          }
+        }
+      },
+      {
+        "width": 192,
+        "height": 120,
+        "pitch": 1.8,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.2062347830305964e-06,
+            "rmse": 2.479962071679816e-06,
+            "maxAbsolute": 1.4036893844604492e-05,
+            "relativeL2": 1.4253007908274935e-05
+          },
+          "decoupled": {
+            "mae": 0.023567080805740943,
+            "rmse": 0.044732220459315554,
+            "maxAbsolute": 0.12028637528419495,
+            "relativeL2": 0.2570880818066148
+          },
+          "point": {
+            "mae": 0.10963512995658364,
+            "rmse": 0.1812847403221302,
+            "maxAbsolute": 0.5199998915195465,
+            "relativeL2": 1.0418920784988872
+          },
+          "cached": {
+            "mae": 4.801659126890842e-09,
+            "rmse": 1.0128847143992493e-08,
+            "maxAbsolute": 5.960464477539063e-08,
+            "relativeL2": 5.8213204183096844e-08
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.45,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 5.201020145409714e-07,
+            "rmse": 2.154078304399735e-06,
+            "maxAbsolute": 2.7433037757873535e-05,
+            "relativeL2": 3.28032168097778e-05
+          },
+          "decoupled": {
+            "mae": 0.0008321325133312645,
+            "rmse": 0.003683115103460808,
+            "maxAbsolute": 0.027889639139175415,
+            "relativeL2": 0.056088036831075064
+          },
+          "point": {
+            "mae": 0.035394831044467744,
+            "rmse": 0.12006447144920232,
+            "maxAbsolute": 0.6840001046657562,
+            "relativeL2": 1.8283926262360644
+          },
+          "cached": {
+            "mae": 2.6022143238391595e-09,
+            "rmse": 8.26608498723855e-09,
+            "maxAbsolute": 8.940696716308594e-08,
+            "relativeL2": 1.2587944340305515e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.45,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 2.8751156430730887e-06,
+            "rmse": 5.021362344491856e-06,
+            "maxAbsolute": 2.9399991035461426e-05,
+            "relativeL2": 3.487447761767446e-05
+          },
+          "decoupled": {
+            "mae": 0.006688234197133019,
+            "rmse": 0.011809576804997505,
+            "maxAbsolute": 0.03098846599459648,
+            "relativeL2": 0.08202013591229314
+          },
+          "point": {
+            "mae": 0.17479354526620622,
+            "rmse": 0.2636583739450672,
+            "maxAbsolute": 0.7600001245737076,
+            "relativeL2": 1.8311660123364757
+          },
+          "cached": {
+            "mae": 1.2923109708199237e-08,
+            "rmse": 1.7963255362842933e-08,
+            "maxAbsolute": 8.940696716308594e-08,
+            "relativeL2": 1.2475880131996967e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.45,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 6.003400449327537e-07,
+            "rmse": 2.443839757733469e-06,
+            "maxAbsolute": 4.3839216232299805e-05,
+            "relativeL2": 3.729423179840532e-05
+          },
+          "decoupled": {
+            "mae": 0.0007961162733345233,
+            "rmse": 0.0036487335953275684,
+            "maxAbsolute": 0.03352527320384979,
+            "relativeL2": 0.0556815216890403
+          },
+          "point": {
+            "mae": 0.030866105846334143,
+            "rmse": 0.10519566313705918,
+            "maxAbsolute": 0.6840002834796906,
+            "relativeL2": 1.6053390705366857
+          },
+          "cached": {
+            "mae": 2.6428346014464426e-09,
+            "rmse": 8.451896218059133e-09,
+            "maxAbsolute": 5.960464477539063e-08,
+            "relativeL2": 1.2898021471943814e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.45,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 3.3143425077169764e-06,
+            "rmse": 5.768787880138827e-06,
+            "maxAbsolute": 4.824995994567871e-05,
+            "relativeL2": 4.0101072300861195e-05
+          },
+          "decoupled": {
+            "mae": 0.006454558943710732,
+            "rmse": 0.01185343139885995,
+            "maxAbsolute": 0.037260252982378006,
+            "relativeL2": 0.08239777912020264
+          },
+          "point": {
+            "mae": 0.15184254401290356,
+            "rmse": 0.23066051107127838,
+            "maxAbsolute": 0.7600003629922867,
+            "relativeL2": 1.6034102871538298
+          },
+          "cached": {
+            "mae": 1.3303711364449576e-08,
+            "rmse": 1.8103553834803003e-08,
+            "maxAbsolute": 8.940696716308594e-08,
+            "relativeL2": 1.2584479379652584e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.9,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 4.481678353512723e-07,
+            "rmse": 2.1860565669223718e-06,
+            "maxAbsolute": 2.6434659957885742e-05,
+            "relativeL2": 2.721579954959844e-05
+          },
+          "decoupled": {
+            "mae": 0.001291724793421788,
+            "rmse": 0.006331909484167393,
+            "maxAbsolute": 0.05224965512752533,
+            "relativeL2": 0.07883052154039731
+          },
+          "point": {
+            "mae": 0.022240611792076828,
+            "rmse": 0.08331141987249019,
+            "maxAbsolute": 0.4680001139640808,
+            "relativeL2": 1.0372041317458924
+          },
+          "cached": {
+            "mae": 2.731518119614743e-09,
+            "rmse": 1.0544236301042417e-08,
+            "maxAbsolute": 8.940696716308594e-08,
+            "relativeL2": 1.3127282519353042e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.9,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 2.425142057170448e-06,
+            "rmse": 4.986879500761329e-06,
+            "maxAbsolute": 2.9385089874267578e-05,
+            "relativeL2": 2.819532542953751e-05
+          },
+          "decoupled": {
+            "mae": 0.010427673117397403,
+            "rmse": 0.020245889118406375,
+            "maxAbsolute": 0.05806422233581543,
+            "relativeL2": 0.11446826261124858
+          },
+          "point": {
+            "mae": 0.10943807915487071,
+            "rmse": 0.18273813863575955,
+            "maxAbsolute": 0.5200001299381256,
+            "relativeL2": 1.0331834339363102
+          },
+          "cached": {
+            "mae": 1.3449813802968592e-08,
+            "rmse": 2.2967533435374555e-08,
+            "maxAbsolute": 1.1920928955078125e-07,
+            "relativeL2": 1.2985617146460144e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.9,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 5.126356205699851e-07,
+            "rmse": 2.438814266912598e-06,
+            "maxAbsolute": 2.7373433113098145e-05,
+            "relativeL2": 3.049816622659597e-05
+          },
+          "decoupled": {
+            "mae": 0.0012557994621427268,
+            "rmse": 0.006349499610450963,
+            "maxAbsolute": 0.06551070511341095,
+            "relativeL2": 0.07940255935126517
+          },
+          "point": {
+            "mae": 0.02224250433576096,
+            "rmse": 0.08289260428872619,
+            "maxAbsolute": 0.46800029277801514,
+            "relativeL2": 1.0365989976569274
+          },
+          "cached": {
+            "mae": 2.666691516021761e-09,
+            "rmse": 1.0125012873388267e-08,
+            "maxAbsolute": 8.940696716308594e-08,
+            "relativeL2": 1.2661658161034777e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 0.9,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 2.82834354078353e-06,
+            "rmse": 5.5962925336139515e-06,
+            "maxAbsolute": 3.0443072319030762e-05,
+            "relativeL2": 3.1794564116984314e-05
+          },
+          "decoupled": {
+            "mae": 0.009832328774920926,
+            "rmse": 0.02042918943180781,
+            "maxAbsolute": 0.07117627561092377,
+            "relativeL2": 0.11606562189989311
+          },
+          "point": {
+            "mae": 0.10947591843441709,
+            "rmse": 0.1819771212221508,
+            "maxAbsolute": 0.5200003683567047,
+            "relativeL2": 1.0338779135953273
+          },
+          "cached": {
+            "mae": 1.302743879187928e-08,
+            "rmse": 2.2084401136605784e-08,
+            "maxAbsolute": 1.1920928955078125e-07,
+            "relativeL2": 1.2546947889258628e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 1.8,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 3.070668084094954e-07,
+            "rmse": 1.8096763343480494e-06,
+            "maxAbsolute": 2.8595328330993652e-05,
+            "relativeL2": 1.7808214179451673e-05
+          },
+          "decoupled": {
+            "mae": 0.0009740525603221939,
+            "rmse": 0.005637375462988294,
+            "maxAbsolute": 0.0522894486784935,
+            "relativeL2": 0.05547488672390026
+          },
+          "point": {
+            "mae": 0.011072670995879936,
+            "rmse": 0.05197951892862595,
+            "maxAbsolute": 0.4140000343322754,
+            "relativeL2": 0.5115071620579659
+          },
+          "cached": {
+            "mae": 2.5533558589765416e-09,
+            "rmse": 1.2984967745864362e-08,
+            "maxAbsolute": 1.7881393432617188e-07,
+            "relativeL2": 1.2777925109736827e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 1.8,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.6771034395802505e-06,
+            "rmse": 4.196023118850098e-06,
+            "maxAbsolute": 3.17692756652832e-05,
+            "relativeL2": 1.879213932100954e-05
+          },
+          "decoupled": {
+            "mae": 0.00767680027909266,
+            "rmse": 0.01771277729775269,
+            "maxAbsolute": 0.058110982179641724,
+            "relativeL2": 0.07932772754421873
+          },
+          "point": {
+            "mae": 0.05472757536681483,
+            "rmse": 0.11458284307858661,
+            "maxAbsolute": 0.4600001573562622,
+            "relativeL2": 0.5131660836797926
+          },
+          "cached": {
+            "mae": 1.2812320209039624e-08,
+            "rmse": 2.667395448324732e-08,
+            "maxAbsolute": 1.7881393432617188e-07,
+            "relativeL2": 1.194608930154844e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 1.8,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 2.8394245801246495e-07,
+            "rmse": 1.7089005812446902e-06,
+            "maxAbsolute": 2.8073787689208984e-05,
+            "relativeL2": 1.678228299868934e-05
+          },
+          "decoupled": {
+            "mae": 0.0009063023144877724,
+            "rmse": 0.005667632356665822,
+            "maxAbsolute": 0.06366366147994995,
+            "relativeL2": 0.05565906594333073
+          },
+          "point": {
+            "mae": 0.010988186862715923,
+            "rmse": 0.051654046993685254,
+            "maxAbsolute": 0.3869999051094055,
+            "relativeL2": 0.5072693193446228
+          },
+          "cached": {
+            "mae": 2.645794042125379e-09,
+            "rmse": 1.4908825215509288e-08,
+            "maxAbsolute": 1.7881393432617188e-07,
+            "relativeL2": 1.464123347435662e-07
+          }
+        }
+      },
+      {
+        "width": 384,
+        "height": 240,
+        "pitch": 1.8,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 1.5621559288885933e-06,
+            "rmse": 4.0007127356493835e-06,
+            "maxAbsolute": 3.057718276977539e-05,
+            "relativeL2": 1.7838017658860862e-05
+          },
+          "decoupled": {
+            "mae": 0.007011232751106224,
+            "rmse": 0.018118800587735122,
+            "maxAbsolute": 0.06931014358997345,
+            "relativeL2": 0.08078647635992697
+          },
+          "point": {
+            "mae": 0.053956339737852424,
+            "rmse": 0.11408207738775297,
+            "maxAbsolute": 0.4299999475479126,
+            "relativeL2": 0.5086588929189775
+          },
+          "cached": {
+            "mae": 1.2694614186469621e-08,
+            "rmse": 2.794995408106007e-08,
+            "maxAbsolute": 1.7881393432617188e-07,
+            "relativeL2": 1.2462073820488217e-07
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.45,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 9.794528369751519e-07,
+            "rmse": 5.04124037035003e-06,
+            "maxAbsolute": 0.00010973215103149414,
+            "relativeL2": 5.881443690856176e-05
+          },
+          "decoupled": {
+            "mae": 0.0006293730181644012,
+            "rmse": 0.003519671482948275,
+            "maxAbsolute": 0.05276617407798767,
+            "relativeL2": 0.04106281017470153
+          },
+          "point": {
+            "mae": 0.022440717072271337,
+            "rmse": 0.09003103765189908,
+            "maxAbsolute": 0.697064995765686,
+            "relativeL2": 1.0503614973277517
+          },
+          "cached": {
+            "mae": 1.9937377715514158e-07,
+            "rmse": 9.891682329148485e-07,
+            "maxAbsolute": 1.0788440704345703e-05,
+            "relativeL2": 1.1540289363882173e-05
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.45,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 5.23440250167992e-06,
+            "rmse": 1.1464159598729839e-05,
+            "maxAbsolute": 0.00013068318367004395,
+            "relativeL2": 6.043271857119475e-05
+          },
+          "decoupled": {
+            "mae": 0.00488083228634756,
+            "rmse": 0.011471209998783535,
+            "maxAbsolute": 0.0617920458316803,
+            "relativeL2": 0.06046988438684743
+          },
+          "point": {
+            "mae": 0.11043484405780216,
+            "rmse": 0.19905241634139959,
+            "maxAbsolute": 0.7982829213142395,
+            "relativeL2": 1.0492944165753642
+          },
+          "cached": {
+            "mae": 8.753756839257526e-07,
+            "rmse": 1.824954190588538e-06,
+            "maxAbsolute": 1.3768672943115234e-05,
+            "relativeL2": 9.620150701441626e-06
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.45,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 1.0384912879658722e-06,
+            "rmse": 5.26299970839673e-06,
+            "maxAbsolute": 9.848177433013916e-05,
+            "relativeL2": 6.141420511690445e-05
+          },
+          "decoupled": {
+            "mae": 0.0006291434201221961,
+            "rmse": 0.0035198402212491876,
+            "maxAbsolute": 0.053246527910232544,
+            "relativeL2": 0.041073190443398175
+          },
+          "point": {
+            "mae": 0.02244150568129,
+            "rmse": 0.09005005302122976,
+            "maxAbsolute": 0.697064995765686,
+            "relativeL2": 1.0507985433118407
+          },
+          "cached": {
+            "mae": 1.9941839325134386e-07,
+            "rmse": 9.891350754541366e-07,
+            "maxAbsolute": 1.0788440704345703e-05,
+            "relativeL2": 1.154226634581564e-05
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.45,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 5.4689721502666295e-06,
+            "rmse": 1.1944007346478687e-05,
+            "maxAbsolute": 0.0001165345311164856,
+            "relativeL2": 6.295936833519007e-05
+          },
+          "decoupled": {
+            "mae": 0.004906496053508306,
+            "rmse": 0.011474885072300047,
+            "maxAbsolute": 0.06172049045562744,
+            "relativeL2": 0.060486526415600775
+          },
+          "point": {
+            "mae": 0.11042757243791348,
+            "rmse": 0.19906831463122246,
+            "maxAbsolute": 0.7982829213142395,
+            "relativeL2": 1.0493308469395461
+          },
+          "cached": {
+            "mae": 8.753976056939627e-07,
+            "rmse": 1.82509559269335e-06,
+            "maxAbsolute": 1.3768672943115234e-05,
+            "relativeL2": 9.620461737340551e-06
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.9,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 6.671081808866734e-07,
+            "rmse": 4.23097253527371e-06,
+            "maxAbsolute": 0.00010788440704345703,
+            "relativeL2": 3.8745652667860006e-05
+          },
+          "decoupled": {
+            "mae": 0.0004755896381900709,
+            "rmse": 0.003170979262900286,
+            "maxAbsolute": 0.05452132225036621,
+            "relativeL2": 0.02903863357963704
+          },
+          "point": {
+            "mae": 0.011223143446544579,
+            "rmse": 0.05627166027892217,
+            "maxAbsolute": 0.6675336360931396,
+            "relativeL2": 0.5153146672624018
+          },
+          "cached": {
+            "mae": 1.9948212519186862e-07,
+            "rmse": 1.26035512172002e-06,
+            "maxAbsolute": 2.1576881408691406e-05,
+            "relativeL2": 1.1541857428096775e-05
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.9,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 3.7064878061785135e-06,
+            "rmse": 1.0026780050314193e-05,
+            "maxAbsolute": 0.00013202428817749023,
+            "relativeL2": 4.1558228531730673e-05
+          },
+          "decoupled": {
+            "mae": 0.003641113561642264,
+            "rmse": 0.010258084704120053,
+            "maxAbsolute": 0.062230467796325684,
+            "relativeL2": 0.042516922311297084
+          },
+          "point": {
+            "mae": 0.05523268089378712,
+            "rmse": 0.12459732907231401,
+            "maxAbsolute": 0.7644385695457458,
+            "relativeL2": 0.5164214483659906
+          },
+          "cached": {
+            "mae": 8.752912926060543e-07,
+            "rmse": 2.3211754228860556e-06,
+            "maxAbsolute": 2.753734588623047e-05,
+            "relativeL2": 9.620629773714099e-06
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.9,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 6.653251135341486e-07,
+            "rmse": 4.102320949028629e-06,
+            "maxAbsolute": 9.191036224365234e-05,
+            "relativeL2": 3.766199673957629e-05
+          },
+          "decoupled": {
+            "mae": 0.00046549964449688703,
+            "rmse": 0.0031153338705840953,
+            "maxAbsolute": 0.053242385387420654,
+            "relativeL2": 0.02860080806315551
+          },
+          "point": {
+            "mae": 0.011275976894814004,
+            "rmse": 0.05660294863726889,
+            "maxAbsolute": 0.6682997941970825,
+            "relativeL2": 0.5196521904342957
+          },
+          "cached": {
+            "mae": 1.994555804864652e-07,
+            "rmse": 1.2590378102076424e-06,
+            "maxAbsolute": 2.1576881408691406e-05,
+            "relativeL2": 1.1558792813193073e-05
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 0.9,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 3.5729419484426537e-06,
+            "rmse": 9.453102075331122e-06,
+            "maxAbsolute": 0.00011515617370605469,
+            "relativeL2": 3.919669125708442e-05
+          },
+          "decoupled": {
+            "mae": 0.0036528631230657283,
+            "rmse": 0.010252368589012987,
+            "maxAbsolute": 0.06225016713142395,
+            "relativeL2": 0.04251079942171216
+          },
+          "point": {
+            "mae": 0.055253712193396316,
+            "rmse": 0.12469002584040624,
+            "maxAbsolute": 0.7653159499168396,
+            "relativeL2": 0.5170193241072227
+          },
+          "cached": {
+            "mae": 8.753358695693891e-07,
+            "rmse": 2.319815631149534e-06,
+            "maxAbsolute": 2.753734588623047e-05,
+            "relativeL2": 9.618969132346076e-06
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 1.8,
+        "shift": 0,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 4.724979432322197e-07,
+            "rmse": 3.6047424819332616e-06,
+            "maxAbsolute": 0.00012755393981933594,
+            "relativeL2": 2.941198651801149e-05
+          },
+          "decoupled": {
+            "mae": 0.00023613807741300688,
+            "rmse": 0.0022157902990658997,
+            "maxAbsolute": 0.05261349678039551,
+            "relativeL2": 0.018079181725046585
+          },
+          "point": {
+            "mae": 0.0056033977047025355,
+            "rmse": 0.03978566915804334,
+            "maxAbsolute": 0.6662799119949341,
+            "relativeL2": 0.3246211264053621
+          },
+          "cached": {
+            "mae": 1.9872640129426332e-07,
+            "rmse": 1.4161169877038632e-06,
+            "maxAbsolute": 2.2649765014648438e-05,
+            "relativeL2": 1.1554449162186834e-05
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 1.8,
+        "shift": 0,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 2.6264980973564543e-06,
+            "rmse": 8.175778383270681e-06,
+            "maxAbsolute": 0.0001417398452758789,
+            "relativeL2": 3.0132584452322742e-05
+          },
+          "decoupled": {
+            "mae": 0.001833912749394842,
+            "rmse": 0.007272807054032373,
+            "maxAbsolute": 0.06222918629646301,
+            "relativeL2": 0.0268046004291777
+          },
+          "point": {
+            "mae": 0.027631785304886768,
+            "rmse": 0.08810534670080411,
+            "maxAbsolute": 0.763002872467041,
+            "relativeL2": 0.3247203722639431
+          },
+          "cached": {
+            "mae": 8.752025328937452e-07,
+            "rmse": 2.6100584611745165e-06,
+            "maxAbsolute": 2.8848648071289062e-05,
+            "relativeL2": 9.619610918976252e-06
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 1.8,
+        "shift": 0.375,
+        "fixture": "reader",
+        "methods": {
+          "coupled": {
+            "mae": 4.917677852779111e-07,
+            "rmse": 3.7297652527047645e-06,
+            "maxAbsolute": 0.00010920804925262928,
+            "relativeL2": 3.044898056501171e-05
+          },
+          "decoupled": {
+            "mae": 0.0002336254673363781,
+            "rmse": 0.002199860446775913,
+            "maxAbsolute": 0.05285629630088806,
+            "relativeL2": 0.017959175296901705
+          },
+          "point": {
+            "mae": 0.00560935371703016,
+            "rmse": 0.039832428024945944,
+            "maxAbsolute": 0.6628670692443848,
+            "relativeL2": 0.3251831535266899
+          },
+          "cached": {
+            "mae": 1.9871722818341625e-07,
+            "rmse": 1.4156945562214015e-06,
+            "maxAbsolute": 2.2649765014648438e-05,
+            "relativeL2": 1.15574179895419e-05
+          }
+        }
+      },
+      {
+        "width": 766,
+        "height": 479,
+        "pitch": 1.8,
+        "shift": 0.375,
+        "fixture": "patterns",
+        "methods": {
+          "coupled": {
+            "mae": 2.6608024617717456e-06,
+            "rmse": 8.314196397173344e-06,
+            "maxAbsolute": 0.00012511340901255608,
+            "relativeL2": 3.065034775929387e-05
+          },
+          "decoupled": {
+            "mae": 0.0018359500603529382,
+            "rmse": 0.00723273704487971,
+            "maxAbsolute": 0.0622139573097229,
+            "relativeL2": 0.026663539696086466
+          },
+          "point": {
+            "mae": 0.027650136220589133,
+            "rmse": 0.08828442138441261,
+            "maxAbsolute": 0.7648613452911377,
+            "relativeL2": 0.3254611856511176
+          },
+          "cached": {
+            "mae": 8.751758527730683e-07,
+            "rmse": 2.608974092156293e-06,
+            "maxAbsolute": 2.8848648071289062e-05,
+            "relativeL2": 9.618002678739363e-06
+          }
+        }
+      }
+    ],
+    "summary": {
+      "coupled": {
+        "medianCaseRmse": 3.7297652527047645e-06,
+        "worst": {
+          "width": 766,
+          "height": 479,
+          "pitch": 0.45,
+          "shift": 0.375,
+          "fixture": "patterns",
+          "methods": {
+            "coupled": {
+              "mae": 5.4689721502666295e-06,
+              "rmse": 1.1944007346478687e-05,
+              "maxAbsolute": 0.0001165345311164856,
+              "relativeL2": 6.295936833519007e-05
+            },
+            "decoupled": {
+              "mae": 0.004906496053508306,
+              "rmse": 0.011474885072300047,
+              "maxAbsolute": 0.06172049045562744,
+              "relativeL2": 0.060486526415600775
+            },
+            "point": {
+              "mae": 0.11042757243791348,
+              "rmse": 0.19906831463122246,
+              "maxAbsolute": 0.7982829213142395,
+              "relativeL2": 1.0493308469395461
+            },
+            "cached": {
+              "mae": 8.753976056939627e-07,
+              "rmse": 1.82509559269335e-06,
+              "maxAbsolute": 1.3768672943115234e-05,
+              "relativeL2": 9.620461737340551e-06
+            }
+          }
+        }
+      },
+      "decoupled": {
+        "medianCaseRmse": 0.00778116226107583,
+        "worst": {
+          "width": 192,
+          "height": 120,
+          "pitch": 1.8,
+          "shift": 0.375,
+          "fixture": "patterns",
+          "methods": {
+            "coupled": {
+              "mae": 1.2062347830305964e-06,
+              "rmse": 2.479962071679816e-06,
+              "maxAbsolute": 1.4036893844604492e-05,
+              "relativeL2": 1.4253007908274935e-05
+            },
+            "decoupled": {
+              "mae": 0.023567080805740943,
+              "rmse": 0.044732220459315554,
+              "maxAbsolute": 0.12028637528419495,
+              "relativeL2": 0.2570880818066148
+            },
+            "point": {
+              "mae": 0.10963512995658364,
+              "rmse": 0.1812847403221302,
+              "maxAbsolute": 0.5199998915195465,
+              "relativeL2": 1.0418920784988872
+            },
+            "cached": {
+              "mae": 4.801659126890842e-09,
+              "rmse": 1.0128847143992493e-08,
+              "maxAbsolute": 5.960464477539063e-08,
+              "relativeL2": 5.8213204183096844e-08
+            }
+          }
+        }
+      },
+      "point": {
+        "medianCaseRmse": 0.11408207738775297,
+        "worst": {
+          "width": 384,
+          "height": 240,
+          "pitch": 0.45,
+          "shift": 0,
+          "fixture": "patterns",
+          "methods": {
+            "coupled": {
+              "mae": 2.8751156430730887e-06,
+              "rmse": 5.021362344491856e-06,
+              "maxAbsolute": 2.9399991035461426e-05,
+              "relativeL2": 3.487447761767446e-05
+            },
+            "decoupled": {
+              "mae": 0.006688234197133019,
+              "rmse": 0.011809576804997505,
+              "maxAbsolute": 0.03098846599459648,
+              "relativeL2": 0.08202013591229314
+            },
+            "point": {
+              "mae": 0.17479354526620622,
+              "rmse": 0.2636583739450672,
+              "maxAbsolute": 0.7600001245737076,
+              "relativeL2": 1.8311660123364757
+            },
+            "cached": {
+              "mae": 1.2923109708199237e-08,
+              "rmse": 1.7963255362842933e-08,
+              "maxAbsolute": 8.940696716308594e-08,
+              "relativeL2": 1.2475880131996967e-07
+            }
+          }
+        }
+      },
+      "cached": {
+        "medianCaseRmse": 1.7963255362842933e-08,
+        "worst": {
+          "width": 766,
+          "height": 479,
+          "pitch": 1.8,
+          "shift": 0,
+          "fixture": "patterns",
+          "methods": {
+            "coupled": {
+              "mae": 2.6264980973564543e-06,
+              "rmse": 8.175778383270681e-06,
+              "maxAbsolute": 0.0001417398452758789,
+              "relativeL2": 3.0132584452322742e-05
+            },
+            "decoupled": {
+              "mae": 0.001833912749394842,
+              "rmse": 0.007272807054032373,
+              "maxAbsolute": 0.06222918629646301,
+              "relativeL2": 0.0268046004291777
+            },
+            "point": {
+              "mae": 0.027631785304886768,
+              "rmse": 0.08810534670080411,
+              "maxAbsolute": 0.763002872467041,
+              "relativeL2": 0.3247203722639431
+            },
+            "cached": {
+              "mae": 8.752025328937452e-07,
+              "rmse": 2.6100584611745165e-06,
+              "maxAbsolute": 2.8848648071289062e-05,
+              "relativeL2": 9.619610918976252e-06
+            }
+          }
+        }
+      }
+    }
+  },
+  "current": {
+    "fixture": "reader",
+    "width": 1536,
+    "height": 960,
+    "params": {
+      "sx": 0.3,
+      "sy": 0.25,
+      "pitch": 0.9,
+      "phase": 0.13,
+      "fill": 0.8,
+      "shift": 0,
+      "mask": true
+    },
+    "quality": "decoupled",
+    "referenceMs": 68.10000002384186,
+    "metrics": {
+      "mae": 0.0001177383556082445,
+      "rmse": 0.0011311159613991509,
+      "maxAbsolute": 0.027948826551437378,
+      "relativeL2": 0.00909259022239823
+    }
+  },
+  "saved": "2026-09-06T17:13:39.137Z"
+}

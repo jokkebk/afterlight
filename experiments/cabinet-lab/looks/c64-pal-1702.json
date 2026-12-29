@@ -1,0 +1,11 @@
+{
+  "kind": "afterlight-profile",
+  "version": 1,
+  "name": "C64 · PAL on a 1702",
+  "cabinet": "commodore-1702",
+  "settings": {"mode":"c64","display":"soft","spread":0.65,"dither":0.3,"drive":0.85,"exposure":1,"transfer":"srgb","gamma":2.4,"phase":0,"room":0.55,"bounce":1,"glass":0.2,"power":true,"lightingOnly":false},
+  "signal": {"path":"pal","bandwidth":1.1,"crosstalk":0.65,"delay":1,"phase":0,"saturation":1},
+  "optics": {"shape":"sphere","curvature":0.55,"scatter":0.25,"frame":true},
+  "binding": "room",
+  "input": {"kind":"current"}
+}

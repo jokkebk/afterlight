@@ -1,0 +1,7 @@
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+# Generated gallery embeds the reference photographs as base64.
+deliverables/reference-gallery.html -diff

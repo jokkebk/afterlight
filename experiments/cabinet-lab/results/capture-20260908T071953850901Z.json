@@ -1,0 +1,99 @@
+{
+  "model": "cabinet-0.1",
+  "cabinet": "ibm-5153",
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 96,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1200,
+      1080
+    ],
+    "basisSize": [
+      400,
+      360
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective; camera on Z axis",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 41.85,
+    "scriptSha256": "78e9624fe1138dda72d1751c8825f341c82e38d8658b7dc94e997b77b40a6bd0"
+  },
+  "settings": {
+    "mode": "rgb",
+    "display": "rgb",
+    "spread": 0.65,
+    "dither": 0.4,
+    "drive": 0.85,
+    "transfer": "srgb",
+    "gamma": 2.4,
+    "phase": 0,
+    "room": 0.65,
+    "bounce": 1,
+    "glass": 0.3,
+    "power": true,
+    "lightingOnly": false
+  },
+  "bindings": [
+    {
+      "id": "upper-dial",
+      "binding": "room"
+    },
+    {
+      "id": "middle-dial",
+      "binding": "drive"
+    },
+    {
+      "id": "lower-dial",
+      "binding": "sourceMode"
+    }
+  ],
+  "input": {
+    "kind": "authored",
+    "scene": "landscape"
+  },
+  "source": [
+    320,
+    200
+  ],
+  "output": [
+    1200,
+    1080
+  ],
+  "kind": "capture",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "info": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "timerAvailable": true
+  },
+  "saved": "2026-09-08T07:19:53.850901+00:00",
+  "sourceSha256": {
+    "experiments/cabinet-lab/app.mjs": "3d23b2ac5811a51cfd7e237abe8f892ed7443c3dff7b2be77320d90ef29c9bdb",
+    "experiments/cabinet-lab/build.py": "78e9624fe1138dda72d1751c8825f341c82e38d8658b7dc94e997b77b40a6bd0",
+    "experiments/cabinet-lab/gpu.mjs": "7460561a346348e67cfc38273aae67ae91b2ac03241e335c855c3b45320e5f1c",
+    "experiments/cabinet-lab/model.mjs": "f4a633d6ee96afe10f9c24261b0e90a99726dd4871f8690e8f0c2f2ea9450df2",
+    "experiments/cabinet-lab/profiles/commodore-1702.json": "a584f7f9eaf62cadff8862b51e285d662b6c51d50807f6aad834c2d1e01f9175",
+    "experiments/cabinet-lab/profiles/ibm-5153.json": "2a33a96ceb4aa025e9525b3d2b6d0ec05ee754df9d9bc1a789c7321acd77840d",
+    "experiments/cabinet-lab/test-model.mjs": "8b06f205f0f3093bd99d3fe59a3ef938ee512223527c062ad39a7ec56f4223c0",
+    "experiments/cabinet-lab/validate.mjs": "1f54ad61e60d31ffe1385d11fc3bfbcf96f6a264118b440aa10911fa5aa37121",
+    "experiments/color-lab/gpu.mjs": "fc367fdfb168ca1b356e9ee4cd03fd68c5cca6be9c9638b6fa93590abe2cac32",
+    "experiments/color-lab/model.mjs": "d8b05274f4cc2ff8e1cb68518752153aa8c4c6449cea2820e9a471836220dbb7",
+    "experiments/color-lab/optics-model.mjs": "b7ffda41abdf2fd09b203349fd8fe6a7c28337045ea1bf30c9ad2ce4a37d4843",
+    "experiments/color-lab/optics.mjs": "2d9eea31a00659c53527fa08bb7b40c09c75a9479c85bee0b256240aa7df3070",
+    "experiments/color-lab/source.mjs": "ede3e559eabe30f00a1196080344edf2ce17d17899878d2ea28ec77dc9b2e714",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  },
+  "image": "experiments/cabinet-lab/results/capture-20260908T071953850901Z.png"
+}

@@ -1,0 +1,12 @@
+{
+  "reference": "capture-20260908T104123123888Z.png",
+  "gpu": "capture-20260908T110906563249Z.png",
+  "size": [
+    1200,
+    1080
+  ],
+  "maxByteError": 1.0,
+  "rmsByteError": 0.0016037507477489605,
+  "changedChannelFraction": 2.57201646090535e-06,
+  "scope": "Final sRGB cabinet output with the same C64 PAL postcard preset; implementation agreement, not physical calibration."
+}

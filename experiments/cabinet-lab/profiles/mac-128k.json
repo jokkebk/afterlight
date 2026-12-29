@@ -1,0 +1,62 @@
+{
+  "id": "mac-128k",
+  "title": "Macintosh 128K",
+  "family": "classic",
+  "version": 1,
+  "geometryStatus": "Photograph-guided interpretation. Dimensions and radii are estimated for this fixed view. No physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    246,
+    304
+  ],
+  "tube": {
+    "center": [
+      0,
+      39,
+      -8
+    ],
+    "size": [
+      195,
+      146.25
+    ],
+    "rasterSize": [177.8, 119.4],
+    "radius": 410,
+    "shape": "sphere",
+    "cornerRadius": 13
+  },
+  "camera": {
+    "distance": 1090,
+    "viewWidth": 268,
+    "viewHeight": 342,
+    "eyeY": 224,
+    "aimY": 8
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "narrow upright housing",
+      "disk slot and eject hole",
+      "set-back foot"
+    ],
+    "horizontalZones": [],
+    "verticalZones": []
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "https://vintagecomputer.net/apple/macintosh_128k.512k.pdf#page=76",
+    "https://vintageapple.org/inside_o/pdf/Inside_Macintosh_Volume_I_1985.pdf#page=155",
+    "https://retroviator.com/apple-macintosh-128k/",
+    "https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k,_1984_(all_about_Apple_onlus).jpg",
+    "https://cdn.rrauction.com/auction/690/3483900_2.jpg",
+    "https://www.historycorner.de/CoCo3/Apple/mac128kkeyboard.PNG",
+    "https://bumuseum.omeka.net/items/show/7",
+    "https://lastin.dti.supsi.ch/VET/sys/Apple/MAC-128K/Macintosh_Manual_1984.pdf"
+  ],
+  "markings": [
+    "six-colour badge",
+    "brightness symbol",
+    "keyboard jack"
+  ],
+  "designRevision": 4
+}

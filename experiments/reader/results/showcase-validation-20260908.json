@@ -1,0 +1,84 @@
+{
+  "recorded": "2026-09-08",
+  "browser": "Chromium 152 / WebGL 2, macOS desktop, in-app browser",
+  "readerGPU": {
+    "created": "2026-09-08T15:49:06.660Z",
+    "pass": true,
+    "comparisons": 19,
+    "newLookComparisons": 11,
+    "maxAbsoluteNewLooks": 7.510185241699219e-06,
+    "largeTier": [
+      {
+        "source": [
+          960,
+          720
+        ],
+        "path": "rgb",
+        "maxAbsolute": 3.576278686523438e-07,
+        "rmse": 6.930064118203204e-08,
+        "pass": true
+      },
+      {
+        "source": [
+          960,
+          600
+        ],
+        "path": "pal",
+        "maxAbsolute": 0.004529714584350586,
+        "rmse": 7.164787416346304e-06,
+        "pass": true
+      }
+    ],
+    "largeTierScope": "CPU signal/excitation compared to GPU with shared spatial reconstruction; small cases independently compare spatial output to CPU."
+  },
+  "interactions": {
+    "created": "2026-09-08T15:47:36.835Z",
+    "pass": true,
+    "checks": 37,
+    "scope": "Synthetic keyboard and File events in a desktop iframe, including 390px layout, all presets preserving selection, in-display Find, new-document search reset, and context loss. Not real mobile hardware or OS file-drag validation. Includes enlargement regression at 1000\u00d71000 and 1800\u00d71600 iframe sizes. Includes automatic and manual density tiers and preservation of custom light settings."
+  },
+  "cabinetGPU": {
+    "pass": true,
+    "sampledCases": 14,
+    "meanCases": 1,
+    "maxByteError": 1,
+    "report": "experiments/cabinet-lab/results/validation-20260908T153817842794Z.json"
+  },
+  "spatialGPU": {
+    "pass": true,
+    "comparisons": 10,
+    "maxAbsolute": 0.00010287761688232422
+  },
+  "node": {
+    "markdown": "pass",
+    "spatialGroups": 11,
+    "colorGroups": 9,
+    "cabinetGroups": 11
+  },
+  "visualReview": [
+    "Green room",
+    "Home computer",
+    "Workbench",
+    "Office hours",
+    "Midnight"
+  ],
+  "limits": [
+    "Declared-model implementation agreement; no physical calibration.",
+    "Flat native reading plane within curved glass presentation.",
+    "No mobile device, energy, or end-to-end frame-time claim."
+  ],
+  "sourceSha256": {
+    "experiments/cabinet-lab/gpu.mjs": "3ec5061770f964ca3ec3693fb5d834de97835896755b29e7acd29d0e3ce2fd52",
+    "experiments/color-lab/model.mjs": "a2646c44a9c8827ede41fae4e78b58029e72bf7d76189cca61571da0d40b558d",
+    "experiments/reader/app.mjs": "4b2160c03c6c342a79a3cbfe0644d069df9c87beee872f963f782eb865be230f",
+    "experiments/reader/index.html": "08a856e1d9c7e17e567a66278cc6e97829655d6a6dae48c813b275dbaf0b880c",
+    "experiments/reader/interaction-checks.mjs": "f73d943452ac260110f656e1284465d05c2b22e630dc8fd95ef517343e9793ea",
+    "experiments/reader/looks.mjs": "3225dc6ee2178a422d021c2acd7003a64ac75680f7b6cbb926993d75004c857b",
+    "experiments/reader/markdown.mjs": "e0be09f2c8cd2da69cb8cc4b9f9d54e1cd26303a9d4f8311c7f720443aaf86c2",
+    "experiments/reader/monitor.mjs": "5435e0f8865495c39963ff49c6ee7b81ee449e0a643d51cc76063f75b0d4855e",
+    "experiments/reader/renderer.mjs": "548ac6d0f59ea1936bcf0a6d1a97884ba711c00a24cfc4c42cdf482f2855f1d6",
+    "experiments/reader/style.css": "96b3e34152da7cd029af97120e7972cc3450d3e617ce5ce3eef3e0f2705af538",
+    "experiments/reader/test-markdown.mjs": "cced71d92561ca618a2f50980c6f6acee21b8f3e9edf9874512559fb786d7bd8",
+    "experiments/reader/validate.mjs": "0935d42e030bee7a738ee44dfb7ce6ef8729c96ad0f8cf0c23c2aa0371db7215"
+  }
+}

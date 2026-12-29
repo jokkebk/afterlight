@@ -1,0 +1,63 @@
+{
+  "date": "2026-09-08",
+  "browser": "Codex in-app browser / Chromium 152 / WebGL2",
+  "studioInteractions": {
+    "passed": 24,
+    "failed": 0,
+    "includes": [
+      "pointer auto-hide",
+      "keyboard focus retention",
+      "Escape",
+      "cabinet and scene switches",
+      "500 px viewport"
+    ]
+  },
+  "readerInteractions": {
+    "passed": 13,
+    "failed": 0,
+    "includes": [
+      "native selection after preset",
+      "search across formatting",
+      "file input and drop",
+      "context-loss fallback"
+    ]
+  },
+  "readerGPU": {
+    "passed": 6,
+    "maxSpatialAbsolute": 2.682209014892578e-06,
+    "maxTemporalAbsolute": 2.980232238769531e-07,
+    "beamSigma": [
+      0.15,
+      0.5,
+      0.3
+    ],
+    "decayMs": [
+      5,
+      60,
+      24
+    ]
+  },
+  "spatialGPU": {
+    "passed": 10
+  },
+  "cabinetGPU": {
+    "passed": 13,
+    "report": "../cabinet-lab/results/validation-20260908T095350063839Z.json"
+  },
+  "sourceSha256": {
+    "experiments/ui/controls.mjs": "9561ad01a91b913fccac47b26adbe56f3cd2d8b0b8769a6113c35fe4adc092eb",
+    "experiments/cabinet-lab/validate.mjs": "28c5795eeb003e29e6d3c15995b266e0578331227975041d6688904baa46623c",
+    "experiments/cabinet-lab/test-model.mjs": "8b06f205f0f3093bd99d3fe59a3ef938ee512223527c062ad39a7ec56f4223c0",
+    "experiments/cabinet-lab/gpu.mjs": "01467f5873f2de41d4d8df1d94bf8aa29acd335d8cc492ee22d8433197686eaa",
+    "experiments/cabinet-lab/interaction-checks.mjs": "e7141a465bd8d20aaa841f8b760149090b5f5ee5ded3a0ef8b9ffa9ead813ecc",
+    "experiments/cabinet-lab/app.mjs": "1267a82aa3adf19bbd5d46122b56caf11bb186e56b78ff2ea9b35a0da027779b",
+    "experiments/cabinet-lab/model.mjs": "f4a633d6ee96afe10f9c24261b0e90a99726dd4871f8690e8f0c2f2ea9450df2",
+    "experiments/reader/validate.mjs": "626382b4d5a2e3ecd4b984989453e6eb1b503b1830bdfe2045a5703a79ee8cb6",
+    "experiments/reader/markdown.mjs": "e0be09f2c8cd2da69cb8cc4b9f9d54e1cd26303a9d4f8311c7f720443aaf86c2",
+    "experiments/reader/interaction-checks.mjs": "3a0e571df08d4338705ac0436326507807c9f02c5dc3c7a3c58cc174ada54986",
+    "experiments/reader/renderer.mjs": "548ac6d0f59ea1936bcf0a6d1a97884ba711c00a24cfc4c42cdf482f2855f1d6",
+    "experiments/reader/app.mjs": "d53dbf3b979dd3fcca9bc36e270f16b3f3b8d0e5ecf535adb6fa7fe627e49e44",
+    "experiments/reader/test-markdown.mjs": "cced71d92561ca618a2f50980c6f6acee21b8f3e9edf9874512559fb786d7bd8",
+    "experiments/motion-lab/studio.mjs": "d8d958fb609111f8cebd83864f98bcafb3fd9f7d6a0084ed566b6a786786a347"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "mac-128k",
+  "title": "Macintosh 128K",
+  "family": "classic",
+  "version": 1,
+  "geometryStatus": "Photograph-guided interpretation. Dimensions and radii are estimated for this fixed view. No physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    246,
+    304
+  ],
+  "tube": {
+    "center": [
+      0,
+      39,
+      -8
+    ],
+    "size": [
+      195,
+      146.25
+    ],
+    "rasterSize": [
+      177.8,
+      119.4
+    ],
+    "radius": 410,
+    "shape": "sphere",
+    "cornerRadius": 13
+  },
+  "camera": {
+    "distance": 1090,
+    "viewWidth": 268,
+    "viewHeight": 342,
+    "eyeY": 224,
+    "aimY": 8
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "narrow upright housing",
+      "disk slot and eject hole",
+      "set-back foot"
+    ],
+    "horizontalZones": [],
+    "verticalZones": []
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "https://vintagecomputer.net/apple/macintosh_128k.512k.pdf#page=76",
+    "https://vintageapple.org/inside_o/pdf/Inside_Macintosh_Volume_I_1985.pdf#page=155",
+    "https://retroviator.com/apple-macintosh-128k/",
+    "https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k,_1984_(all_about_Apple_onlus).jpg",
+    "https://cdn.rrauction.com/auction/690/3483900_2.jpg",
+    "https://www.historycorner.de/CoCo3/Apple/mac128kkeyboard.PNG",
+    "https://bumuseum.omeka.net/items/show/7",
+    "https://lastin.dti.supsi.ch/VET/sys/Apple/MAC-128K/Macintosh_Manual_1984.pdf"
+  ],
+  "markings": [
+    "six-colour badge",
+    "brightness symbol",
+    "keyboard jack"
+  ],
+  "designRevision": 4,
+  "nativeTube": {
+    "center": [
+      0,
+      39,
+      -8
+    ],
+    "size": [
+      195,
+      146.25
+    ],
+    "rasterSize": [
+      177.8,
+      119.4
+    ],
+    "radius": 410,
+    "shape": "sphere",
+    "cornerRadius": 13
+  },
+  "nativeFrontSize": [
+    246,
+    304
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 128,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1608,
+      2052
+    ],
+    "basisSize": [
+      268,
+      342
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective, parallel to Z, off-axis shift from eyeY and aimY",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 138.38,
+    "scriptSha256": "7c486d1c12ab4e5275b8017bdb3a7e6e5ba4e39bc4308d1676a5d28f29bf688b"
+  },
+  "mesh": {
+    "vertices": 15739,
+    "polygons": 14273
+  }
+}

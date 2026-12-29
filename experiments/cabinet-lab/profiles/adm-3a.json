@@ -1,0 +1,55 @@
+{
+  "id": "adm-3a",
+  "title": "Lear Siegler ADM-3A",
+  "family": "classic",
+  "version": 1,
+  "geometryStatus": "Photograph-guided interpretation. Dimensions and radii are estimated for this fixed view. No physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    400,
+    300
+  ],
+  "tube": {
+    "center": [
+      0,
+      13,
+      -10
+    ],
+    "size": [
+      277,
+      207.75
+    ],
+    "radius": 495,
+    "shape": "sphere",
+    "cornerRadius": 22
+  },
+  "camera": {
+    "distance": 1380,
+    "viewWidth": 436,
+    "viewHeight": 324
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "curved hood",
+      "blue lower shell",
+      "integral keyboard apron"
+    ],
+    "horizontalZones": [],
+    "verticalZones": []
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "https://commons.wikimedia.org/wiki/File:Adm3aimage.jpg",
+    "https://vintagecomputer.ca/wp-content/uploads/2015/01/LSI-ADM3A-full-keyboard.jpg",
+    "https://deramp.com/downloads/mfe_archive/030-Terminals/LearSiegler/ADM-3A/Lear%20Siegler%20ADM3A%20operators%20manual.pdf",
+    "https://ergosplits.ru/imgs/terminal_ADM-3A_keyboard.jpg"
+  ],
+  "markings": [
+    "LSi",
+    "ADM",
+    "Information Displays"
+  ],
+  "designRevision": 2
+}

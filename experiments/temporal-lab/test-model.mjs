@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {advance,direct,schedule,energySweep,events} from './model.mjs';
+let n=0;const test=(name,f)=>{f();console.log('PASS',name);n++;};
+test('State recurrence agrees with direct event history across cadences',()=>{for(const tau of [.002,.016,.06])for(const scene of ['steady','pulse','bar','scroll'])for(const hz of [30,50,59.94,60,90,120,144])for(const [x,y] of [[3,4],[96,60],[170,100]]){const p={tau,scene,sourceHz:60};let state=0;for(const [a,b] of schedule(hz,.537)){const r=advance(state,x,y,a,b,p),d=direct(x,y,a,b,p);assert.ok(Math.abs(r.mean-d.mean)<1e-9);assert.ok(Math.abs(r.state-d.end)<1e-9);state=r.state;}}});
+test('Jittered intervals preserve recurrence agreement',()=>{const p={tau:.024,sourceHz:50,scene:'bar'};let state=0;for(const [a,b] of schedule(60,1,true)){const r=advance(state,60,60,a,b,p);assert.ok(Math.abs(r.mean-direct(60,60,a,b,p).mean)<1e-9);state=r.state;}});
+test('Integrated energy is independent of output partition',()=>{for(const r of energySweep())assert.ok(r.relativeEnergyError<1e-10);});
+test('The instantaneous shortcut can miss most short-pulse energy',()=>{const r=energySweep().find(r=>r.tau===.002&&r.scene==='pulse'&&r.outputHz===60);assert.ok(Math.abs(r.endpointSampleEnergy-r.referenceEnergy)/r.referenceEnergy>.5);});
+test('Interval boundary events are counted exactly once',()=>{const p={tau:.016,sourceHz:60,scene:'steady'},event=events(96,60,.1,p)[1].t;const a=advance(0,96,60,0,event,p),b=advance(a.state,96,60,event,.1,p),d=direct(96,60,0,.1,p);assert.ok(Math.abs(a.mean*event+b.mean*(.1-event)-d.mean*.1)<1e-12);});
+test('Long observation recovers single-pulse event energy',()=>{const p={tau:.06,sourceHz:60,scene:'pulse'};assert.ok(Math.abs(direct(96,60,0,3,p).mean*3-.8/60)<1e-12);});
+console.log(`${n} temporal checks passed.`);

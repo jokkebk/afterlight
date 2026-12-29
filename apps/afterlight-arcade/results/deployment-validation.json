@@ -1,0 +1,344 @@
+{
+  "created": "2026-09-18T19:38:00.935Z",
+  "url": "https://joonaspihlajamaa.com/share/crt/apps/afterlight-arcade/",
+  "files": [
+    {
+      "path": "apps/afterlight-arcade/README.md",
+      "sha256": "94756d69cb929344aa752971aee3f278f5a33620f700ab667d6f27517a1dedae",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/app.js",
+      "sha256": "e0456b93a9daf1f6719e38ff6c450d59294571d820d30d93270bbde66a4da71a",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/cabinet.js",
+      "sha256": "b4e820ea120f4395737c1b1fac606be9c04e32224c07b2abca335d7c37bc0c98",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/game.js",
+      "sha256": "bfa925edced626b32981833ed5a0bdb9bf7b21186ae37ee8bd7bef437caa4e62",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/index.html",
+      "sha256": "5310de1a859ec023c178aa4fb33d68a5b54532cfc883031680bc64338d336d57",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/menu.js",
+      "sha256": "19a852ff4be919868423ea782c1e05056d098bb1ed00e87831fef809e8155c86",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/paint.js",
+      "sha256": "d4cee81056f81f648d797e449e33c96c1492ec3130525824f0213625df3f1452",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/presets.js",
+      "sha256": "37b14055e4edb316ee1d8fb59ab785d7e7e3b2f18970f25db4e75f692653d32c",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-00.png",
+      "sha256": "2b9cfe9ae3440014f31b4592f6ed002f8047690bd3bee23a30d74237b16d2cb0",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-01.png",
+      "sha256": "985ff5ba4afb11d148f5fb7e696f904c8c29a1f71c7f173cb7b678b0668de849",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-02.png",
+      "sha256": "01a5355bb20b1ce4e98f2413fff83a51b339392874ccb06b40e71fd4624af97d",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-03.png",
+      "sha256": "d7082beb7ac1357ef0a38ecd7a1219e33615f395960ad14df76c225c03e3a1a5",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-04.png",
+      "sha256": "bff71dd733a6ecdcdb5a11e3fd44536511846dc727a70b77a4b4cb0a0f8a26e0",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-05.png",
+      "sha256": "db02bf326db59ac2dc9d2e9a3150cd6777119464bbebe5c47c284a19d22cc2bc",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-06.png",
+      "sha256": "9f4788a7d36fb0e7a90a93eb02e1c484f9ca588522d5271191ef196a1759aec3",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-07.png",
+      "sha256": "8cf5c2b6d05e14dc6ef83a6fec0e4f57f1efe24ad667bd4abec529de1f7796f4",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-08.png",
+      "sha256": "6f8e4bf2d9107ac6f45da3c2e83143419374ff012a1a62178d171745fd22f34d",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-09.png",
+      "sha256": "08a7c026db0501276b2416722733d2c4f8bb3cae641756d112a304447da758a6",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-10.png",
+      "sha256": "2a97519586585ca23e198a6df560cf13675e55ec70e1f78b4ea4e8aa77cb3bb8",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/basis-11.png",
+      "sha256": "d430e5940f55320a529444ef521c315dcfe186bdc84875d5cdfcab0732f4a18e",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/manifest.json",
+      "sha256": "31bee41005afc2116b96ae43bee1d74cc1853afb28dd630f23c4eba7634ac610",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/room.png",
+      "sha256": "c7d1f545ee8525df8dd7715a0138ef43ed6b2ba479404dc5ab91b90cf9da6ae3",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/commodore-1702/screen-mask.png",
+      "sha256": "d8a987032ad458064216a34eff52d3545ba50a18ead779e334d5ffad58398ac6",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-00.png",
+      "sha256": "24cd75b764d85876cdfdfdfe9df9782d56386bae07b9421c33626650fb5ce84b",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-01.png",
+      "sha256": "78994f99a4d0f19206dbdcdb72c3cf8c4c4c4c992f17a7522ab8c489b7ccc2ec",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-02.png",
+      "sha256": "bec2b0c1b7c47736eaf0a2621216212bc0706ab4a237c0ac264ecdc8ee7e5427",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-03.png",
+      "sha256": "e35469d13df58f21267d4b9ce5d76d5f6c5922d6126ae7ffd58a2d5cd9fdba94",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-04.png",
+      "sha256": "e4e752d0bb7938efafff8725b87418e4deba4f7ab4f4527e1d56dbee651f1926",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-05.png",
+      "sha256": "01a91c04dcb77e7ed957dffd8204f9672c68ed6f5f6a5e64ce56525667f2ae70",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-06.png",
+      "sha256": "e1b438e9c3483db7bf20f14c82c37f2f7d13c09f54f19c6b91cf7e29bde389e8",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-07.png",
+      "sha256": "7c6110139b1de3660c2745d2fe925e90bd583b0a42b830ca461f72d5f904e319",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-08.png",
+      "sha256": "84d6ed77b6aac2bfacd57eeb150a32ccc860395252786b179abb88daf6c54611",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-09.png",
+      "sha256": "69a93ac44d9d73826ddcaef531bb4d00f5d31bb4b5fe013d257e5468cd7a81f0",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-10.png",
+      "sha256": "bd51f18fb50f5dc26f65337053e8ab7a8044ae12295d80d108c163c9078bb464",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/basis-11.png",
+      "sha256": "4e8888f42b89d12bdcc34aa3a75da5bac0ab47805c3f415c10ba47293902bc27",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/manifest.json",
+      "sha256": "3f15304f2b895382abba752dcb67576d1f9aa58ebe7f3580a7b0df38ab3a7ee7",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/room.png",
+      "sha256": "b7251d4719e76a268957fe6df602c5cfb4fb8bfdabf8d11b49e0df5122823c41",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/assets/ibm-5153/screen-mask.png",
+      "sha256": "1e30e184d31d672d0ac8897152f47b19891daf6e5cdabcc66aaa0a935f81a553",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/gpu.js",
+      "sha256": "8819df23ab4d70bc1f051fe67177dd5dedc039fbd012258ee456578fdb7f6ddf",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/cabinet-lab/model.js",
+      "sha256": "f4a633d6ee96afe10f9c24261b0e90a99726dd4871f8690e8f0c2f2ea9450df2",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/color-lab/gpu.js",
+      "sha256": "4be3d12f52101676d8d377b644251ee25743c63c9c6566b3d7feae70931aa6b3",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/color-lab/model.js",
+      "sha256": "2204af633bad5df7d4e48855a2ec5dabca289f17bfd8995c48d8610a02aa7d6f",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/color-lab/optics-model.js",
+      "sha256": "b7ffda41abdf2fd09b203349fd8fe6a7c28337045ea1bf30c9ad2ce4a37d4843",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/color-lab/optics.js",
+      "sha256": "88099bf1961f0c012c1c60c7e5e75a4119da1a6b68ff0495bf667367af3e4b11",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/spatial-lab/gpu.js",
+      "sha256": "e7a24e4f83d02ffff07f0957244b859f4f8004a65f9d86ed8ac1c83f2237937a",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/runtime/experiments/spatial-lab/model.js",
+      "sha256": "beed339607fcfdec02dfa279678c4ef199111a98debf5d52b1e0e139ae0f50b9",
+      "status": 200
+    },
+    {
+      "path": "apps/afterlight-arcade/style.css",
+      "sha256": "f36649f2ced64b179add892cd00bf58420e9590a8a6d53f75f23578aa36522c0",
+      "status": 200
+    },
+    {
+      "path": "apps/phase-break/README.md",
+      "sha256": "77d1c06a0288d1a0ec429fb838f38f122c41da3255e137171118178e038884e5",
+      "status": 200
+    },
+    {
+      "path": "apps/phase-break/app.js",
+      "sha256": "cbe6f1d106a171e0c5a7db2b25e7d2f3cc79153878700ace00147c1462fa1c12",
+      "status": 200
+    },
+    {
+      "path": "apps/phase-break/game.js",
+      "sha256": "4aaf8539380f9482bd9f640d127293b92ea02340e9e8105b7c89314181f32bd1",
+      "status": 200
+    },
+    {
+      "path": "apps/phase-break/index.html",
+      "sha256": "44303e601ea3c9952fbc2e5db0b7d7162d134da3e12d3a1bc20590a0bee94ea7",
+      "status": 200
+    },
+    {
+      "path": "apps/phase-break/paint.js",
+      "sha256": "499f2b795cd83a3ec279c33626dacb839b381ab22c29b21fb4ba323e83a3440f",
+      "status": 200
+    },
+    {
+      "path": "apps/phase-break/style.css",
+      "sha256": "7db0c4c6d43ea2eb3f460209581794b1b2299480d642e2174261ccf1949aed18",
+      "status": 200
+    },
+    {
+      "path": "cabinets/index.html",
+      "sha256": "4857fecdc952e51f92ab23853230153220ee23cf17450ca2af7200d0788c939f",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/effects-model.js",
+      "sha256": "7b198559dde01185363e7f20a403c101b216d5ef9fcbe9fb5bdb0eb0354fe09a",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/effects.js",
+      "sha256": "75417b88773625e042ba6630c823c596b7ce8b2cef143c7fac9cc93ae355494c",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/frame.js",
+      "sha256": "0f63ac5704c442bfbf0a9c014ab9d4b9fe3b5f811209c9ebad26517caee9ce7c",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/index.js",
+      "sha256": "16ddba6ada2d98308e860e3487f6420b8c0c0ae218ff4cebd9d6d2f9bbe1e96e",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/internal/motion-gpu.js",
+      "sha256": "224f29518d41e6855d0ce2a7df3bc041ab3dbe318e38be320695334729d4f88f",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/internal/motion-model.js",
+      "sha256": "52a75efb1f4ef094f85b12ea1b2313b0ed681b81bc4781d4bac330cb32c8cab9",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/internal/spatial-gpu.js",
+      "sha256": "916e6918d24b0e6c9d4be82566b1d2728a9bcc3087a28aae0493161d7c7ff54a",
+      "status": 200
+    },
+    {
+      "path": "lib/crt/internal/spatial-model.js",
+      "sha256": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01",
+      "status": 200
+    }
+  ],
+  "checks": [
+    "All 62 published files match the validated release",
+    "Live settings are hidden by default",
+    "invaders live preset 1 uses CRT",
+    "invaders live preset 2 uses CRT",
+    "invaders live preset 3 uses CRT",
+    "invaders live preset 4 uses CRT",
+    "invaders live preset 5 uses CRT",
+    "invaders live pixel menu launches",
+    "invaders live pause remains in screen",
+    "invaders live game-over offers Play again",
+    "invaders live replay resets lives",
+    "flyer live preset 1 uses CRT",
+    "flyer live preset 2 uses CRT",
+    "flyer live preset 3 uses CRT",
+    "flyer live preset 4 uses CRT",
+    "flyer live preset 5 uses CRT",
+    "flyer live pixel menu launches",
+    "flyer live pause remains in screen",
+    "flyer live game-over offers Play again",
+    "flyer live replay resets lives",
+    "Live studio links to the arcade",
+    "Normal live URL renders without a test harness",
+    "No live browser errors or missing assets"
+  ],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "pass": true
+}

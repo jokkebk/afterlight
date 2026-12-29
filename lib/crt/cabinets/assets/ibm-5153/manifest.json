@@ -1,0 +1,155 @@
+{
+  "designRevision": 2,
+  "id": "ibm-5153",
+  "title": "IBM 5153 study",
+  "family": "asymmetric-recess",
+  "version": 1,
+  "geometryStatus": "Photo-proportioned reconstruction; dimensions and radius are authored estimates, not physical measurements.",
+  "units": "mm",
+  "frontSize": [
+    360,
+    300
+  ],
+  "tube": {
+    "center": [
+      -17,
+      4,
+      -8
+    ],
+    "size": [
+      280,
+      210
+    ],
+    "radius": 620,
+    "shape": "sphere",
+    "cornerRadius": 14
+  },
+  "camera": {
+    "distance": 1200,
+    "viewWidth": 400,
+    "viewHeight": 360
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "rim cross section",
+      "corner radii",
+      "control strip"
+    ],
+    "horizontalZones": [
+      [
+        -120,
+        100
+      ]
+    ],
+    "verticalZones": [
+      [
+        -85,
+        85
+      ]
+    ]
+  },
+  "controls": [
+    {
+      "id": "upper-dial",
+      "type": "dial",
+      "center": [
+        144,
+        -15,
+        9
+      ],
+      "radius": 7,
+      "defaultBinding": "room"
+    },
+    {
+      "id": "middle-dial",
+      "type": "dial",
+      "center": [
+        144,
+        -48,
+        9
+      ],
+      "radius": 7,
+      "defaultBinding": "drive"
+    },
+    {
+      "id": "lower-dial",
+      "type": "dial",
+      "center": [
+        144,
+        -81,
+        9
+      ],
+      "radius": 7,
+      "defaultBinding": "sourceMode"
+    }
+  ],
+  "mounts": [
+    {
+      "id": "right-strip",
+      "center": [
+        144,
+        0,
+        -0.5
+      ],
+      "size": [
+        24,
+        245
+      ],
+      "purpose": "Flush control area beside the screen recess; replacing its mesh requires rebaking. Controls keep their size when the aperture is rebuilt."
+    }
+  ],
+  "referenceLinks": [
+    "https://www.minuszerodegrees.net/manuals/IBM/IBM_5150_Guide_to_Operations_6322510_APR84.pdf",
+    "https://ineedths.com/products/vintage-1980s-ibm-5153-monitor-personal-computer-color-display-crt-cga-graphics"
+  ],
+  "nativeTube": {
+    "center": [
+      -17,
+      4,
+      -8
+    ],
+    "size": [
+      280,
+      210
+    ],
+    "radius": 620,
+    "shape": "sphere",
+    "cornerRadius": 14
+  },
+  "nativeFrontSize": [
+    360,
+    300
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 96,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1600,
+      1440
+    ],
+    "basisSize": [
+      400,
+      360
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective, parallel to Z, off-axis shift from eyeY and aimY",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 88.47,
+    "scriptSha256": "7c486d1c12ab4e5275b8017bdb3a7e6e5ba4e39bc4308d1676a5d28f29bf688b"
+  },
+  "mesh": {
+    "vertices": 15297,
+    "polygons": 13592
+  }
+}

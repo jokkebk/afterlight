@@ -1,0 +1,319 @@
+{
+  "opticsModel": "surface-0.2",
+  "opticsCases": [
+    {
+      "name": "cylindrical glass and bezel",
+      "parameters": {
+        "name": "cylindrical glass and bezel",
+        "shape": "cylinder",
+        "w": 65,
+        "h": 49,
+        "curvature": 0.7,
+        "glass": 0.8,
+        "spill": 0.3,
+        "frame": true,
+        "exposure": 1
+      },
+      "mae": 6.89747318828187e-08,
+      "rmse": 1.9999484862274147e-07,
+      "maxAbsolute": 2.562999725341797e-06,
+      "relativeL2": 5.125283095338084e-07,
+      "pass": true
+    },
+    {
+      "name": "cylindrical maximum / black reflection",
+      "parameters": {
+        "name": "cylindrical maximum / black reflection",
+        "shape": "cylinder",
+        "w": 61,
+        "h": 47,
+        "curvature": 1,
+        "glass": 1,
+        "spill": 0.4,
+        "frame": true,
+        "exposure": 0
+      },
+      "mae": 6.591115822980271e-09,
+      "rmse": 1.1913444980938574e-08,
+      "maxAbsolute": 6.891787052154541e-08,
+      "relativeL2": 7.023852342363253e-07,
+      "pass": true
+    },
+    {
+      "name": "bare linear identity",
+      "parameters": {
+        "name": "bare linear identity",
+        "w": 32,
+        "h": 24,
+        "curvature": 0,
+        "glass": 0,
+        "spill": 0,
+        "frame": false,
+        "exposure": 0.7
+      },
+      "mae": 0,
+      "rmse": 0,
+      "maxAbsolute": 0,
+      "relativeL2": 0,
+      "pass": true
+    },
+    {
+      "name": "spherical glass and recessed bezel",
+      "parameters": {
+        "shape": "sphere",
+        "name": "spherical glass and recessed bezel",
+        "w": 64,
+        "h": 48,
+        "curvature": 0.35,
+        "glass": 0.3,
+        "spill": 0.35,
+        "frame": true,
+        "exposure": 1
+      },
+      "mae": 7.288556642177153e-08,
+      "rmse": 1.932704249944199e-07,
+      "maxAbsolute": 2.086162567138672e-06,
+      "relativeL2": 4.787448163894606e-07,
+      "pass": true
+    },
+    {
+      "name": "maximum spherical curvature / fractional blur size",
+      "parameters": {
+        "shape": "sphere",
+        "name": "maximum spherical curvature / fractional blur size",
+        "w": 53,
+        "h": 41,
+        "curvature": 1,
+        "glass": 1,
+        "spill": 1,
+        "frame": true,
+        "exposure": 0.8
+      },
+      "mae": 7.460645280982988e-08,
+      "rmse": 2.2097470746884674e-07,
+      "maxAbsolute": 2.3245811462402344e-06,
+      "relativeL2": 7.492987582043036e-07,
+      "pass": true
+    },
+    {
+      "name": "unframed curved surface",
+      "parameters": {
+        "name": "unframed curved surface",
+        "w": 57,
+        "h": 43,
+        "curvature": 0.7,
+        "glass": 0.4,
+        "spill": 0.8,
+        "frame": false,
+        "exposure": 1.2
+      },
+      "mae": 9.656920887232962e-08,
+      "rmse": 2.1664974652080266e-07,
+      "maxAbsolute": 2.1457672119140625e-06,
+      "relativeL2": 4.014259847061735e-07,
+      "pass": true
+    },
+    {
+      "name": "room reflection on black",
+      "parameters": {
+        "name": "room reflection on black",
+        "w": 64,
+        "h": 48,
+        "curvature": 0.4,
+        "glass": 0.9,
+        "spill": 0.7,
+        "frame": true,
+        "exposure": 0
+      },
+      "mae": 3.2622817040343457e-09,
+      "rmse": 7.070817553701501e-09,
+      "maxAbsolute": 1.2386590242385864e-07,
+      "relativeL2": 4.180500773125742e-07,
+      "pass": true
+    },
+    {
+      "name": "dark room / black phosphor",
+      "parameters": {
+        "name": "dark room / black phosphor",
+        "w": 32,
+        "h": 24,
+        "curvature": 0.4,
+        "glass": 0,
+        "spill": 1,
+        "frame": false,
+        "exposure": 1
+      },
+      "mae": 0,
+      "rmse": 0,
+      "maxAbsolute": 0,
+      "relativeL2": 0,
+      "pass": true
+    }
+  ],
+  "model": "color-0.1",
+  "kind": "validation",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "cases": [
+    {
+      "name": "independent color guns",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "rgb",
+        "spread": 1,
+        "phase": 0.13,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.92827748039666e-07,
+      "rmse": 3.7391712902240526e-07,
+      "maxAbsolute": 2.384185791015625e-06,
+      "relativeL2": 9.412126117823837e-07,
+      "pass": true
+    },
+    {
+      "name": "fractional soft mask",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "soft",
+        "spread": 0.65,
+        "phase": 0.43,
+        "transfer": "power",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.6791311003099757e-07,
+      "rmse": 3.960080655040566e-07,
+      "maxAbsolute": 3.2186508178710938e-06,
+      "relativeL2": 8.807272929689377e-07,
+      "pass": true
+    },
+    {
+      "name": "unmasked RGB",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "clean",
+        "spread": 0,
+        "phase": 0,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 3.400086652816943e-07,
+      "rmse": 5.823129312938993e-07,
+      "maxAbsolute": 3.814697265625e-06,
+      "relativeL2": 1.4823807731521314e-06,
+      "pass": true
+    },
+    {
+      "name": "shared green spot",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "green",
+        "spread": 0.85,
+        "phase": 0,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.1621531391092596e-07,
+      "rmse": 1.9390188597105995e-07,
+      "maxAbsolute": 1.3113021850585938e-06,
+      "relativeL2": 1.0403810152199076e-06,
+      "pass": true
+    },
+    {
+      "name": "shared amber spot",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "amber",
+        "spread": 1,
+        "phase": 0,
+        "transfer": "power",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 1.0511262448337989e-07,
+      "rmse": 1.8100241223423363e-07,
+      "maxAbsolute": 1.1324882507324219e-06,
+      "relativeL2": 1.0034514406614565e-06,
+      "pass": true
+    },
+    {
+      "name": "dark RGB",
+      "source": [
+        16,
+        12
+      ],
+      "output": [
+        53,
+        41
+      ],
+      "parameters": {
+        "display": "rgb",
+        "spread": 0.7,
+        "phase": -0.27,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "drive": 0.85
+      },
+      "mae": 0,
+      "rmse": 0,
+      "maxAbsolute": 0,
+      "relativeL2": 0,
+      "pass": true
+    }
+  ],
+  "allPass": true,
+  "notes": "CPU reference uses full-support spatial integrals; GPU uses existing 15-tap cached reconstruction and a new five-bank sum. Surface comparisons include projection, blur, reflection and linear-light composition. No physical calibration or performance measurement.",
+  "saved": "2026-09-07T19:28:06.724157+00:00",
+  "sourceSha256": {
+    "experiments/color-lab/app.mjs": "f8b317ad2b93394b9fb0623cbfb91c9bb04f7e5df29dc0a3dce469c9bf339609",
+    "experiments/color-lab/gpu.mjs": "d82995d80e71fc53431ca4f6ef82c0de685de8991096eae825ced37b2d2db3f8",
+    "experiments/color-lab/model.mjs": "d8b05274f4cc2ff8e1cb68518752153aa8c4c6449cea2820e9a471836220dbb7",
+    "experiments/color-lab/optics-model.mjs": "29221c1816c28c8a708258a6fe734f9fdedd390c484915b7526116d71c109384",
+    "experiments/color-lab/optics.mjs": "9e7694eb157ab60fcf9240282cb2e7deac1c06e55a43ee1b4b98401b8611a70f",
+    "experiments/color-lab/source.mjs": "4521e2cdbf94d18d201a1c203594c3f70e415d4f9f582fe09a7cd8e6f929d2cd",
+    "experiments/color-lab/test-model.mjs": "a038e433a5bf20027965a6bddb6505e41b83500764f05ac8e947c48cda62cb7f",
+    "experiments/color-lab/test-optics.mjs": "83e6e42197325d47279c7c9a2bbcdef9f8922540d977d02b3fc347ac18511b4c",
+    "experiments/color-lab/validate-optics.mjs": "ead86822937ae56d3e184195aec39b119e421eed32bda79eac51bf4df949c5c4",
+    "experiments/color-lab/validate.mjs": "fad9dd44b29ca133b64f549ea5b06bfc027958b72015fe12a7294b33c2dd5322",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  }
+}

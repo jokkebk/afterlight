@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Afterlight · Terminal</title>
+  <link rel="stylesheet" href="../../lib/crt/cabinets/style.css">
+  <link rel="stylesheet" href="./node_modules/@xterm/xterm/css/xterm.css">
+  <link rel="stylesheet" href="./terminal.css">
+  <link rel="stylesheet" href="./explorer.css">
+</head>
+<body data-front="terminal-74" data-view="desk" class="desk">
+<header id="deck" aria-label="Terminal controls">
+  <div id="sessions">
+    <button id="session-toggle" aria-controls="session-panel" aria-expanded="false" title="Shell session and starting folder" aria-label="Shell session and starting folder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM7 11l2.5 2.5L7 16m5 0h4"/></svg></button>
+    <div id="tabs" role="tablist" aria-label="Shell sessions"></div>
+    <button id="new-tab" title="New shell tab (⌘T)" aria-label="New shell tab (⌘T)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <div class="views" role="group" aria-label="View">
+    <button id="desk" title="Desk (⌘1)" aria-label="Desk (⌘1)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v11H4zM7 17h10M4 19h16l2 2H2z"/></svg><span>Desk</span></button>
+    <button id="tube" title="Monitor (⌘2)" aria-label="Monitor (⌘2)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2zM7 21h10M18 15h1"/></svg><span>Monitor</span></button>
+    <button id="focus" title="Close-up (⌘3)" aria-label="Close-up (⌘3)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M8 9q4-1 8 0v6q-4 1-8 0z"/></svg><span>Close-up</span></button>
+    <button id="flat" title="Just the display (⌘4)" aria-label="Just the display (⌘4)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM6 9l3 3-3 3m6 0h5"/></svg><span>Display</span></button>
+    <button id="clean" title="Direct text (⌘0)" aria-label="Direct text (⌘0)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V5h16v3M12 5v14m-4 0h8"/></svg><span id="back-crt" hidden>Back to CRT <kbd>⌘0</kbd></span></button>
+    <button id="view-options" aria-controls="options" aria-expanded="false" aria-label="View options" title="Zoom, rendering and performance">▾</button>
+  </div>
+  <div class="screen-options">
+    <select id="monitor" aria-label="Cabinet">
+      <option value="terminal-74">Terminal 74</option>
+      <option value="aster-73">Aster 73</option>
+      <option value="ibm-5153">IBM 5153</option>
+      <option value="commodore-1702">Commodore 1702</option>
+      <option value="adm-3a">Lear Siegler ADM-3A</option>
+      <option value="dec-vt100">DEC VT100</option>
+      <option value="mac-128k">Macintosh 128K</option>
+    </select>
+    <button id="explore" aria-haspopup="dialog" title="Themes (⇧⌘P) · Scroll for the next look"><i aria-hidden="true">Aa</i>Themes</button>
+    <button id="display-toggle" aria-haspopup="dialog" title="Compare video signal and text grid"><output id="size"></output></button>
+  </div>
+  <div class="strip"></div>
+  <div class="tools">
+    <button id="pin" title="Keep controls visible" aria-label="Keep controls visible"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8l-1 7 3 3v2H6v-2l3-3zM12 15v6"/></svg></button>
+  </div>
+  <section id="session-panel" aria-label="Shell session" hidden>
+    <div class="identity"><b>Session</b><span id="status" role="status">Starting…</span></div>
+    <div id="folder"></div>
+    <button id="open" disabled>New window in folder… <kbd>⌘O</kbd></button>
+    <button id="end" disabled>End session</button>
+  </section>
+  <section id="options" aria-label="Display settings" hidden>
+    <div class="identity"><b>View</b><span id="display-model"></span></div>
+    <div class="glass-zoom"><label for="zoom">Zoom</label><input id="zoom" type="range" min="0" max="4" step=".005" value="0">
+      <output id="zoom-label">1×</output><button id="recenter" type="button">Reset</button></div>
+    <p class="zoom-hint">Pinch or ⌘ + / − to zoom. Option-drag to pan. ⌘3 fits the tube.</p>
+    <div class="grid-row render-quality"><label for="quality">Rendering</label>
+      <select id="quality" title="Auto follows your display. Fine supersamples the scene. Economy limits resolution.">
+        <option value="auto">Auto</option><option value="fine">Fine</option><option value="eco">Economy</option>
+      </select>
+    </div>
+    <div id="render-info"></div>
+    <div id="meter" title="Afterlight processes, percent of one CPU core. Excludes shell commands. Draws count CRT updates."></div>
+  </section>
+</header>
+<main>
+  <div class="viewport">
+    <section class="stage">
+      <div class="picture">
+        <canvas id="screen" aria-hidden="true"></canvas>
+        <div id="terminal" tabindex="-1"></div>
+        <div id="dials"></div>
+      </div>
+      <div id="keyboard" role="group" aria-label="On-screen keyboard"></div>
+    </section>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+</main>
+<dialog id="explorer" aria-labelledby="explore-title">
+  <div class="ex-head">
+    <h2 id="explore-title">Themes</h2>
+    <button id="ex-gallery" hidden>‹ Themes</button>
+    <div id="ex-tabs" role="group" aria-label="Edit theme" hidden>
+      <button id="ex-discover">Discover</button>
+      <button id="ex-compare">Compare</button>
+    </div>
+    <label id="ex-animation"><input id="ex-live" type="checkbox" checked> Play previews</label>
+    <button id="ex-close" aria-label="Cancel" title="Cancel (Esc)">×</button>
+  </div>
+  <div id="ex-body">
+    <section id="ex-parameters" hidden aria-label="Parameters to vary">
+      <div class="ex-row"><h3>Vary</h3><button id="ex-done" aria-label="Close parameter checklist">Done</button></div>
+      <div class="ex-row ex-bulk">
+        <button id="ex-all">All</button><button id="ex-none">None</button><button id="ex-defaults">Defaults</button>
+      </div>
+      <div id="ex-groups"></div>
+    </section>
+    <section class="ex-main">
+      <div id="ex-axis">
+
+        <div id="ex-walk" hidden>
+          <button id="ex-vary" aria-controls="ex-parameters" aria-expanded="false">Vary</button>
+          <button id="ex-back" title="Return to the previous set">Back</button>
+          <button id="ex-shuffle" title="New variations of the current starting point">Shuffle</button>
+          <label for="ex-range">Range</label>
+          <input type="range" min="1" max="100" value="55" id="ex-range" title="Maximum change to an effect, as a percentage of its full range">
+          <output id="ex-strength" for="ex-range"></output>
+        </div>
+        <div id="ex-pairs"></div>
+        <div id="ex-pair" hidden>
+          <label>→ <select id="ex-x" aria-label="Horizontal effect"></select></label>
+          <label>↓ <select id="ex-y" aria-label="Vertical effect"></select></label>
+          <button id="ex-refine">Refine</button><button id="ex-wide">Full range</button>
+        </div>
+      </div>
+      <div id="ex-summary" hidden></div>
+      <div id="ex-board"></div>
+      <button id="ex-branch" hidden>Explore from here</button>
+    </section>
+    <aside id="ex-inspector">
+      <div class="ex-row"><h3 id="ex-model"></h3><button id="ex-original" aria-pressed="false">Original</button></div>
+      <canvas id="ex-proof" width="640" height="320" aria-label="Enlarged selection"></canvas>
+      <div id="ex-details" aria-live="polite"></div>
+      <div id="ex-colors" role="group" aria-label="Text colour"></div>
+      <button id="ex-edit-theme">Edit theme</button>
+      <div id="ex-layout" hidden>
+    <div class="grid-row"><label for="video">Video signal</label><select id="video" aria-label="Video signal"></select></div>
+    <div class="dimensions" id="custom-video" hidden>
+      <input id="signal-w" aria-label="Signal width" type="number" min="320" max="2048" step="8"> ×
+      <input id="signal-h" aria-label="Signal height" type="number" min="200" max="1200"><button type="button" id="set-video">Set</button>
+    </div>
+    <div class="grid-row fidelity"><label for="grid">Text grid</label>
+    <select id="grid" aria-label="Terminal size">
+      <option value="auto">Auto</option><option value="native">Original grid</option><option value="80">80 × 24</option>
+      <option value="100x30">100 × 30</option><option value="96">96 × 30</option><option value="120">120 × 36</option><option value="132">132 × 24</option><option value="fit">Fit window</option><option value="edit">Custom…</option>
+    </select>
+    </div>
+    <div class="dimensions" id="custom-grid" hidden>
+      <input id="grid-w" aria-label="Columns" type="number" min="40" max="300"> ×
+      <input id="grid-h" aria-label="Rows" type="number" min="10" max="120"><button type="button" id="set-grid">Set</button>
+    </div>
+    <small id="density-note" hidden>Some character strokes won’t fit this signal.</small>
+      </div>
+      <div id="ex-fine" hidden>
+        <div id="ex-sliders"></div>
+        <details id="ex-effects"><summary>Fine adjustments</summary>
+          <div id="ex-controls"></div>
+          <label class="ex-line"><input type="checkbox" id="ex-motion"> Animate this theme</label>
+          <button id="ex-pulse" title="Test a two-second magnetic disturbance">Test magnetic pulse</button>
+        </details>
+      </div>
+      <section id="ex-snapshot" hidden>
+        <div class="ex-row"><span>Visible rows · snapshot</span><button id="ex-refresh" title="Capture the active terminal again">Refresh</button></div>
+        <canvas id="ex-map" width="600" height="180" tabindex="0" aria-label="Visible terminal overview. Click, drag or use the arrow keys to move all previews." title="Click, drag or use the arrow keys to pan"></canvas>
+      </section>
+      <div id="ex-navigate">
+        <label class="ex-line">Zoom<input id="ex-zoom" type="range" min="-3" max="2.5" step=".01" value="0">
+          <output for="ex-zoom" id="ex-level">1×</output></label>
+        <div class="ex-row"><span id="ex-pan-hint">Drag to pan · Scroll to zoom</span><button id="ex-home">Recenter</button></div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div id="ex-inputs" class="ex-row" role="group" aria-label="Preview source">
+      <button id="ex-demo" aria-pressed="true">Sample</button>
+      <button id="ex-terminal" aria-pressed="false" title="Use a snapshot of the active terminal. Select text first to centre on it.">Terminal</button>
+    </div>
+    <label id="ex-edit"><input id="ex-sample" type="text" value="$ git diff" aria-label="Sample text" maxlength="24" autocomplete="off" spellcheck="false"></label>
+    <div id="ex-message" role="status"></div>
+    <button id="ex-delete" hidden>Delete…</button>
+    <button id="ex-cancel">Cancel</button>
+    <button id="ex-new">Save as…</button>
+    <button id="ex-update" hidden>Update…</button>
+    <button id="ex-apply">Apply</button>
+  </footer>
+  <dialog id="ex-manage" aria-labelledby="ex-title">
+    <form id="ex-save">
+      <h2 id="ex-title"></h2>
+      <input aria-label="Theme name" id="ex-name" maxlength="48" placeholder="Theme name" required autocomplete="off" spellcheck="false">
+      <label id="ex-scope"><input id="ex-include" type="checkbox"> Include signal and text grid</label>
+      <p id="ex-policy"></p>
+      <div id="ex-error" role="alert"></div>
+      <div class="ex-row"><button type="button" id="ex-dismiss">Cancel</button><button type="submit" id="ex-confirm"></button></div>
+    </form>
+  </dialog>
+</dialog>
+<script type="module" src="./terminal.mjs"></script>
+</body>
+</html>

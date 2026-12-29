@@ -1,0 +1,57 @@
+{
+  "created": "2026-09-08T10:37:53.157Z",
+  "model": "pal-active-1",
+  "sourceSha256": "f487c574a2c3286106c113a8e105fb17c3353d97299849b8cd7d5dcc15642e72",
+  "runtime": "v22.16.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M3 Pro",
+  "size": [
+    320,
+    200
+  ],
+  "pattern": "Alternating opaque grayscale pixels: 25 / 230",
+  "settings": {
+    "delay": 0,
+    "crosstalk": 1
+  },
+  "conditions": "One warm-up and five synchronous CPU calls per path. Excludes palette conversion, CRT rendering, GPU execution and browser callbacks.",
+  "paths": [
+    {
+      "path": "rgb",
+      "meanAbsoluteRedBlueDifference": 0,
+      "cpuMs": [
+        0.026082999999999856,
+        0.028582999999997583,
+        0.019333000000003153,
+        0.027124999999998067,
+        0.021500000000003183
+      ],
+      "medianCpuMs": 0.026082999999999856
+    },
+    {
+      "path": "yc",
+      "meanAbsoluteRedBlueDifference": 0,
+      "cpuMs": [
+        104.14025000000001,
+        105.493042,
+        105.21895800000004,
+        104.335917,
+        105.157917
+      ],
+      "medianCpuMs": 105.157917
+    },
+    {
+      "path": "pal",
+      "meanAbsoluteRedBlueDifference": 70.1671875,
+      "cpuMs": [
+        105.16883300000006,
+        105.25625000000002,
+        103.90412500000002,
+        105.3308750000001,
+        105.59383400000002
+      ],
+      "medianCpuMs": 105.25625000000002
+    }
+  ]
+}

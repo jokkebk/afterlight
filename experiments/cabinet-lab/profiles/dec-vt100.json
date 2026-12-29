@@ -1,0 +1,57 @@
+{
+  "id": "dec-vt100",
+  "title": "DEC VT100",
+  "family": "classic",
+  "version": 1,
+  "geometryStatus": "Photograph-guided interpretation. Dimensions and radii are estimated for this fixed view. No physical calibration.",
+  "units": "mm",
+  "frontSize": [
+    460,
+    296
+  ],
+  "tube": {
+    "center": [
+      -64,
+      36,
+      -13
+    ],
+    "size": [
+      260,
+      195
+    ],
+    "radius": 590,
+    "shape": "sphere",
+    "cornerRadius": 17
+  },
+  "camera": {
+    "distance": 1380,
+    "viewWidth": 496,
+    "viewHeight": 364,
+    "eyeY": 341,
+    "aimY": 25
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "wraparound graphite hood",
+      "offset aperture",
+      "inset lower plinth"
+    ],
+    "horizontalZones": [],
+    "verticalZones": []
+  },
+  "controls": [],
+  "mounts": [],
+  "referenceLinks": [
+    "https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg",
+    "https://vintagecomputer.net/digital/VT100/DEC_VT100_SYSBOOT.jpg",
+    "https://www.kermitproject.org/vt100-keyboard.jpg",
+    "https://deskthority.net/wiki/images/c/cd/VT100_Top.JPG",
+    "https://vt100.net/dec/ek-vt100-tm-002.pdf"
+  ],
+  "markings": [
+    "digital",
+    "VT100"
+  ],
+  "designRevision": 3
+}

@@ -1,0 +1,129 @@
+{
+  "model": "cabinet-0.1",
+  "method": "linear sRGB decoded PNG comparison",
+  "results": [
+    {
+      "cabinet": "adm-3a",
+      "roomSize": [
+        1744,
+        1296
+      ],
+      "coveredBoundsPixels": [
+        90,
+        63,
+        1653,
+        1233
+      ],
+      "screenCoverage": 0.3656617162974365,
+      "basisSumVsWhite": {
+        "rmseLinear": 0.0017877911313685913,
+        "maxAbsolute": 0.07455079252908597,
+        "relativeL2": 0.04604936989877018,
+        "sumEnergyRatio": 0.9955475365463781,
+        "note": "Monte Carlo samples, independent denoising and 8-bit storage make the baked approximation non-exact. This excludes error from approximating arbitrary input by 4x3 regional averages."
+      },
+      "runtimeFilesBytes": 1030255,
+      "sha256": {
+        "basis-00.png": "5fb2801bd9ced2edcb10b1504ef63c6f0237bbc4721cd5962556a9103dd5db83",
+        "basis-01.png": "55be86d012dab8d9372a14cfa55a6e9eac7c976ba2f0d84c670ad640f9120e24",
+        "basis-02.png": "e00d8b34aa7da932cdbe7fc910157eff355f972f30a6f81d9524aebf509575cb",
+        "basis-03.png": "977ce1fa93e99418fa51471a35f8be8b607be2d06c91c3aff1ade30a70821bfb",
+        "basis-04.png": "497d1c653d0da00bad61a9bb3662e9f6410bbe3a82677c97fbf7f614519a1166",
+        "basis-05.png": "0b13fc5fc965e7e8d17b1f33856d5446c89e4fd46fecd4a503e93081d7aa0bc4",
+        "basis-06.png": "b0259cd4f17152e1c9ef95fc75d108d8cce99bcc51b0c1919ec9e6ef847a746c",
+        "basis-07.png": "bc28d17b6efc68ac107a078e1337961e62746e29db4e2ac01ad9c3142e6a66d2",
+        "basis-08.png": "58181f52eb648a7dd7aea71b43388e2a75c7a16f3a0a9c258757a8a523ae294c",
+        "basis-09.png": "a8739ebebb18c7be9ece13cad8e1b24c3c4194e7c7a7e3f2e01ac96561b7742d",
+        "basis-10.png": "dfad71062f600b5dd47e47f95b49275adaba58c64f8e33191fdfda5b18f001c8",
+        "basis-11.png": "9a5897df6b1504421022c6ea30099e85306a6af29b07dea8f383ce507d2bfb72",
+        "front.glb": "be6ca814a55387776174f4c03568d2121b10b2b460215a1563ee574d572e793b",
+        "manifest.json": "bf1dcb01cd6fc242d7b6495f50716f13356ab1f9ccfef67af8a54d2adb8ef429",
+        "room.png": "5bc56182987d35412127a56464956abe8c8d5ad7b5ea0bcca35e588ca2f1ef73",
+        "screen-mask.png": "13c6b16d0908e32a47cbbb38cc485515ede5189b0926477b3ef959938da58837",
+        "transport-white.png": "29d08129729f2d63d2b90518fd0bd742447d2b6058f5d63d30e804155cd09392"
+      }
+    },
+    {
+      "cabinet": "mac-128k",
+      "roomSize": [
+        1608,
+        2052
+      ],
+      "coveredBoundsPixels": [
+        73,
+        88,
+        1534,
+        1958
+      ],
+      "screenCoverage": 0.2792074299992792,
+      "basisSumVsWhite": {
+        "rmseLinear": 0.0020246197116957987,
+        "maxAbsolute": 0.051671196368983874,
+        "relativeL2": 0.08192634021712121,
+        "sumEnergyRatio": 0.9742641526744795,
+        "note": "Monte Carlo samples, independent denoising and 8-bit storage make the baked approximation non-exact. This excludes error from approximating arbitrary input by 4x3 regional averages."
+      },
+      "runtimeFilesBytes": 3227194,
+      "sha256": {
+        "basis-00.png": "9e1c35404bcbdafaa8e56c1c8984f504a3a727b6a143ec97ff75243ecb8907f9",
+        "basis-01.png": "bf18a5d8be6fefb95e76b91623fb5ecf9cdc676af1656ff1b471e1c5f2a6d8e4",
+        "basis-02.png": "09a8425e83c34696c64913d2bfa581af1c9f3f56b9c4ccb40e2f200d10efafc6",
+        "basis-03.png": "1d834fb1140f688d332b2c23e9e5b8f1b702b4bd0586de5778096f229f1e429a",
+        "basis-04.png": "66d60d1e42392383f0b79dcdabc348f11780e0b58ed0789474b234c570b46377",
+        "basis-05.png": "cca6ff4e9e1f75e298ee859b6c100ff0ecf7d43923fae219784d140c08af91c3",
+        "basis-06.png": "4eed28ed563922d8e900050eeec0ee3fb375fdc8a6d8115f6a6dae3f8b8feb24",
+        "basis-07.png": "5c1db20ff91bfaa39f3de5415a45c6267094135ff1b439c53f69584ecfc016e1",
+        "basis-08.png": "0feb52039300244c3a092cb72c7595f7fdd803908d11063979d1421d1379d621",
+        "basis-09.png": "8139cbea20b5393b4c47b8bd052c9ca4e4e1048e6b35779f9063d7944c9de0c7",
+        "basis-10.png": "6fd81fa5bea966542c342427b3a8030ac26ba603fcaa48d680ffd1e352a81476",
+        "basis-11.png": "028921d3c527076a36f07dd1658c3f96865b15916f876cad6f95c3e8f80bde7e",
+        "front.glb": "21dc43fe1e53524791c7eb3acc4ecd75ef6582d36097def442e49b2caf04799b",
+        "manifest.json": "577183ebe2e099a5dd518f708444d72cdaefee80021adc475de734a00ce79900",
+        "room.png": "07792500781bc5aeb40da6f691bfe09ee83de4de241b7640bda4cb8ab13670ca",
+        "screen-mask.png": "06cc1c0c7998c74ec695e4b1481db1c3ab8595a125827f7307a6035253f4176b",
+        "transport-white.png": "b4135cf8f157fde866a35532ae9e8497fb04c64335d973dd4eaac022a1bf115b"
+      }
+    },
+    {
+      "cabinet": "dec-vt100",
+      "roomSize": [
+        1984,
+        1456
+      ],
+      "coveredBoundsPixels": [
+        71,
+        76,
+        1912,
+        1314
+      ],
+      "screenCoverage": 0.2540295413125656,
+      "basisSumVsWhite": {
+        "rmseLinear": 0.0013607599816209245,
+        "maxAbsolute": 0.0695485911857664,
+        "relativeL2": 0.05653075137311088,
+        "sumEnergyRatio": 0.9968095365720517,
+        "note": "Monte Carlo samples, independent denoising and 8-bit storage make the baked approximation non-exact. This excludes error from approximating arbitrary input by 4x3 regional averages."
+      },
+      "runtimeFilesBytes": 1480428,
+      "sha256": {
+        "basis-00.png": "b45f592eb8538f1cad1f1189d9d0d9ee49dd18d5164146b6e926d07f01a3d577",
+        "basis-01.png": "d15c95509d7062f1804e04b111b8380932dda16a8e45e6dcf6dbd3a3f6edef9a",
+        "basis-02.png": "7c0140b8dcd14cc9c10ff585a807e3380536333df488dfa54f7d7cea39bf4cfe",
+        "basis-03.png": "105f94e0e6e8207c3a7e32b2ef5061b1869497f4f8bb75042335b582e92901c1",
+        "basis-04.png": "67640278e75f369c2a3a9d57f098ccad8dd639c009e803e33a42aa73ddef4471",
+        "basis-05.png": "5ca0aff977173a8f6abbc721e036ad3a09826700040121604cc1827bcfc53135",
+        "basis-06.png": "e047f1c2c8d20c221a9b0bc0122914c09d74afd1a514b9d5e0c64b6dc0f10ba2",
+        "basis-07.png": "13150d2ea44cf2b717808767e1607662fe28c1d38637a84e332089f62a6ad4e0",
+        "basis-08.png": "e5b6d9abaffbad0c7a007804aa5f2766465c3748281113094b375b9db8fc4527",
+        "basis-09.png": "b3a9bb4c372e676d4f5013e31a61598073f79e1ff5f60ec9bde118f9b489d8e0",
+        "basis-10.png": "97c451dc2a91e265926894e72912522c7346e2115d06f57a9295a487ca081e63",
+        "basis-11.png": "8e9f37610acb99ca449f011b7843f4f85fd893dbcd633a2a48fa62ea46445b38",
+        "front.glb": "90676db1e3751d5b972c6268fe7b85f210c07eb5bb76bdb21f797acedcae1c38",
+        "manifest.json": "3ae80c9732dd545599c60a3aa77de5ac4a396b263bdec196bf23be0661f17a16",
+        "room.png": "0ec578f1022387e2420dd46edc867532cd9457b22c2aab215a8e2de985b5169f",
+        "screen-mask.png": "72d64b367bd57fb77af31aae127176ff75c15647fcbc5a6e157838025d28e04f",
+        "transport-white.png": "8cd9aab047a661b835d7304152db77cf538df4823afff53da9ceebbe7ee7e659"
+      }
+    }
+  ]
+}

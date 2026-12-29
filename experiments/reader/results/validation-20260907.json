@@ -1,0 +1,107 @@
+{
+  "created": "2026-09-07T05:07:44.277Z",
+  "provenance": "Metrics transcribed from the visible reader GPU validation report. Re-run validate.html to generate the complete report.",
+  "browser": "Chrome/152.0.0.0 on macOS, WebGL2",
+  "thresholds": {
+    "maxAbsolute": 0.001,
+    "rmse": 0.0001
+  },
+  "pass": true,
+  "results": [
+    {
+      "kind": "spatial",
+      "source": [
+        37,
+        23
+      ],
+      "output": [
+        74,
+        46
+      ],
+      "maxAbsolute": 1.7881393432617188e-07,
+      "rmse": 4.656729664376696e-08,
+      "pass": true
+    },
+    {
+      "kind": "temporal changing input",
+      "source": [
+        37,
+        23
+      ],
+      "output": null,
+      "maxAbsolute": 1.1920928955078125e-07,
+      "rmse": 2.055845617984734e-08,
+      "pass": true
+    },
+    {
+      "kind": "spatial",
+      "source": [
+        64,
+        48
+      ],
+      "output": [
+        192,
+        144
+      ],
+      "maxAbsolute": 3.337860107421875e-06,
+      "rmse": 1.062156814624831e-06,
+      "pass": true
+    },
+    {
+      "kind": "temporal changing input",
+      "source": [
+        64,
+        48
+      ],
+      "output": null,
+      "maxAbsolute": 1.7881393432617188e-07,
+      "rmse": 2.07445875421929e-08,
+      "pass": true
+    },
+    {
+      "kind": "spatial",
+      "source": [
+        192,
+        120
+      ],
+      "output": [
+        384,
+        240
+      ],
+      "maxAbsolute": 1.7881393432617188e-07,
+      "rmse": 4.711812852171838e-08,
+      "pass": true
+    },
+    {
+      "kind": "temporal changing input",
+      "source": [
+        192,
+        120
+      ],
+      "output": null,
+      "maxAbsolute": 1.7881393432617188e-07,
+      "rmse": 2.1112432067719708e-08,
+      "pass": true
+    }
+  ],
+  "physicalCalibration": false,
+  "endToEndTimingMeasured": false,
+  "interactionChecks": {
+    "created": "2026-09-07T05:18:37.844Z",
+    "syntheticBrowserEvents": true,
+    "pass": true,
+    "checks": [
+      "File drag shows the drop target",
+      "Dropped Markdown replaces the document",
+      "Drop target clears after drop",
+      "Custom document label names dropped file",
+      "Search crosses inline emphasis",
+      "Unsupported file preserves current document",
+      "Oversized file preserves current document",
+      "File input uses the same loader",
+      "Narrow layout has no page overflow",
+      "Resized CRT remains active",
+      "Context loss falls back to selectable HTML"
+    ]
+  }
+}

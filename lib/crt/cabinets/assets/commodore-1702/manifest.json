@@ -1,0 +1,136 @@
+{
+  "designRevision": 2,
+  "id": "commodore-1702",
+  "title": "Commodore 1702 study",
+  "family": "layered-rim",
+  "version": 1,
+  "geometryStatus": "Photo-proportioned reconstruction; dimensions and radius are authored estimates, not physical measurements.",
+  "units": "mm",
+  "frontSize": [
+    360,
+    328
+  ],
+  "tube": {
+    "center": [
+      0,
+      22,
+      -10
+    ],
+    "size": [
+      286,
+      214.5
+    ],
+    "radius": 520,
+    "shape": "sphere",
+    "cornerRadius": 16
+  },
+  "camera": {
+    "distance": 1200,
+    "viewWidth": 400,
+    "viewHeight": 360
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "rim cross section",
+      "corner radii",
+      "controls"
+    ],
+    "horizontalZones": [
+      [
+        -120,
+        120
+      ]
+    ],
+    "verticalZones": [
+      [
+        -65,
+        100
+      ]
+    ]
+  },
+  "controls": [
+    {
+      "id": "power",
+      "type": "button",
+      "center": [
+        157,
+        -113,
+        3
+      ],
+      "size": [
+        17,
+        12
+      ],
+      "defaultBinding": "power"
+    }
+  ],
+  "mounts": [
+    {
+      "id": "lower-panel",
+      "center": [
+        -23,
+        -143,
+        1
+      ],
+      "size": [
+        280,
+        23
+      ],
+      "purpose": "Optional replacement panel for app controls; original cover is closed in this study."
+    }
+  ],
+  "referenceLinks": [
+    "https://www.zimmers.net/anonftp/pub/cbm/manuals/monitors/1702_Monitor_Users_Manual.pdf",
+    "https://commons.wikimedia.org/wiki/File:Commodore_1702_(made_by_JVC)_front.jpg"
+  ],
+  "nativeTube": {
+    "center": [
+      0,
+      22,
+      -10
+    ],
+    "size": [
+      286,
+      214.5
+    ],
+    "radius": 520,
+    "shape": "sphere",
+    "cornerRadius": 16
+  },
+  "nativeFrontSize": [
+    360,
+    328
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 96,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1600,
+      1440
+    ],
+    "basisSize": [
+      400,
+      360
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "native",
+    "view": "fixed perspective, parallel to Z, off-axis shift from eyeY and aimY",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 96.4,
+    "scriptSha256": "7c486d1c12ab4e5275b8017bdb3a7e6e5ba4e39bc4308d1676a5d28f29bf688b"
+  },
+  "mesh": {
+    "vertices": 13037,
+    "polygons": 11976
+  }
+}

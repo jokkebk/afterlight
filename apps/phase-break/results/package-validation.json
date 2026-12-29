@@ -1,0 +1,36 @@
+{
+  "created": "2026-09-09T20:01:43.073Z",
+  "suite": "package",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "Packaged game initializes CRT through copied library",
+    "Packaged apps/phase-break/?test loads modules and assets",
+    "Packaged reader/ loads modules and assets",
+    "Packaged cabinets/ loads modules and assets",
+    "Packaged color.html loads modules and assets",
+    "Packaged motion/ loads modules and assets",
+    "No browser JavaScript errors"
+  ],
+  "errors": [],
+  "physicalCalibration": false,
+  "missingResources": [],
+  "pass": true,
+  "harnessSha256": "52bb67adb502f4c72f0929695e4bff4c62be527063b224fab5fb1b857a05fa05",
+  "sourceSha256": {
+    "lib/crt/frame.mjs": "0f63ac5704c442bfbf0a9c014ab9d4b9fe3b5f811209c9ebad26517caee9ce7c",
+    "lib/crt/index.mjs": "2811deb34890062ac97f9b5ddd3d5197138b7813486ea0af47e730046358e32f",
+    "lib/crt/internal/motion-gpu.mjs": "8c296f92ec1679b59a8c008352d1febe2924e2fc66afdf37c840eaf5fd38fe9d",
+    "lib/crt/internal/motion-model.mjs": "c17285c0039804b3cdb761fc57671d407bf08a4346fd5a40170ba631c00a4d8b",
+    "lib/crt/internal/spatial-gpu.mjs": "8143b868d2bd3ec2140a4edae66dc8f764e549d3c96b184f15aa80cca9aac929",
+    "lib/crt/internal/spatial-model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01",
+    "lib/crt/test-api.mjs": "4770c3c30d554f3a157c8d59e36e6cbc14a1e8e3405055e2f6755aa92919c7ce",
+    "lib/crt/validate.html": "b6113cc8eea4429f4be596254bf8dadc40c8a866d0b389ec76090b8eb1707240",
+    "lib/crt/validate.mjs": "1e2f3381399304785adfb6d9200c0a881c5d8396c5cf293a20a134f2783ca829",
+    "apps/phase-break/app.mjs": "1f1f9e8680538e3a6f960c2ab632751e5e65e52df25de913f704bf4ab0a7d16c",
+    "apps/phase-break/game.mjs": "4aaf8539380f9482bd9f640d127293b92ea02340e9e8105b7c89314181f32bd1",
+    "apps/phase-break/index.html": "4a1a66ddae1f9c1df13ebba3478bbb0ac43edb3508753916713e15d9f6a2a64a",
+    "apps/phase-break/paint.mjs": "9162d85197cbd21ce6ee6555e0e7b91c3a25baa164f8fe74a14fd3033229aa26",
+    "apps/phase-break/style.css": "7db0c4c6d43ea2eb3f460209581794b1b2299480d642e2174261ccf1949aed18",
+    "apps/phase-break/test-game.mjs": "2cad2f41cafa41636fcf04140d4609fee1cf520f6f9ec09f9b292fb7c012d200"
+  }
+}

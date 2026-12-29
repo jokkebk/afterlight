@@ -1,0 +1,341 @@
+{
+  "model": "cabinet-0.1",
+  "kind": "validation",
+  "study": "signal-gpu-1",
+  "created": "2026-09-08T11:00:36.632Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "cases": [
+    {
+      "stage": "signal bytes",
+      "pattern": "black",
+      "parameters": {
+        "path": "pal"
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "gray",
+      "parameters": {
+        "path": "pal"
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "noise",
+      "parameters": {
+        "path": "rgb"
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "edges",
+      "parameters": {
+        "path": "yc",
+        "delay": 0
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "edges",
+      "parameters": {
+        "path": "yc",
+        "delay": 1,
+        "bandwidth": 0.6
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "detail",
+      "parameters": {
+        "path": "pal",
+        "delay": 0,
+        "crosstalk": 1
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "detail",
+      "parameters": {
+        "path": "pal",
+        "delay": 1,
+        "crosstalk": 1
+      },
+      "max": 0,
+      "rms": 0,
+      "changedFraction": 0,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "noise",
+      "parameters": {
+        "path": "pal",
+        "phase": 0.25
+      },
+      "max": 1,
+      "rms": 0.002795084971874737,
+      "changedFraction": 7.8125e-06,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "noise",
+      "parameters": {
+        "path": "pal",
+        "phase": 0.73,
+        "bandwidth": 1.8,
+        "delay": 0.4,
+        "saturation": 1.5
+      },
+      "max": 1,
+      "rms": 0.004419417382415922,
+      "changedFraction": 1.953125e-05,
+      "pass": true
+    },
+    {
+      "stage": "signal bytes",
+      "pattern": "noise",
+      "parameters": {
+        "path": "pal",
+        "phase": 1,
+        "bandwidth": 0.6,
+        "crosstalk": 0,
+        "saturation": 0
+      },
+      "max": 1,
+      "rms": 0.0034232659844072883,
+      "changedFraction": 1.171875e-05,
+      "pass": true
+    },
+    {
+      "stage": "excitation and beam bands",
+      "parameters": {
+        "display": "soft",
+        "drive": 0.85,
+        "spread": 0.65,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "phase": 0,
+        "room": 0.55,
+        "bounce": 1,
+        "glass": 0.2,
+        "exposure": 1,
+        "power": true
+      },
+      "max": 8.344650268554688e-07,
+      "rms": 7.600069256257176e-08,
+      "changedFraction": 0.40136935763888887,
+      "pass": true
+    },
+    {
+      "stage": "excitation and beam bands",
+      "parameters": {
+        "display": "green",
+        "drive": 0.85,
+        "spread": 0.65,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "phase": 0,
+        "room": 0.55,
+        "bounce": 1,
+        "glass": 0.2,
+        "exposure": 1,
+        "power": true
+      },
+      "max": 2.980232238769531e-07,
+      "rms": 3.246984463348106e-08,
+      "changedFraction": 0.7212152777777778,
+      "pass": true
+    },
+    {
+      "stage": "excitation and beam bands",
+      "parameters": {
+        "display": "amber",
+        "drive": 1,
+        "spread": 1,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "phase": 0,
+        "room": 0.55,
+        "bounce": 1,
+        "glass": 0.2,
+        "exposure": 1,
+        "power": true
+      },
+      "max": 2.384185791015625e-07,
+      "rms": 3.263728023307321e-08,
+      "changedFraction": 0.7065444155092593,
+      "pass": true
+    },
+    {
+      "stage": "excitation and beam bands",
+      "parameters": {
+        "display": "clean",
+        "drive": 0.85,
+        "spread": 0,
+        "transfer": "power",
+        "gamma": 2.8,
+        "phase": 0,
+        "room": 0.55,
+        "bounce": 1,
+        "glass": 0.2,
+        "exposure": 1,
+        "power": true
+      },
+      "max": 2.384185791015625e-07,
+      "rms": 4.1384850488517036e-08,
+      "changedFraction": 0.7390100549768519,
+      "pass": true
+    },
+    {
+      "stage": "excitation and beam bands",
+      "parameters": {
+        "display": "rgb",
+        "drive": 0.05,
+        "spread": 0.65,
+        "transfer": "srgb",
+        "gamma": 2.4,
+        "phase": 0,
+        "room": 0.55,
+        "bounce": 1,
+        "glass": 0.2,
+        "exposure": 1,
+        "power": true
+      },
+      "max": 4.470348358154297e-08,
+      "rms": 4.139394698364294e-09,
+      "changedFraction": 0.5360818142361111,
+      "pass": true
+    }
+  ],
+  "timings": [
+    {
+      "name": "PAL: four signal passes; excludes source upload",
+      "cpuSubmissionMs": {
+        "median": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "samples": 8
+      },
+      "gpuMs": {
+        "median": 2.465749,
+        "max": 5.723124,
+        "samples": 8
+      }
+    },
+    {
+      "name": "GPU excitation and five phosphor bands",
+      "cpuSubmissionMs": {
+        "median": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "samples": 8
+      },
+      "gpuMs": {
+        "median": 2.349374,
+        "max": 3.10125,
+        "samples": 8
+      }
+    },
+    {
+      "name": "Housing means and cabinet draw",
+      "cpuSubmissionMs": {
+        "median": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "samples": 8
+      },
+      "gpuMs": {
+        "median": 1.659,
+        "max": 1.869208,
+        "samples": 8
+      }
+    },
+    {
+      "name": "Full PAL update: byte upload, signal, phosphor, housing and output",
+      "cpuSubmissionMs": {
+        "median": 0.5,
+        "max": 0.7000000476837158,
+        "samples": 8
+      },
+      "gpuMs": {
+        "median": 6.490208,
+        "max": 6.922458,
+        "samples": 8
+      }
+    }
+  ],
+  "info": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "timerAvailable": true,
+    "maxTextureSize": 16384,
+    "output": [
+      1200,
+      1080
+    ],
+    "phosphor": [
+      960,
+      720
+    ],
+    "source": [
+      320,
+      200
+    ],
+    "devicePixelRatio": 2
+  },
+  "cpuReferenceMs": {
+    "median": 111.89999997615814,
+    "max": 113,
+    "samples": 5
+  },
+  "glError": 0,
+  "allPass": true,
+  "conditions": "Same Chromium/WebGL2 context, 320x200 opaque source, 960x720 phosphor, 1200x1080 cabinet. Three warmups, eight samples per GPU stage. Timer-query duration measures GPU work; CPU submission excludes waiting. Palette conversion, downloads/readbacks, cold shader compilation and weight construction excluded. CPU reference: one warmup, five samples. Missing/disjoint GPU queries are omitted, never replaced with CPU time. Desktop browser, not a phone/tablet test.",
+  "saved": "2026-09-08T11:00:39.592609+00:00",
+  "sourceSha256": {
+    "experiments/cabinet-lab/app.mjs": "f058060194b0a66c7e50e7b501ba90685d386b1bf493793be9a531679ed4a9ac",
+    "experiments/cabinet-lab/build.py": "78e9624fe1138dda72d1751c8825f341c82e38d8658b7dc94e997b77b40a6bd0",
+    "experiments/cabinet-lab/gpu.mjs": "209c60cd4efe45cfedb0c883663c52c5038f3888f4d8645b31eb721b10661da5",
+    "experiments/cabinet-lab/interaction-checks.mjs": "665fb7660399f0b77eebe53bd2f503844ec187ff9e66bb2793928aff2928ee92",
+    "experiments/cabinet-lab/looks/c64-pal-1702.json": "3532c2826f4057986dde81c9882577e875a2be368f8f4c598ebd6257cc7f9259",
+    "experiments/cabinet-lab/model.mjs": "f4a633d6ee96afe10f9c24261b0e90a99726dd4871f8690e8f0c2f2ea9450df2",
+    "experiments/cabinet-lab/profile.mjs": "d8fc062c49a1ae444ee4d7510ce3e2874fc9842347de9765ab6394b1919c5d0d",
+    "experiments/cabinet-lab/profiles/commodore-1702.json": "a584f7f9eaf62cadff8862b51e285d662b6c51d50807f6aad834c2d1e01f9175",
+    "experiments/cabinet-lab/profiles/ibm-5153.json": "2a33a96ceb4aa025e9525b3d2b6d0ec05ee754df9d9bc1a789c7321acd77840d",
+    "experiments/cabinet-lab/signal-checks.mjs": "5365c829cfcb2c63386f8aac5e29d6af665d4d1c97351499eba72cb94e74fc93",
+    "experiments/cabinet-lab/test-model.mjs": "8b06f205f0f3093bd99d3fe59a3ef938ee512223527c062ad39a7ec56f4223c0",
+    "experiments/cabinet-lab/test-profile.mjs": "7a1aed660f3992f9a61c7fa340b63b1ac5e8f6c5d585e5a8f55f28ca1bee5638",
+    "experiments/cabinet-lab/validate.mjs": "28c5795eeb003e29e6d3c15995b266e0578331227975041d6688904baa46623c",
+    "experiments/color-lab/gpu.mjs": "aaf2d10cb23ee29d09bbe3012e6305d985deafbba3764b05da97b0734a43d930",
+    "experiments/color-lab/model.mjs": "f6173b7c9f6340355c2168520cd1743ed669fc8babfbd4939cd0e2aa8a04192f",
+    "experiments/color-lab/optics-model.mjs": "b7ffda41abdf2fd09b203349fd8fe6a7c28337045ea1bf30c9ad2ce4a37d4843",
+    "experiments/color-lab/optics.mjs": "2d9eea31a00659c53527fa08bb7b40c09c75a9479c85bee0b256240aa7df3070",
+    "experiments/color-lab/source.mjs": "ede3e559eabe30f00a1196080344edf2ce17d17899878d2ea28ec77dc9b2e714",
+    "experiments/signal-lab/model.mjs": "f487c574a2c3286106c113a8e105fb17c3353d97299849b8cd7d5dcc15642e72",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  }
+}

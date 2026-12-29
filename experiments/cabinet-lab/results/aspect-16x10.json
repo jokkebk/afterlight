@@ -1,0 +1,154 @@
+{
+  "id": "ibm-5153-aspect-1.600",
+  "title": "IBM 5153 study / authored aspect variant",
+  "family": "asymmetric-recess",
+  "version": 1,
+  "geometryStatus": "Photo-proportioned reconstruction; dimensions and radius are authored estimates, not physical measurements.",
+  "units": "mm",
+  "frontSize": [
+    416.0,
+    300
+  ],
+  "tube": {
+    "center": [
+      -17,
+      4,
+      -8
+    ],
+    "size": [
+      336.0,
+      210
+    ],
+    "radius": 620,
+    "shape": "sphere",
+    "cornerRadius": 14
+  },
+  "camera": {
+    "distance": 1200,
+    "viewWidth": 456,
+    "viewHeight": 360
+  },
+  "stretch": {
+    "policy": "rebuild-and-rebake",
+    "preserve": [
+      "rim cross section",
+      "corner radii",
+      "control strip"
+    ],
+    "horizontalZones": [
+      [
+        -120,
+        100
+      ]
+    ],
+    "verticalZones": [
+      [
+        -85,
+        85
+      ]
+    ]
+  },
+  "controls": [
+    {
+      "id": "upper-dial",
+      "type": "dial",
+      "center": [
+        172.0,
+        -15,
+        9
+      ],
+      "radius": 7,
+      "defaultBinding": "room"
+    },
+    {
+      "id": "middle-dial",
+      "type": "dial",
+      "center": [
+        172.0,
+        -48,
+        9
+      ],
+      "radius": 7,
+      "defaultBinding": "drive"
+    },
+    {
+      "id": "lower-dial",
+      "type": "dial",
+      "center": [
+        172.0,
+        -81,
+        9
+      ],
+      "radius": 7,
+      "defaultBinding": "sourceMode"
+    }
+  ],
+  "mounts": [
+    {
+      "id": "right-strip",
+      "center": [
+        172.0,
+        0,
+        -0.5
+      ],
+      "size": [
+        24.0,
+        245
+      ],
+      "purpose": "Flush control area beside the screen recess; replacing its mesh requires rebaking. Controls keep their size when the aperture is rebuilt."
+    }
+  ],
+  "referenceLinks": [
+    "https://www.minuszerodegrees.net/manuals/IBM/IBM_5150_Guide_to_Operations_6322510_APR84.pdf",
+    "https://ineedths.com/products/vintage-1980s-ibm-5153-monitor-personal-computer-color-display-crt-cga-graphics"
+  ],
+  "nativeTube": {
+    "center": [
+      -17,
+      4,
+      -8
+    ],
+    "size": [
+      280,
+      210
+    ],
+    "radius": 620,
+    "shape": "sphere",
+    "cornerRadius": 14
+  },
+  "nativeFrontSize": [
+    360,
+    300
+  ],
+  "bake": {
+    "engine": "Blender 4.5.9 LTS / Cycles CPU",
+    "roomSamples": 96,
+    "basisSamples": 32,
+    "storage": "8-bit sRGB PNG, no output dithering; opaque RGB transport and coverage, RGBA room layer",
+    "diffuseBounces": 3,
+    "basisGrid": [
+      4,
+      3
+    ],
+    "basisOrder": "x fastest; rows bottom to top",
+    "output": [
+      1368,
+      1080
+    ],
+    "basisSize": [
+      456,
+      360
+    ],
+    "frontOnly": true,
+    "meshCoordinates": "+X right, +Y up, +Z towards viewer; metres in GLB",
+    "recipeStatus": "aspect rebuild",
+    "view": "fixed perspective; camera on Z axis",
+    "linearCombination": "Decode Standard sRGB PNGs to linear; add weighted screen-region responses before one output encoding.",
+    "seconds": 32.89,
+    "scriptSha256": "78e9624fe1138dda72d1751c8825f341c82e38d8658b7dc94e997b77b40a6bd0"
+  },
+  "mesh": {
+    "vertices": 14457,
+    "polygons": 13082
+  }
+}

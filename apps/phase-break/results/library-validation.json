@@ -1,0 +1,129 @@
+{
+  "created": "2026-09-09T19:57:06.069Z",
+  "suite": "library",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "Public API numerical comparisons and lifecycle",
+    "No browser JavaScript errors"
+  ],
+  "errors": [],
+  "physicalCalibration": false,
+  "result": {
+    "kind": "library-api",
+    "created": "2026-09-09T19:57:06.113Z",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "dpr": 1,
+    "physicalCalibration": false,
+    "comparisons": [
+      {
+        "persistence": 0,
+        "maxByteError": 0,
+        "pass": true
+      },
+      {
+        "persistence": 0.002,
+        "maxByteError": 0,
+        "pass": true
+      },
+      {
+        "persistence": 0.012,
+        "maxByteError": 0,
+        "pass": true
+      },
+      {
+        "persistence": 0.08,
+        "maxByteError": 0,
+        "pass": true
+      }
+    ],
+    "lifecycle": [
+      {
+        "persistence": 0,
+        "rejectsGap": true,
+        "resetSucceeded": true,
+        "doubleDisposeSucceeded": true,
+        "rejectsDisposed": true
+      },
+      {
+        "persistence": 0.002,
+        "rejectsGap": true,
+        "resetSucceeded": true,
+        "doubleDisposeSucceeded": true,
+        "rejectsDisposed": true
+      },
+      {
+        "persistence": 0.012,
+        "rejectsGap": true,
+        "resetSucceeded": true,
+        "doubleDisposeSucceeded": true,
+        "rejectsDisposed": true
+      },
+      {
+        "persistence": 0.08,
+        "rejectsGap": true,
+        "resetSucceeded": true,
+        "doubleDisposeSucceeded": true,
+        "rejectsDisposed": true
+      }
+    ],
+    "timing": {
+      "source": [
+        320,
+        240
+      ],
+      "output": [
+        640,
+        480
+      ],
+      "sourceHz": 60,
+      "persistence": 0.012,
+      "warmups": 3,
+      "samples": 12,
+      "capabilities": {
+        "renderer": "WebKit WebGL",
+        "vendor": "WebKit",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "timerAvailable": false,
+        "backend": "webgl2",
+        "timing": "one output interval per source frame"
+      },
+      "gpuMs": [],
+      "cpuSubmissionMs": [
+        0.30000007152557373,
+        0.2999999523162842,
+        0.3999999761581421,
+        0.30000007152557373,
+        0.2999999523162842,
+        0.3999999761581421,
+        0.30000007152557373,
+        0.2999999523162842,
+        0.2999999523162842,
+        0.40000009536743164,
+        0.3999999761581421,
+        1.7999999523162842
+      ],
+      "gpuMedianMs": null,
+      "cpuSubmissionMedianMs": 0.30000007152557373,
+      "scope": "Public present(): byte decoding, float upload, temporal integration, five spatial profiles, composition and display submission. GPU queries measure GPU execution only. Excludes game logic, Canvas painting/readback, browser composition and physical panel scanout."
+    },
+    "pass": true
+  },
+  "pass": true,
+  "sourceSha256": {
+    "lib/crt/frame.mjs": "0f63ac5704c442bfbf0a9c014ab9d4b9fe3b5f811209c9ebad26517caee9ce7c",
+    "lib/crt/index.mjs": "2811deb34890062ac97f9b5ddd3d5197138b7813486ea0af47e730046358e32f",
+    "lib/crt/internal/motion-gpu.mjs": "8c296f92ec1679b59a8c008352d1febe2924e2fc66afdf37c840eaf5fd38fe9d",
+    "lib/crt/internal/motion-model.mjs": "c17285c0039804b3cdb761fc57671d407bf08a4346fd5a40170ba631c00a4d8b",
+    "lib/crt/internal/spatial-gpu.mjs": "8143b868d2bd3ec2140a4edae66dc8f764e549d3c96b184f15aa80cca9aac929",
+    "lib/crt/internal/spatial-model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01",
+    "lib/crt/test-api.mjs": "4770c3c30d554f3a157c8d59e36e6cbc14a1e8e3405055e2f6755aa92919c7ce",
+    "lib/crt/validate.html": "b6113cc8eea4429f4be596254bf8dadc40c8a866d0b389ec76090b8eb1707240",
+    "lib/crt/validate.mjs": "1e2f3381399304785adfb6d9200c0a881c5d8396c5cf293a20a134f2783ca829",
+    "apps/phase-break/app.mjs": "1f1f9e8680538e3a6f960c2ab632751e5e65e52df25de913f704bf4ab0a7d16c",
+    "apps/phase-break/game.mjs": "4aaf8539380f9482bd9f640d127293b92ea02340e9e8105b7c89314181f32bd1",
+    "apps/phase-break/index.html": "c6af31563e38b7951ce2f7abe89f20bcabd908d958c462c2d3b7cb91e550995f",
+    "apps/phase-break/paint.mjs": "9162d85197cbd21ce6ee6555e0e7b91c3a25baa164f8fe74a14fd3033229aa26",
+    "apps/phase-break/style.css": "ec9d186922e256a082321ec286ad3ac97e29563f19929cf5e089c9c07e6f1ce7",
+    "apps/phase-break/test-game.mjs": "95d9939d6580e639fdba5b09f0b35dc5e1be920a1e60e754e056ce928b4c86bf"
+  }
+}

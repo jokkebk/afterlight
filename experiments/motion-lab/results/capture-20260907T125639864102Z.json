@@ -1,0 +1,37 @@
+{
+  "model": "motion-0.1",
+  "kind": "capture",
+  "scene": "strokes",
+  "sourceHz": 60,
+  "outputHz": 60,
+  "interval": [
+    0,
+    0.016666666666666666
+  ],
+  "params": {
+    "tau": 0.002,
+    "persistence": false,
+    "broadening": 1
+  },
+  "drive": 0.85,
+  "tint": "amber",
+  "fixed": true,
+  "output": [
+    768,
+    480
+  ],
+  "exposure": 0.9,
+  "physicalCalibration": false,
+  "saved": "2026-09-07T12:56:39.864102+00:00",
+  "sourceSha256": {
+    "experiments/motion-lab/app.mjs": "f98bd7e65c4e97f7b0472f68791fb556b631c9eb0720a1268ae48c8d4ecde748",
+    "experiments/motion-lab/gpu.mjs": "cbf390ff70d3f7192baaea9b98ae69a284493a9efd04d95f0ea1fa495ecda8a1",
+    "experiments/motion-lab/model.mjs": "b47db3130168edaca4bf40d084c6275e2e966c259d12f272790bff3c409a36a0",
+    "experiments/motion-lab/source.mjs": "bbab410847867071dd36dde44d059f7ce58566644dea0853cf2d1c8a778b7677",
+    "experiments/motion-lab/test-model.mjs": "b75c92b1e311d78b1873ebd71e6baed55b0484cbcf89576de7a5db1cf9a29ad6",
+    "experiments/motion-lab/validate.mjs": "15fd84ef90fa402695cf9530508a9d50382ea914513280e898e9633f4dfa2ffc",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  },
+  "image": "experiments/motion-lab/results/capture-20260907T125639864102Z.png"
+}

@@ -1,0 +1,120 @@
+{
+  "kind": "library-api",
+  "created": "2026-09-18T19:32:41.724Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "dpr": 1,
+  "physicalCalibration": false,
+  "comparisons": [
+    {
+      "persistence": 0,
+      "maxByteError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0,
+      "presentationCallbackMaxError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0.002,
+      "maxByteError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0.002,
+      "presentationCallbackMaxError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0.012,
+      "maxByteError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0.012,
+      "presentationCallbackMaxError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0.08,
+      "maxByteError": 0,
+      "pass": true
+    },
+    {
+      "persistence": 0.08,
+      "presentationCallbackMaxError": 0,
+      "pass": true
+    }
+  ],
+  "lifecycle": [
+    {
+      "persistence": 0,
+      "rejectsGap": true,
+      "resetSucceeded": true,
+      "doubleDisposeSucceeded": true,
+      "rejectsDisposed": true
+    },
+    {
+      "persistence": 0.002,
+      "rejectsGap": true,
+      "resetSucceeded": true,
+      "doubleDisposeSucceeded": true,
+      "rejectsDisposed": true
+    },
+    {
+      "persistence": 0.012,
+      "rejectsGap": true,
+      "resetSucceeded": true,
+      "doubleDisposeSucceeded": true,
+      "rejectsDisposed": true
+    },
+    {
+      "persistence": 0.08,
+      "rejectsGap": true,
+      "resetSucceeded": true,
+      "doubleDisposeSucceeded": true,
+      "rejectsDisposed": true
+    }
+  ],
+  "timing": {
+    "source": [
+      320,
+      240
+    ],
+    "output": [
+      640,
+      480
+    ],
+    "sourceHz": 60,
+    "persistence": 0.012,
+    "warmups": 3,
+    "samples": 12,
+    "capabilities": {
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "timerAvailable": false,
+      "backend": "webgl2",
+      "timing": "one output interval per source frame"
+    },
+    "gpuMs": [],
+    "cpuSubmissionMs": [
+      0.4000000059604645,
+      0.29999999701976776,
+      0.4000000059604645,
+      0.3999999910593033,
+      0.29999999701976776,
+      0.5,
+      0.30000001192092896,
+      0.3999999910593033,
+      0.29999999701976776,
+      0.5,
+      0.30000001192092896,
+      3.0999999940395355
+    ],
+    "gpuMedianMs": null,
+    "cpuSubmissionMedianMs": 0.3999999910593033,
+    "scope": "Public present(): byte decoding, float upload, temporal integration, five spatial profiles, composition and display submission. GPU queries measure GPU execution only. Excludes game logic, Canvas painting/readback, browser composition and physical panel scanout."
+  },
+  "pass": true
+}

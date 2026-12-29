@@ -1,0 +1,65 @@
+{
+  "model": "color-0.1",
+  "kind": "capture",
+  "settings": {
+    "mode": "rgb",
+    "display": "rgb",
+    "dither": 0.5,
+    "spread": 0.65,
+    "drive": 0.85,
+    "exposure": 1,
+    "transfer": "srgb",
+    "gamma": 2.4,
+    "phase": 0,
+    "opticsModel": "surface-0.3",
+    "optics": {
+      "shape": "sphere",
+      "curvature": 0.55,
+      "glass": 0.45,
+      "scatter": 0.25,
+      "bounce": 0,
+      "room": 0.1,
+      "frame": true
+    },
+    "bare": false
+  },
+  "input": {
+    "kind": "authored",
+    "scene": "light",
+    "seconds": 0,
+    "sourceTiming": "held progressive frame"
+  },
+  "palette": null,
+  "background": null,
+  "source": [
+    320,
+    200
+  ],
+  "output": [
+    960,
+    720
+  ],
+  "info": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "timerAvailable": true
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "saved": "2026-09-07T19:59:46.507216+00:00",
+  "sourceSha256": {
+    "experiments/color-lab/app.mjs": "64587543e84a81126639feb3de13cf2c0c5b495f76c3059dd9c60d98884c554c",
+    "experiments/color-lab/gpu.mjs": "fc367fdfb168ca1b356e9ee4cd03fd68c5cca6be9c9638b6fa93590abe2cac32",
+    "experiments/color-lab/model.mjs": "d8b05274f4cc2ff8e1cb68518752153aa8c4c6449cea2820e9a471836220dbb7",
+    "experiments/color-lab/optics-model.mjs": "b7ffda41abdf2fd09b203349fd8fe6a7c28337045ea1bf30c9ad2ce4a37d4843",
+    "experiments/color-lab/optics.mjs": "2d9eea31a00659c53527fa08bb7b40c09c75a9479c85bee0b256240aa7df3070",
+    "experiments/color-lab/source.mjs": "ede3e559eabe30f00a1196080344edf2ce17d17899878d2ea28ec77dc9b2e714",
+    "experiments/color-lab/test-model.mjs": "a038e433a5bf20027965a6bddb6505e41b83500764f05ac8e947c48cda62cb7f",
+    "experiments/color-lab/test-optics.mjs": "9de57ae2c5cc9e6cbf00b64eb3e898fbfef06053c00f20b95690312834f1e473",
+    "experiments/color-lab/validate-optics.mjs": "1908c11c8948f982be095825e22249dad3ebc2a1d99c4bf35b01a77e8e782de3",
+    "experiments/color-lab/validate.mjs": "348ca6cef5a10f605a43bfd5698f735970cd41462b448772732fdc9d8f30da9e",
+    "experiments/spatial-lab/gpu.mjs": "c31656870d47d5c57e3ed1f0be7f6f9ebf8e0362449de1637a52bf4658f777f8",
+    "experiments/spatial-lab/model.mjs": "7471e811fb4d1bfbf98ce14df6437708854789ec2d35c577a5c81af5a44fbe01"
+  },
+  "image": "experiments/color-lab/results/capture-20260907T195946507216Z.png"
+}

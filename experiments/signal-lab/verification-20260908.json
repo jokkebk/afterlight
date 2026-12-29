@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-08",
+  "browser": "Codex in-app browser / Chromium 152 / WebGL2",
+  "signalProfiles": {
+    "passed": 17,
+    "failed": 0,
+    "created": "2026-09-08T10:36:44.552Z",
+    "harness": "../cabinet-lab/signal-checks.html"
+  },
+  "studioInteractions": {
+    "passed": 25,
+    "failed": 0,
+    "created": "2026-09-08T10:38:57.759Z",
+    "harness": "../cabinet-lab/interaction-checks.html"
+  },
+  "cabinetGPU": {
+    "passed": 13,
+    "maxByteError": 1,
+    "report": "../cabinet-lab/results/validation-20260908T104028702362Z.json"
+  },
+  "nodeChecks": {
+    "signalGroups": 10,
+    "profileContract": "pass",
+    "spatialGroups": 11,
+    "colorGroups": 9,
+    "cabinetGroups": 11,
+    "markdown": "pass"
+  },
+  "limitations": "Implementation agreement and integration checks; no physical calibration. GPU shaders and reader renderer unchanged.",
+  "sourceSha256": {
+    "experiments/cabinet-lab/app.mjs": "3db16f755fc5fbeab3055e72f8bf753735e1b7df0618f317066d0eb6ec01ed22",
+    "experiments/cabinet-lab/profile.mjs": "d8fc062c49a1ae444ee4d7510ce3e2874fc9842347de9765ab6394b1919c5d0d",
+    "experiments/cabinet-lab/signal-checks.mjs": "5365c829cfcb2c63386f8aac5e29d6af665d4d1c97351499eba72cb94e74fc93",
+    "experiments/cabinet-lab/interaction-checks.mjs": "665fb7660399f0b77eebe53bd2f503844ec187ff9e66bb2793928aff2928ee92",
+    "experiments/cabinet-lab/index.html": "2430e670a0e2aec1bec8c037b189974a6289ecc00c5a21eae3f38fc98f0920bf",
+    "experiments/cabinet-lab/looks/c64-pal-1702.json": "3532c2826f4057986dde81c9882577e875a2be368f8f4c598ebd6257cc7f9259",
+    "experiments/signal-lab/model.mjs": "f487c574a2c3286106c113a8e105fb17c3353d97299849b8cd7d5dcc15642e72"
+  }
+}

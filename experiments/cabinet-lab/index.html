@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afterlight · Visual studio</title><link rel="stylesheet" href="../../lib/crt/cabinets/style.css"><link rel="stylesheet" href="../ui/controls.css"></head><body>
+<header>
+ <details class="brand"><summary>afterlight <span>▾</span></summary><div class="destinations"><a href="../../apps/afterlight-arcade/">Arcade · Double feature</a><a href="../texture-lab/">Aster 73 · Effects</a><a href="../motion-lab/">Timing study</a><a href="../reader/">Reading room ↗</a></div></details>
+ <nav id="machines" aria-label="Monitor"></nav>
+ <button id="reveal" aria-controls="tweaks" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><path d="M1 5h4m3 0h7M1 11h7m3 0h4"/><circle cx="6.5" cy="5" r="1.5"/><circle cx="9.5" cy="11" r="1.5"/></svg> Tune picture</button>
+</header>
+<main>
+ <section class="stage" aria-label="Workstation">
+  <div class="picture">
+   <canvas id="screen" width="1200" height="1080" aria-label="Monitor with simulated CRT picture"></canvas>
+   <canvas id="source-view" hidden aria-label="Source pixels before display rendering"></canvas>
+   <div id="controls" aria-label="Cabinet controls"></div>
+   <textarea id="entry" aria-label="Local text on screen" maxlength="4096" autocomplete="off" spellcheck="false" hidden></textarea>
+  </div>
+  <div id="keyboard" role="group" aria-label="On-screen keyboard"></div>
+ </section>
+ <div class="strip">
+  <button id="previous" aria-label="Previous scene">‹</button><span id="current"></span><button id="next" aria-label="Next scene">›</button>
+  <button id="type">Type</button>
+  <button id="keys" aria-pressed="true">Keyboard</button>
+  <button id="standby" aria-label="Monitor power" aria-pressed="true">⏻</button>
+ </div>
+ <p id="error" role="alert" hidden></p>
+</main>
+<aside id="tweaks" aria-label="Visual studio controls"><div class="drawer-head"><strong>Picture controls</strong><button id="pin" aria-pressed="false">Pin open</button><button id="close-panel" aria-label="Close controls">×</button></div><div class="readout"><span id="title"></span> · <span id="state"></span><div id="caption"></div></div><h2>Looks</h2>
+<button id="c64-pal">C64 · PAL on a 1702</button><p id="profile-status" role="status"></p><h2>Monitor</h2>
+<div class="choices" aria-label="Cabinet design"><button data-model="commodore-1702" aria-pressed="true">Commodore 1702</button><button data-model="ibm-5153" aria-pressed="false">IBM 5153</button><button data-model="aster-73" aria-pressed="false">Aster 73</button><button data-model="terminal-74" aria-pressed="false">Terminal 74</button><button data-model="adm-3a" aria-pressed="false">ADM-3A</button><button data-model="dec-vt100" aria-pressed="false">DEC VT100</button><button data-model="mac-128k" aria-pressed="false">Macintosh 128K</button><button data-model="studio" aria-pressed="false">Adjustable tube</button><button data-model="bare" aria-pressed="false">Bare screen</button></div><h2>Tube & finish</h2>
+
+<div id="finish"></div>
+<button id="neutral" aria-pressed="false">Bypass tube &amp; finish</button>
+<small>RGB separation increases towards the corners. Other effects apply to cabinets. Play a moving scene to animate roll and grain.</small>
+<h2>On screen</h2>
+<label>Scene<select id="scene" data-choices><option value="landscape">Postcard</option><option value="type">Type locally</option><option value="chart">Color chart</option><option value="grid">Grid</option><option value="light">After hours</option><option value="orbit">Orbit</option><option value="arcade">Arcade</option><option value="scroll">Scrolling text</option><option value="beam">Beam study</option><option value="black">Lights out</option><option value="signal">Signal patterns</option></select></label>
+<div id="motion" hidden><button id="play" aria-pressed="false">Play scene</button><label>Position<input id="time" type="range" min="0" max="24" step=".1" value="0"></label>
+<small>Held frames; no persistence in this studio. <a href="../motion-lab/">Timing study ↗</a></small></div><button id="upload">Open image ↗</button><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="compare" aria-pressed="false">Source pixels</button><h2>Color & phosphor</h2>
+<label>Source palette<select id="mode" data-choices><option value="rgb">Full RGB</option><option value="amiga">Amiga</option><option value="c64">C64</option><option value="ega">EGA</option><option value="rgbi">RGBI</option><option value="mono">1-bit</option></select></label>
+<label>Display<select id="display" data-choices><option value="rgb">Fine RGB</option><option value="soft">Soft RGB</option><option value="clean">No mask</option><option value="green">Green</option><option value="amber">Amber</option></select></label>
+<label>Dithering<output id="dither-value"></output><input id="dither" type="range" min="0" max="1" step="0.1" value="0.4"></label>
+<label>Bright beam spread<output id="spread-value"></output><input id="spread" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+<label>Screen drive<output id="drive-value"></output><input id="drive" type="range" min="0.05" max="1" step="0.05" value="0.85"></label>
+<label>Output exposure<output id="exposure-value"></output><input id="exposure" type="range" min="0.5" max="1.5" step="0.05" value="1"></label>
+<h2>Signal path</h2>
+<label>Connection<select id="signal-path" data-choices><option value="rgb">RGB reference</option><option value="yc">Separated Y/C</option><option value="pal">PAL composite</option></select></label>
+<fieldset id="signal-controls"><label>Chroma bandwidth<output id="bandwidth-value"></output><input id="bandwidth" type="range" min="0.6" max="1.8" step="0.1" value="1.1"></label>
+<label>Decoder crosstalk<output id="crosstalk-value"></output><input id="crosstalk" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+<label>PAL line averaging<output id="delay-value"></output><input id="delay" type="range" min="0" max="1" step="0.1" value="1"></label>
+<label>Carrier phase<output id="carrier-phase-value"></output><input id="carrier-phase" type="range" min="0" max="1" step="0.05" value="0"></label>
+<label>Color level<output id="saturation-value"></output><input id="saturation" type="range" min="0" max="1.5" step="0.05" value="1"></label>
+</fieldset>
+<button id="signal-compare" aria-pressed="false">Compare RGB reference</button><small>Active-picture PAL study. C64 colors are re-encoded into a carrier; chip voltages, sync and NTSC are not modeled.</small><h2>Glass & light</h2>
+<label>Room brightness<output id="room-value"></output><input id="room" type="range" min="0" max="1.5" step="0.05" value="0.65"></label>
+<label>Screen → housing<output id="bounce-value"></output><input id="bounce" type="range" min="0" max="3" step="0.1" value="1"></label>
+<label>Glass reflection<output id="glass-value"></output><input id="glass" type="range" min="0" max="1" step="0.05" value="0.3"></label>
+<fieldset id="geometry"><label>Tube geometry<select id="shape" data-choices><option value="sphere">Spherical</option><option value="cylinder">Cylindrical</option></select></label>
+<label>Curvature<output id="curvature-value"></output><input id="curvature" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+<label>Glass scatter<output id="scatter-value"></output><input id="scatter" type="range" min="0" max="1" step="0.05" value="0.25"></label>
+<label><input id="frame" type="checkbox" checked> Surrounding bezel</label>
+</fieldset>
+<p class="hint" id="geometry-note">Classic cabinets retain their baked geometry. Choose Adjustable tube to shape the glass.</p><button id="lighting" aria-pressed="false">Isolate screen light</button><button id="power" aria-pressed="true">Power on</button><p class="hint" id="knob-hint"></p><label id="binding-label">Upper dial controls<select id="binding" data-choices><option value="room">Room</option><option value="bounce">Housing light</option><option value="mode">Palette</option></select></label>
+<details><summary>Signal interpretation</summary><label>Input interpretation<select id="transfer" data-choices><option value="srgb">sRGB appearance</option><option value="power">Video drive</option></select></label>
+<label>Drive exponent<output id="gamma-value"></output><input id="gamma" type="range" min="2.2" max="2.8" step="0.1" value="2.4"></label>
+<small>Palette studies and illustrative displays. PAL signal decoding is optional; full historical raster timing is not simulated.</small></details><h2>Keep this view</h2>
+
+<p class="hint">Frame saves the monitor with its picture. Profiles omit keyboard layout and typed text. Local typing stays in this tab.</p><button id="download">Download frame ↗</button><button id="settings">Save profile</button><button id="load-profile">Load profile</button><input id="profile-file" type="file" accept=".json,application/json" hidden><p id="status" role="status"></p><details><summary>Construction, references & limits</summary><p>These fronts are photo-proportioned reconstructions, with authored dimensions and curvature. They are visual studies, not measured replicas. Each contains an actual front mesh, including the outside rim, recess and controls. The fixed front view and lighting responses are rendered offline with Cycles; your browser combines the resulting 2D assets with the live CRT image.</p><p>Room lighting is a fixed studio arrangement. Twelve screen-region responses include mesh shadows and indirect reflection. Fine lighting detail is approximated by regional averages; the current glass model is a reflective opaque surface with added screen emission. New geometry, tube curvature or materials require a new bake. The imaginary brightness, palette and lighting bindings on IBM-style controls are demonstration choices.</p><p>The source palettes are appearance studies. The optional PAL carrier decoder models active-picture signal degradation; it does not reproduce chip voltages, sync or full raster timing. “After hours” uses held progressive images, without a CRT scan clock or persistence.</p><div class="links"><a id="mesh" href="../../lib/crt/cabinets/assets/commodore-1702/front.glb" download>Download front mesh</a><a id="manifest" href="../../lib/crt/cabinets/assets/commodore-1702/manifest.json" download>Cabinet manifest</a><a href="README.md">Research & build notes</a><a href="validate.html">Numerical checks</a><a href="../signal-lab/validate.html">Device benchmark</a><button id="capture" hidden>Record local capture</button></div></details>
+</aside><script type="module" src="app.mjs"></script></body></html>

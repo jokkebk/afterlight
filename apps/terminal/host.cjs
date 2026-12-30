@@ -43,6 +43,7 @@ class Session {
       cols,rows,cwd,name:'xterm-256color',env:environment()
     });
     this.child=child;
+    this.stopping=false;
     this.pending=0;
     this.paused=false;
     this.send({kind:'started',id});
@@ -60,7 +61,7 @@ class Session {
     });
   }
   input(id,data,binary=false) {
-    if(this.child&&id===this.serial&&typeof data==='string'&&data.length<=65536){
+    if(this.child&&!this.stopping&&id===this.serial&&typeof data==='string'&&data.length<=65536){
       this.child.write(binary===true?Buffer.from(data,'latin1'):data);
     }
   }
@@ -75,11 +76,12 @@ class Session {
   }
   stop() {
     const child=this.child;
-    if(!child)return;
-    if(this.paused)child.resume();
-    child.kill('SIGHUP');
+    if(!child||this.stopping)return;
+    this.stopping=true;
+    try{if(this.paused)child.resume();}catch{}
+    try{child.kill('SIGHUP');}catch{}
     clearTimeout(this.timer);
-    this.timer=setTimeout(()=>{if(this.child===child)child.kill('SIGKILL');},1800);
+    this.timer=setTimeout(()=>{if(this.child===child)try{child.kill('SIGKILL');}catch{}},1800);
   }
 }
 module.exports={Session,files,asset,page,root,environment,validGrid};

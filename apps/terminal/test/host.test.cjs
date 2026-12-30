@@ -46,6 +46,15 @@ test('reject command arguments, invalid folders and invalid grids',()=>{
   assert.throws(()=>session.start(__filename,80,24));
   for(const command of ['bash','codex --help','constructor','/bin/sh'])assert.throws(()=>session.start(command,__dirname,80,24));
 });
+test('stopping a PTY is idempotent and rejects later input',()=>{
+  const session=new Session(()=>{}),signals=[],writes=[];
+  session.child={kill:s=>signals.push(s),write:s=>writes.push(s),resume(){}};
+  session.serial=1;
+  session.stop();session.stop();session.input(1,'ignored');
+  assert.deepEqual(signals,['SIGHUP']);
+  assert.deepEqual(writes,[]);
+  clearTimeout(session.timer);
+});
 test('TTY, UTF-8, resize, backpressure, stale input and exit', {timeout:18000},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'afterlight-'));
   const home=process.env.HOME;

@@ -6,7 +6,8 @@ import {pack,scanSkyline} from './skyline.mjs';
 function jpegSize(v){
   for(let i=2;i+4<v.byteLength;){
     if(v.getUint8(i++)!==255)break;
-    while(v.getUint8(i)===255)i++;
+    while(i<v.byteLength&&v.getUint8(i)===255)i++;
+    if(i+3>v.byteLength)break;
     const tag=v.getUint8(i++),len=v.getUint16(i);
     if(len<2||i+len>v.byteLength||tag===0xda||tag===0xd9)break;
     if([0xc0,0xc1,0xc2].includes(tag)&&len>=8)return [v.getUint16(i+5),v.getUint16(i+3)];
@@ -18,7 +19,8 @@ export function imageInfo(bytes){
   if(bytes.length<24||bytes.length>maxCardBytes)throw Error('Invalid image size');
   const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   let width,height,type,metadata=null;
-  if(v.getUint32(0)===0x89504e47){
+  if(v.getUint32(0)===0x89504e47&&v.getUint32(4)===0x0d0a1a0a&&
+     v.getUint32(8)===13&&v.getUint32(12)===0x49484452){
     type='image/png';
     metadata=readCard(bytes,{optional:true});
     width=v.getUint32(16);height=v.getUint32(20);
@@ -32,6 +34,7 @@ export function imageInfo(bytes){
 export async function readPicture(file){
   if(!file||file.size>maxCardBytes)throw Error('Invalid file');
   const bytes=new Uint8Array(await file.arrayBuffer());
+  if(bytes.length!==file.size)throw Error('Invalid file size');
   const {width,height,type,metadata}=imageInfo(bytes);
   const targetHeight=Math.round(1280*height/width);
   if(targetHeight<800||targetHeight>1800)throw Error('Unexpected framing');

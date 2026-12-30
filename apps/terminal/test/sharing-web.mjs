@@ -26,6 +26,18 @@ try{
   });
   await page.goto(site);
   await page.waitForFunction(()=>document.querySelector('#screen').dataset.raster);
+  // Verify the packaged policy is enforced, not merely present in the HTML.
+  const policy=await page.evaluate(async()=>{
+    const violations=[];
+    document.addEventListener('securitypolicyviolation',e=>violations.push(e.effectiveDirective));
+    const script=document.createElement('script');
+    script.textContent='window.afterlightInlineRan = true';
+    document.head.append(script);
+    await new Promise(resolve=>setTimeout(resolve,100));
+    return {ran:window.afterlightInlineRan===true,violations};
+  });
+  assert.equal(policy.ran,false);
+  assert.ok(policy.violations.includes('script-src-elem'));
   await page.click('#view-options');
   await page.click('#copy-card');
   await page.waitForFunction(()=>!document.querySelector('#copy-card').disabled);

@@ -32,8 +32,13 @@ try{
   await second.waitForFunction(()=>document.querySelectorAll('#terminal>.shell-pane').length===2&&document.querySelector('#status').textContent==='Shell');
   const secondGroup=(await second.evaluate(()=>desktop.sessionsWatch(true))).find(g=>g.label.startsWith('Playroom'));
   const firstTab=secondGroup.tabs.find(t=>t.key===1);
-  await second.evaluate(t=>desktop.input(t.key,t.serial,"printf '\\033]0;Logs\\007\\007output\\n'\r"),firstTab);
+  assert.equal(await second.evaluate(t=>desktop.sessionFolder(t.key,t.serial+1),firstTab),undefined);
+  // Shell-supplied title text must remain text in the cross-window picker.
+  await second.evaluate(t=>desktop.input(t.key,t.serial,"printf '\\033]0;<b>Review</b>\\007'\r"),firstTab);
   await first.evaluate(()=>document.querySelector('#all-sessions').click());
+  await first.waitForFunction(()=>document.querySelector('#sessions-list').textContent.includes('<b>Review</b>'));
+  assert.equal(await first.locator('#sessions-list b').count(),0);
+  await second.evaluate(t=>desktop.input(t.key,t.serial,"printf '\\033]0;Logs\\007\\007output\\n'\r"),firstTab);
   await first.waitForFunction(()=>document.querySelectorAll('#sessions-list .session-entry').length===3);
   await first.waitForFunction(()=>document.querySelector('#sessions-list').textContent.includes('Logs')&&
     document.querySelector('#sessions-list').textContent.includes('Unread output')&&document.querySelector('#sessions-list').textContent.includes('Bell'));

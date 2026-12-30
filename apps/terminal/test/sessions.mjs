@@ -40,6 +40,8 @@ try{
   assert.equal(await first.locator('#sessions-list .session-group').count(),2);
   assert.equal(await first.locator('#sessions-list img').count(),2);
   assert.match(await first.locator('#sessions-list').innerText(),/Playroom/);
+  assert.ok(await first.locator('#sessions-list .session-entry').evaluateAll(entries=>
+    entries.every(e=>getComputedStyle(e).backgroundImage.includes('linear-gradient'))));
   if(process.env.SESSIONS_SCREENSHOT)await first.screenshot({path:process.env.SESSIONS_SCREENSHOT});
   await first.locator('#sessions-search').fill('Playroom');
   assert.equal(await first.locator('#sessions-list .session-entry').count(),2);

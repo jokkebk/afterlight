@@ -1,0 +1,56 @@
+#deck #sessions #stack-trigger{gap:3px;padding-inline:3px;min-width:42px;font:11px ui-monospace,monospace;flex:none;color:#dab888}
+#stack-trigger svg{width:15px}
+body.peeking #deck{visibility:visible;opacity:1}
+#deck #sessions #stack-trigger[aria-expanded=true]{background:#473b2c;color:#ffe1a3}
+#stack{position:fixed;z-index:3;user-select:none;isolation:isolate}
+#media{position:relative}
+#media canvas{position:absolute;pointer-events:none}
+#stack.placed{max-height:none!important}
+#stack.placed canvas{filter:brightness(clamp(.72,var(--room),1))}
+#spines button{display:flex;align-items:center;width:100%;text-align:left;overflow:hidden}
+#stack:not(.list) #spines button{
+  position:absolute;white-space:nowrap;line-height:1;font-family:Arial,sans-serif;
+  color:#221e18;font-weight:600;letter-spacing:-.02em;border-radius:3px;padding-block:0
+}
+#spines span{overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate;flex:1}
+#spines i{width:1em;font:900 .9em/1 system-ui;text-align:center;color:#973d16}
+#spines b{position:absolute;left:var(--num);width:var(--badge);color:#fffce6;text-align:center;
+  font:700 .8em/1 ui-monospace,monospace;text-shadow:0 1px 1px #0005}
+#stack[data-model=dec-vt100] button[aria-current=false] b{color:#282822;text-shadow:none}
+#stack[data-model=mac-128k] #spines button{font-family:Geneva,Arial,sans-serif}
+#stack:is([data-model=ibm-5153],[data-model=aster-73],[data-model=terminal-74]) #spines button{font-family:ui-monospace,monospace}
+#stack[data-model=ibm-5153]:not(.list) #spines button{padding-bottom:3px}
+#spines button[data-mark="!"] i{color:#fff;background:#a53813;border-radius:50%;line-height:1.04}
+#spines button[data-mark="◆"] i{color:#154758}
+#spines button:is(:hover,:focus-visible){outline:2px solid #ffdc98;outline-offset:0;box-shadow:0 0 10px #ff9a2838;z-index:1}
+#stack-detail,#stack-more,#stack.list,#stack.peek:before{
+  border-radius:8px;background:linear-gradient(#2c3029,#1d211c);color:#f5e1bc;
+  border:1px solid #625746;box-shadow:0 4px 14px #0008;font:12px/1.4 system-ui
+}
+#stack-detail{pointer-events:none;position:absolute;bottom:calc(100% + 26px);z-index:2;
+  width:max-content;max-width:min(310px,95vw);padding:6px 10px;overflow-wrap:anywhere}
+#stack-more{position:absolute;bottom:calc(100% + 23px);right:0;padding:4px 10px;min-height:26px}
+#stack-more:hover{border-color:var(--accent)}
+#stack.peek,#stack.list{z-index:7}
+#stack.peek{padding:42px 0 10px}
+#stack.peek:before{content:"";position:absolute;inset:0 -12px -8px;z-index:-1}
+#stack.peek #stack-detail{top:calc(100% + 8px);bottom:auto}
+#stack.peek #stack-more{top:4px;bottom:auto}
+#stack.list{padding:8px;overflow:auto;overscroll-behavior:contain}
+#stack.list button{padding:9px;min-height:44px;overflow-wrap:anywhere;gap:8px;color:#eee9dd;border-radius:4px}
+#stack.list button[aria-current=true]{background:#434337;color:#ffdd9b}
+#stack.list :is(b,i),#stack.list canvas{display:none}
+#sessions-dialog:not(.plain) .session-group{--tab:linear-gradient(#8b9b9e,#8b9b9e);--stock:#e2d9c4}
+#sessions-dialog:not(.plain) [data-model=aster-73]{--stock:#dbc497;--tab:linear-gradient(#965630,#965630)}
+#sessions-dialog:not(.plain) [data-model=terminal-74]{--stock:#c3bca9;--tab:linear-gradient(#b55c38,#b55c38)}
+#sessions-dialog:not(.plain) [data-model=commodore-1702]{--tab:linear-gradient(90deg,#bd4f37 33%,#e0a643 33% 67%,#46758b 67%)}
+#sessions-dialog:not(.plain) [data-model=ibm-5153]{--stock:#e0e0d9;--tab:linear-gradient(#385e8a,#385e8a)}
+#sessions-dialog:not(.plain) [data-model=mac-128k]{--tab:linear-gradient(#639266 17%,#d1ab37 17% 34%,#bf6e32 34% 50%,#b44138 50% 67%,#76517d 67% 84%,#35799d 84%)}
+#sessions-dialog:not(.plain) [data-model=dec-vt100]{--tab:linear-gradient(#5f4737,#5f4737)}
+#sessions-dialog:not(.plain) .session-entry{
+  padding:6px 12px 6px 19px;border-radius:4px;color:#292721;
+  background:var(--tab) left/8px 100% no-repeat,linear-gradient(#fff2,#0001),var(--stock);
+  box-shadow:inset 0 1px #fff5,inset 0 -2px #0003,0 2px 2px #0007
+}
+#sessions-dialog:not(.plain) .session-entry span+span{color:#3f3c35}
+#sessions-dialog:not(.plain) .session-entry:hover{filter:brightness(1.13)}

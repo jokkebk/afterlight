@@ -4,6 +4,7 @@ import {Unicode11Addon} from './node_modules/@xterm/addon-unicode11/lib/addon-un
 import {keyboard} from '../../lib/crt/cabinets/keyboard.mjs';
 import {layoutVideo,video} from './video.mjs';
 import {display} from './display.mjs';
+import {sessionStack} from './stack.mjs';
 import {machineCards} from './card.mjs';
 import {explorer} from './explorer.mjs';
 
@@ -16,7 +17,7 @@ const deck=$('deck'),tabs=$('tabs'),options=$('options'),pin=$('pin');
 const session=$('session-panel');
 const panels=new Map([[$('session-toggle'),session],[$('view-options'),options]]);
 const shells=new Map(),held=new Set();
-let tab,serial=0,broken=false,rebuild,info;
+let stack,tab,serial=0,broken=false,rebuild,info;
 export let crt;
 export let term;
 
@@ -96,6 +97,7 @@ function menu(active=null){
     if(!panel.hidden)positionPanel(button,panel);
   }
   meter(!options.hidden&&!document.hidden);
+  if(active)stack?.dismiss();
   if(active===options&&document.body.dataset.view==='clean')$('render-info').textContent='Direct terminal';
 }
 const menuOpen=()=>!session.hidden||!options.hidden;
@@ -146,10 +148,11 @@ document.addEventListener('visibilitychange',()=>meter(!document.hidden&&!option
 window.addEventListener('pointermove',e=>{if(!e.buttons&&e.clientY<=9)show();});
 window.addEventListener('pointerdown',e=>{
   if(menuOpen()&&![...panels].some(([button,panel])=>button.contains(e.target)||panel.contains(e.target)))menu();
-  if(!deck.contains(e.target))hide();
+  if(!deck.contains(e.target)&&!$('stack').contains(e.target))hide();
 },true);
 window.addEventListener('keydown',e=>{
   if($('explorer').open||$('machine-dialog').open||$('sessions-dialog').open)return;
+  if(stack?.key(e)){e.preventDefault();e.stopPropagation();return;}
   if(e.metaKey&&e.shiftKey&&e.code==='KeyE'){
     e.preventDefault();openThemes('discover');return;
   }
@@ -178,7 +181,7 @@ function fit(){
   for(const s of shells.values())if(s.term.cols!==cols||s.term.rows!==rows)s.term.resize(cols,rows);
   rebuild.resample(quality.value==='eco'?1:quality.value==='fine'?Math.max(2.5,devicePixelRatio*1.35):Math.max(2,devicePixelRatio));
   $('size').textContent=cols+' × '+rows;
-  crt.layout();
+  crt.layout();stack?.layout();
   for(const [button,panel] of panels)if(!panel.hidden)positionPanel(button,panel);
   $('display-toggle').setAttribute('aria-label','Compare signal and grid, '+cols+' columns by '+rows+' rows');
 }
@@ -230,6 +233,7 @@ function status(s,mode,text){
   $('end').textContent=mode==='exited'?'Restart shell':'End session';
 }
 function activate(s){
+  stack?.dismiss();
   if(s!==tab){
     if(tab){tab.pane.hidden=true;tab.button.setAttribute('aria-selected','false');}
     tab=s;term=s.term;s.pane.hidden=false;
@@ -398,6 +402,11 @@ if(info.startup){
 await prepareFonts(info.monaco);
 $('folder').textContent=$('folder').title=info.cwd;
 $('open').disabled=browserDemo;
+stack=sessionStack({
+  current:()=>tab,shells,activate,
+  expose:()=>{menu();show();},
+  busy:()=>menuOpen()||term.hasSelection()||term.modes.mouseTrackingMode!=='none'
+});
 newTab();
 crt=display(term,()=>{
   broken=true;
@@ -414,7 +423,7 @@ async function loadMachine(requested){
   const m=await crt.load(monitor.value);
   if(m){
     if(!info.startup)try{localStorage.setItem('afterlight.machine',m.id);}catch{}
-    rebuild(m.id,m.camera);fit();$('explore').disabled=$('display-toggle').disabled=false;publishSessions();
+    rebuild(m.id,m.camera);stack.machine(m);fit();$('explore').disabled=$('display-toggle').disabled=false;publishSessions();
   }
 }
 const current=()=>({model:monitor.value,mode:activeVideo.id,grid:gridPolicy,...crt.tune.snapshot()});
@@ -484,6 +493,7 @@ $('machine-save-form').onsubmit=async event=>{
 };
 // Only compact labels and state cross the window boundary; never terminal text.
 function publishSessions(){
+  stack?.layout();
   if(browserDemo||!info||!desktop.sessionsPublish)return;
   desktop.sessionsPublish({model:monitor.value,tabs:[...shells.values()].filter(s=>Number.isSafeInteger(s.id)).map(s=>({
     key:s.key,serial:s.id,title:s.title||'',mode:s.mode==='exited'?'exited':s.mode==='live'?'live':'starting',
@@ -504,7 +514,7 @@ function renderSessions(){
     if(!tabs.length)continue;
     const section=document.createElement('section'),heading=document.createElement('div'),image=document.createElement('img');
     const label=document.createElement('strong');
-    section.className='session-group';heading.className='session-group-head';
+    section.dataset.model=group.model;section.className='session-group';heading.className='session-group-head';
     image.alt='';image.src='../../lib/crt/cabinets/assets/'+group.model+'/room.png';
     label.textContent=group.label;heading.append(image,label);section.append(heading);
     for(const s of tabs){

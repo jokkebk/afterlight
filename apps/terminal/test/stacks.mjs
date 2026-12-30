@@ -124,6 +124,7 @@ try{
   await page.click('#spines [data-tab-key="3"]',{button:'right'});
   await page.fill('#session-name','Discard');
   await escape();
+  await page.waitForFunction(()=>document.activeElement.tagName==='TEXTAREA');
   assert.equal((await snapshot())[2],'Fix terminal paste handling');
   await page.focus('#spines [data-tab-key="3"]');await page.keyboard.press('F2');
   await page.click('#use-automatic');
@@ -256,7 +257,9 @@ try{
     assert.equal(await resizes(),n);
   }
   await send(1,'exit\r');
-  await page.waitForFunction(()=>document.querySelector('#spines button')?.getAttribute('aria-label')?.includes('Exited'));
+  await page.waitForFunction(()=>document.querySelector('#stack-count').textContent.startsWith('11')&&
+    !document.querySelector('#spines [data-tab-key="1"]'));
+  await selected(12);
   const n=await resizes();
   await action('show-stack');await page.waitForSelector('#stack',{state:'hidden'});
   await page.keyboard.press('Meta+Shift+j');await page.waitForSelector('#stack.list');

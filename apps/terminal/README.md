@@ -4,7 +4,7 @@ A macOS terminal with seven CRT monitors. Each tab opens your account's login sh
 
 ## Open
 
-Open **~/Applications/Afterlight.app** on this Mac. Drag it to the Dock once to keep it there across updates. The folder icon beside the session count opens **Session**. It shows the starting folder and lets you end or restart the current shell. Use **New window in folder…** (⌘O) to start a new shell in a chosen directory. **⌘N** uses the focused window's starting folder, even after `cd`.
+Open **~/Applications/Afterlight.app** on this Mac. Drag it to the Dock once to keep it there across updates. The folder icon beside the session count opens **Session**. It shows the starting folder and lets you end the current shell. Use **New window in folder…** (⌘O) to start a new shell in a chosen directory. **⌘N** uses the focused window's starting folder, even after `cd`.
 
 **Move to the top edge** or press **⌘,** for controls. They disappear while typing or after you move away. Pin them to reserve space above the terminal. Entering full screen clears the pin. Press **⇧⌘P** for the [Themes gallery](#themes) or **⇧⌘E** to explore the current picture.
 
@@ -14,15 +14,15 @@ The **T** button beside the four CRT views becomes **Back to CRT** in Direct Tex
 
 In **Session**, choose **Save machine as…** to keep a named snapshot of the current cabinet, picture, view and grid. Optionally remember this window’s starting folder. **Open saved machine…** opens a new window with one fresh login shell; it does not restore tabs or commands. A saved Fit window grid is calculated for the new window before the shell starts. If its folder is unavailable, choose a replacement or cancel. Duplicate names are allowed; Delete removes only the saved entry, not a running window. Names and folders stay in the local desktop library and are not included in shared machine PNGs.
 
-**Session stacks** show this window's tabs on the desk. Click a spine, disk, card or selector to switch. Hover over the stack to reveal **+** above it and start another session in this window. Hover or focus a label for its full terminal title and status. A switch and lamp on the VT100 and ADM-3A or a ▶ on the other desks marks the current tab. Look for ◆ for unread output, ! for a terminal bell, × for an ended shell and … for a starting shell. These signals come from the terminal. A bell can mean different things in different programs.
+**Session stacks** show this window's tabs on the desk. Click a spine, disk, card or selector to switch. Hover over the stack to reveal **+** above it and start another session in this window. Hover or focus a label for its full terminal title and status. A switch and lamp on the VT100 and ADM-3A or a ▶ on the other desks marks the current tab. Look for ◆ for unread output, ! for a terminal bell, × for a failed launch and … for a starting shell. These signals come from the terminal. A bell can mean different things in different programs.
 
 The top bar shows one session control with the count and, where space allows, the active title. The adjacent × closes the active tab when several are open. When space is tight or the keyboard is out of view, move to the top edge and hover over the count. Click to keep it open, or use **⇧⌘J**, the arrow keys and Enter. Escape returns to the shell. **+N more** opens the full list for this window. Turn off **Physical session stacks** in View options to keep just that list behind the count. The preference is local and shared machine pictures omit both stacks and titles.
 
 **Session names** follow the terminal title. For a generic title like “Claude Code”, Afterlight uses the last part of the working directory when available. It uses the tab number to distinguish duplicates within a window. A shell can report directory changes with OSC 7. Otherwise the Mac app checks the login shell's directory when a generic app title appears, falling back to the starting folder. There is no background polling or reading of commands, scrollback or agent logs.
 
-Double-click a label to switch to that session and rename it. To rename without switching, right-click a label or press **F2** while a label has focus. For the active session choose **Session → Rename session…** (**⇧⌘R** on Mac). The name stays with the tab through title changes and shell restarts. Choose **Use automatic** or save an empty name to reset it. Closing the tab forgets the name.
+Double-click a label to switch to that session and rename it. To rename without switching, right-click a label or press **F2** while a label has focus. For the active session choose **Session → Rename session…** (**⇧⌘R** on Mac). The name stays with the tab through title changes. Choose **Use automatic** or save an empty name to reset it. Closing the tab forgets the name.
 
-**All sessions…** in Session, or **⇧⌘K**, groups open tabs by window. The cabinet pictures are static. Search by machine, session name or terminal title, use the arrows and Enter to focus a tab, or choose **Plain list** for a compact view. A tab shows unread output, a bell or an exited shell as text. Visiting the tab clears its unread and bell indicators. Focusing a session raises its existing window and does not move or restart its shell.
+**All sessions…** in Session, or **⇧⌘K**, groups open tabs by window. The cabinet pictures are static. Search by machine, session name or terminal title, use the arrows and Enter to focus a tab, or choose **Plain list** for a compact view. A tab shows unread output and bells as text. Visiting the tab clears its unread and bell indicators. Focusing a session raises its existing window and does not move or restart its shell.
 
 If installed on your PATH, type `codex` or `claude` just like any other command. Each CLI manages its own sign-in, model, tools and workspace approvals. Quitting the CLI returns to your prompt. There is no agent-specific launcher, API client or account in the app. A login shell reads your startup files and may set aliases, paths or environment variables.
 
@@ -30,7 +30,7 @@ If installed on your PATH, type `codex` or `claude` just like any other command.
 * The three period desks show period US key legends. Your Mac’s physical layout and shortcuts still work, including arrows on the compact Mac keyboard. The pictured Command key doubles as Ctrl. On the ADM-3A, arrows move H/J/K/L, Clear sends Ctrl+L, Repeat repeats the last clicked character and Here Is types `ADM-3A`. On the VT100, Set-Up opens Themes, No Scroll toggles between reviewing a page and returning to live output, and PF1–PF4 send F1–F4. Break sends Ctrl+C on both terminals. These are Afterlight bindings. Changing machines recalls the destination cabinet’s grid and keeps the running tabs.
 * Each model has its own [recorded key sounds](../../lib/crt/cabinets/sounds/README.md) in Desk, Monitor, Close-up and Display. Direct Text stays silent. The speaker button mutes all CRT views. Set the level with the adjacent slider. The app remembers the setting locally. Program output, pasting text and holding a key for auto-repeat produce no additional clicks.
 * **Auto** sizes the terminal and PTY together. Drag to select, use **⌘C** to copy, **⌘V** to paste and **Ctrl+C** to interrupt. Programs with mouse reporting can handle a drag themselves. A pasted newline can execute a command in programs without bracketed paste.
-* Type `exit` to end the shell. Its last output stays available until **Restart shell** or window close. **End session** and closing a live window ask before hanging up the program. Save work first.
+* When a shell exits, its tab and scrollback close immediately. The last tab closes its window. Exiting a program inside the shell returns you to the prompt. **End session** and closing a live window ask before hanging up the program. Save work first.
 
 ## Looking closely
 
@@ -177,7 +177,7 @@ The picture checks also measure bloom alignment on the final 960 × 720 image. T
 
 ## Browser demo
 
-[Try Afterlight in a browser](https://joonaspihlajamaa.com/share/afterlight/). It runs the same terminal UI, cabinet renderer, keyboards, and theme controls. The browser host interprets `help`, `ls`, `cd`, `cat`, `pwd`, `clear`, and `exit` against sample files in memory. Press Tab to complete commands and paths. It never starts a process or reads your filesystem. Each cabinet is loaded when selected. The browser uses an [original bitmap fallback](../../lib/crt/cabinets/fonts/README.md) at the Macintosh’s native character pitch.
+[Try Afterlight in a browser](https://joonaspihlajamaa.com/share/afterlight/). It runs the same terminal UI, cabinet renderer, keyboards, and theme controls. The browser host interprets `help`, `ls`, `cd`, `cat`, `pwd`, `clear`, and `exit` against sample files in memory. The last exit leaves a **Start new session** button in the browser. Press Tab to complete commands and paths. It never starts a process or reads your filesystem. Each cabinet is loaded when selected. The browser uses an [original bitmap fallback](../../lib/crt/cabinets/fonts/README.md) at the Macintosh’s native character pitch.
 
 Build the static site from this directory.
 

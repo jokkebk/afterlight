@@ -189,14 +189,10 @@ ipcMain.handle('start',(event,tab,cols,rows)=>{
   if(!shell){
     shell=new Session(message=>{
       if(win.isDestroyed())return;
-      win.webContents.send('terminal',{tab,...message});
-      if(message.kind==='exited'){
-        if(shell.remove){
-          sessions.delete(tab);
-          win.webContents.send('terminal',{kind:'removed',tab});
-        }
-        if(state.closing&&!live(state).length)win.destroy();
-      }
+      if(message.kind!=='exited')return win.webContents.send('terminal',{tab,...message});
+      sessions.delete(tab);
+      if(!sessions.size||(state.closing&&!live(state).length))win.destroy();
+      else if(!state.closing)win.webContents.send('terminal',{kind:'removed',tab,id:message.id});
     });
     sessions.set(tab,shell);
   }
@@ -212,7 +208,7 @@ const live=state=>[...state.sessions.values()].filter(s=>s.child);
 async function confirmEnd(state,action,tab){
   if(!state||state.busy||state.closing)return;
   const {sessions,win}=state;
-  const whole=action==='window'||(action==='tab'&&sessions.size===1);
+  const whole=action==='window';
   const target=sessions.get(tab);
   if(!whole&&!target)return;
   const active=whole?live(state):target.child?[target]:[];
@@ -230,12 +226,14 @@ async function confirmEnd(state,action,tab){
       state.closing=true;
       if(!live(state).length)win.destroy();
       else for(const shell of live(state))shell.stop();
+    }else if(sessions.get(tab)!==target){
+      return; // It exited while the confirmation sheet was open.
     }else if(target.child){
-      target.remove=action==='tab';
       target.stop();
     }else if(action==='tab'){
       sessions.delete(tab);
-      win.webContents.send('terminal',{kind:'removed',tab});
+      if(!sessions.size)win.destroy();
+      else win.webContents.send('terminal',{kind:'removed',tab});
     }
   }finally{state.busy=false;}
 }

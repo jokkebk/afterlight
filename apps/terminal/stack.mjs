@@ -170,7 +170,7 @@ export function sessionStack({current,shells,activate,rename,expose,busy}){
       attention:s.attention,unread:s.unread
     }));
     const alert=all.some(s=>s.attention)?'!':all.some(s=>s.unread)?'◆':'';
-    if(!all.length){root.hidden=true;return;}
+    if(!all.length){root.hidden=true;spines.replaceChildren();element('stack-count').textContent='0';title.textContent='';return;}
     const active=all.find(s=>s.active);
     if(!active)return;
     element('stack-count').textContent=all.length+alert;

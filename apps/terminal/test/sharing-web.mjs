@@ -143,8 +143,17 @@ try{
     await page.click('#spines [data-tab-key="1"]');
     await page.waitForSelector('#spines [data-tab-key="1"][aria-current=true]');
   }
-  await page.click('.close-tab');
+  // The paste test left a caption on the first tab's command line.
+  await page.keyboard.press('Control+u');
+  await page.keyboard.type('exit');await page.keyboard.press('Enter');
   await page.waitForFunction(()=>document.querySelectorAll('#spines button').length===1);
+  assert.equal(await page.textContent('#current-title'),'Demo tape');
+  await page.keyboard.type('exit');await page.keyboard.press('Enter');
+  await page.waitForSelector('#demo-ended[open]');
+  await page.waitForFunction(()=>document.querySelectorAll('#spines button').length===0);
+  await page.click('#demo-start');
+  await page.waitForSelector('#spines button[data-tab-key="3"]');
+  assert.equal(await page.textContent('#current-title'),'guest');
   assert.deepEqual(errors,[]);
   console.log('Browser copy, PNG download, stripped pixels, conflict, paste, drop, mobile and all seven session stacks passed');
 }finally{await browser.close();}

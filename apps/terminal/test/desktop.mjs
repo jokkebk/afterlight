@@ -257,8 +257,6 @@ try{
   assert.equal(await page.locator('#terminal>.shell-pane').count(),2);
   await page.waitForFunction(()=>document.activeElement.tagName==='TEXTAREA');
   await command('exit 0');
-  await page.waitForFunction(()=>document.querySelector('#status').textContent.endsWith('exit 0'));
-  await page.locator('.close-tab').last().click();
   await page.waitForFunction(()=>document.querySelectorAll('#terminal>.shell-pane').length===1);
   await prompt();
   await page.click('#new-tab');await shell();
@@ -524,13 +522,10 @@ try{
   }),'SELECTME');
   await command('seq 1 8000; printf "DONE-%s\\n" long');
   await shown('DONE-long');
+  await page.click('#new-tab');await shell();
   await command('exit 7');
-  await page.waitForFunction(()=>document.querySelector('#status').textContent.endsWith('exit 7'));
-  assert.equal(await page.locator('#end').textContent(),'Restart shell');
-  await page.click('#end');
-  await shell();
-  await shown('test>');
-  await prompt();
+  await page.waitForFunction(()=>document.querySelectorAll('#terminal>.shell-pane').length===1);
+  await shown('DONE-long');await prompt();
   // Choosing a folder must leave the existing shell (including its state) alone.
   await command('export STILL_HERE=alive');
   await prompt();
@@ -565,9 +560,7 @@ try{
     return Array.from({length:term.rows},(_,i)=>b.getLine(i)?.translateToString(true)).join('').includes('FOLDER-'+sub);
   },sub);
   await other.keyboard.insertText('exit');
-  await other.keyboard.press('Enter');
-  await other.waitForFunction(()=>document.querySelector('#status').textContent.endsWith('exit 0'));
-  await other.close();
+  await Promise.all([other.waitForEvent('close'),other.keyboard.press('Enter')]);
   await page.locator('textarea').focus();
   await command('printf "ORIGINAL-%s\\n" "$STILL_HERE"');
   await shown('ORIGINAL-alive');
@@ -580,8 +573,7 @@ try{
   await shown('survived-loss');
   await app.evaluate(({dialog})=>{dialog.showMessageBox=async()=>({response:1});});
   await page.click('#session-toggle');
-  await page.click('#end');
-  await page.waitForFunction(()=>document.querySelector('#end').textContent.includes('Restart'));
+  await Promise.all([page.waitForEvent('close'),page.click('#end')]);
   assert.deepEqual(errors,[]);
   console.log('Desktop checks passed');
 }finally{

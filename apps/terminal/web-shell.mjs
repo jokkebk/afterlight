@@ -124,9 +124,10 @@ export function createBrowserHost() {
   function output(s, text) {
     if(text)write(s,newline(text));
   }
-  function finish(s, status = 0) {
+  function finish(s) {
     s.live = false;
-    event(s,'exited',{exitCode:status});
+    tabs.delete(s.tab);
+    event(s,'removed');
   }
   function command(s) {
     const line = s.line.trim();
@@ -190,8 +191,7 @@ export function createBrowserHost() {
       if(tabs.size<2)return;
       const s=tabs.get(tab);
       if(!s)return;
-      tabs.delete(tab);
-      event(s,'removed');
+      finish(s);
     },
     stop:tab=>{const s=tabs.get(tab);if(s?.live)finish(s);},
     resize:(tab,id,cols,rows)=>{
@@ -204,7 +204,7 @@ export function createBrowserHost() {
       if(binary || !s?.live || s.id!==id)return;
       const input=data.replaceAll('\x1b[200~','').replaceAll('\x1b[201~','').replaceAll('\r\n','\r');
       // CSI sequences such as mouse events and function keys are consumed whole.
-      const keys=input.match(/\x1b(?:\[[0-?]*[ -/]*[@-~]|O.|.)?|[\r\n\t\x03\x0c\x15\x08\x7f]|[^\x00-\x1f\x7f-\x9f]+/g)??[];
+      const keys=input.match(/\x1b(?:\[[0-?]*[ -/]*[@-~]|O.|.)?|[\r\n\t\x03\x04\x0c\x15\x08\x7f]|[^\x00-\x1f\x7f-\x9f]+/g)??[];
       for (const key of keys){
         if(!s.live)break;
         if(key==='\r'||key==='\n'){command(s);continue;}
@@ -223,6 +223,9 @@ export function createBrowserHost() {
             if(s.cursor>0){s.line=s.line.slice(0,s.cursor-1)+s.line.slice(s.cursor);s.cursor--;}
             break;
           case '\x03': write(s,'^C\r\n'); s.line='';s.cursor=0;break;
+          case '\x04':
+            if(!s.line){finish(s);return;}
+            s.line=s.line.slice(0,s.cursor)+s.line.slice(s.cursor+1);break;
           case '\x0c': write(s,esc+'2J'+esc+'H');break;
           case '\x15': s.line='';s.cursor=0;break;
           default:{

@@ -373,10 +373,28 @@ desktop.listen(message=>{
   if(!s)return;
   const t=s.term;
   if(message.kind==='removed'){
+    if(message.id!==undefined&&message.id!==s.id)return;
     if(editing===s)renameDialog.close();
-    if(tab===s)cycle(shells.size>1&&s.key===[...shells.keys()][0]?1:-1);
+    const tabs=[...shells.values()],index=tabs.indexOf(s);
     shells.delete(s.key);
-    t.dispose();s.pane.remove();publishSessions();term.focus();
+    if(tab===s){
+      menu();
+      const next=tabs[index-1]||tabs[index+1];
+      if(next)activate(next);
+      else if(browserDemo){
+        // A web page cannot close its host tab. Keep the display attached
+        // to an empty terminal until the visitor starts another session.
+        s.mode='closed';stack.dismiss();t.reset();s.pane.hidden=true;
+        const ended=$('demo-ended');
+        ended.oncancel=e=>e.preventDefault();
+        $('demo-start').onclick=()=>{
+          ended.close();newTab();
+          t.dispose();s.pane.remove();$('demo-start').onclick=null;
+        };
+        ended.showModal();publishSessions();return;
+      }
+    }
+    t.dispose();s.pane.remove();publishSessions();
   }else if(message.kind==='started'){
     s.id=message.id;s.title='';s.folder=info.home?'':leaf(info.cwd);s.reported=false;
     status(s,'live','Shell');
@@ -384,12 +402,6 @@ desktop.listen(message=>{
   }else if(message.id===s.id&&message.kind==='data'){
     if((s!==tab||!document.hasFocus())&&!s.unread){s.unread=true;publishSessions();}
     t.write(message.data,()=>desktop.consumed(s.key,message.id,message.data.length));
-  }else if(message.id===s.id&&message.kind==='exited'){
-    s.mode='draining';
-    t.write('',()=>{
-      status(s,'exited','Shell · '+(message.signal?'signal '+message.signal:'exit '+message.exitCode));
-      if(tab===s&&!renameDialog.open){show();menu(session);$('end').focus();}
-    });
   }
 });
 const special={Enter:['Enter',13],Delete:['Delete',46],Return:['Enter',13],Tab:['Tab',9],Esc:['Escape',27],'⌫':['Backspace',8],

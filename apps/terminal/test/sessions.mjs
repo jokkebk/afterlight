@@ -91,21 +91,21 @@ try{
   await first.waitForFunction(()=>document.querySelector('#sessions-list').textContent.includes('Build history'));
   await first.click('#sessions-close');
   await second.evaluate(t=>desktop.input(t.key,t.serial,'exit\r'),target);
-  await second.waitForFunction(()=>document.querySelector('#end').textContent==='Restart shell');
-  await second.evaluate(()=>document.querySelector('#end').click());
-  await second.waitForFunction(()=>document.querySelector('#status').textContent==='Shell');
+  await second.waitForFunction(()=>document.querySelector('#current-title').textContent==='Migration review'&&
+    document.querySelectorAll('#terminal>.shell-pane').length===1);
   assert.equal(await first.evaluate(x=>desktop.sessionsFocus(x.id,x.key,x.serial),{id:group.id,key:target.key,serial:target.serial}),false);
   await first.waitForFunction(async()=>{
-    const groups=await desktop.sessionsWatch(true),tab=groups.find(g=>g.label.startsWith('Playroom'))?.tabs.find(t=>t.key===1);
-    return tab&&tab.serial>1&&tab.mode==='live'&&tab.name==='Build history'&&!tab.title;
+    const tabs=(await desktop.sessionsWatch(true)).find(g=>g.label.startsWith('Playroom'))?.tabs;
+    return tabs?.length===1&&tabs[0].key===2&&tabs[0].active;
   });
   await first.evaluate(()=>document.querySelector('#all-sessions').click());
   await first.waitForFunction(()=>document.querySelectorAll('#sessions-list .session-group').length===2);
-  await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().find(w=>w.getTitle().includes('Playroom')).destroy());
+  const last=group.tabs.find(t=>t.key===2);
+  await Promise.all([second.waitForEvent('close'),second.evaluate(t=>desktop.input(t.key,t.serial,'exit\r'),last)]);
   await first.waitForFunction(()=>document.querySelectorAll('#sessions-list .session-group').length===1);
   assert.equal(await first.evaluate(x=>desktop.sessionsFocus(x.id,x.key,x.serial),{id:group.id,key:target.key,serial:target.serial}),false);
   assert.deepEqual(errors,[]);
-  console.log('Sessions: grouping, search, keyboard focus, title/unread/bell, restart, minimized and closed windows, zero PTY resizes passed.');
+  console.log('Sessions: grouping, search, keyboard focus, title/unread/bell, exit, minimized and closed windows, zero PTY resizes passed.');
 }finally{
   await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().forEach(win=>win.destroy()));
   await app.close();rmSync(dir,{recursive:true,force:true});

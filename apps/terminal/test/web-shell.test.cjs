@@ -37,10 +37,13 @@ test('editing, history and isolation behave like a small interactive terminal',a
   assert.match(send('pwd\r',2),/\r\n\/home\/guest\r\n/);
   assert.match(send('pwd\r'),/\r\n\/home\/guest\/demos\r\n/);
   send('exit\r');
-  assert.equal(events.at(-1).kind,'exited');
+  assert.equal(events.at(-1).kind,'removed');
   assert.equal(send('ls\r'),'');
   await host.start(1,80,24);
   assert.equal(send('ls\r',1,1),'');
+  assert.match(send('pwdd\x1b[D\x04\r',2),/\/home\/guest\r\n/);
+  send('\x04',2);
+  assert.equal(events.at(-1).kind,'removed');
 });
 
 test('Tab completes commands and paths within the virtual filesystem',async()=>{

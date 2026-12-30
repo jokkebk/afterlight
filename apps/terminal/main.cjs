@@ -46,6 +46,7 @@ ipcMain.on('sessions-publish',(event,overview)=>{
   if(!state||!overview||!Object.hasOwn(cabinetNames,overview.model)||!Array.isArray(overview.tabs))return;
   const tabs=[];
   for(const item of overview.tabs.slice(0,200)){
+    if(!item||typeof item!=='object'||!Number.isSafeInteger(item.key))continue;
     const shell=state.sessions.get(item.key);
     if(!shell||item.serial!==shell.serial||typeof item.title!=='string'||
        !['starting','live','exited'].includes(item.mode))continue;
@@ -250,6 +251,7 @@ function openWindow(cwd,startup=null){
   contexts.set(web,state);
   web.setWindowOpenHandler(()=>({action:'deny'}));
   web.on('will-navigate',e=>e.preventDefault());
+  web.on('will-redirect',e=>e.preventDefault());
   web.on('will-attach-webview',e=>e.preventDefault());
   web.on('render-process-gone',()=>{win.destroy();});
   win.on('close',e=>{

@@ -70,6 +70,10 @@ test('image boundary accepts stripped PNG and bounds encoded dimensions',async()
   const large=Buffer.from(png);
   large.writeUInt32BE(4096,16);large.writeUInt32BE(4096,20);
   assert.throws(()=>imageInfo(large));
+  for(const offset of [4,8,12]){
+    const invalid=Buffer.from(png);invalid[offset]^=1;
+    assert.throws(()=>imageInfo(invalid));
+  }
   const broken=await save(state);
   broken[broken.indexOf('terminal-74')]^=1;
   assert.throws(()=>imageInfo(broken));

@@ -24,7 +24,7 @@ const html = readFileSync(join(root, entry), 'utf8');
 if (!html.includes('<head>') || !html.includes('src="./terminal.mjs"'))
   throw Error('The desktop renderer entry changed; update the browser packager.');
 writeFileSync(join(dest, 'index.html'), html
-  .replace('<head>', '<head>\n  <base href="./apps/terminal/">\n  <meta name="viewport" content="width=device-width, initial-scale=1">')
+  .replace('<head>', `<head>\n  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">\n  <base href="./apps/terminal/">\n  <meta name="viewport" content="width=device-width, initial-scale=1">`)
   .replace('Afterlight · Terminal', 'Afterlight · Browser terminal')
   .replace('</head>', '  <meta name="description" content="Try Afterlight’s simulated shell and seven CRT desks in your browser.">\n  <link rel="stylesheet" href="./web.css">\n</head>')
   .replace('src="./terminal.mjs"', 'src="./web.mjs"'));

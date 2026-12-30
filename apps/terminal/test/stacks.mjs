@@ -128,7 +128,16 @@ try{
   await page.focus('#spines [data-tab-key="3"]');await page.keyboard.press('F2');
   await page.click('#use-automatic');
   assert.equal((await snapshot())[2],'Another task');
-  await action('rename-session');await page.fill('#session-name','  ');await page.press('#session-name','Enter');
+  await page.evaluate(async()=>{
+    const show=document.querySelector('#rename-session');
+    show.click();
+    const closed=new Promise(resolve=>document.querySelector('#rename-dialog').addEventListener('close',resolve,{once:true}));
+    document.querySelector('#rename-cancel').click();
+    show.click();
+    await closed;
+  });
+  assert.equal(await page.inputValue('#session-name'),'Checkout redesign');
+  await page.fill('#session-name','  ');await page.press('#session-name','Enter');
   assert.equal((await snapshot())[1],'storefront');
   await send(2,"printf '\\033]7;file://remote/work/Remote%%20repo\\007'\r");
   await page.waitForFunction(()=>document.querySelector('#current-title').textContent==='Remote repo');

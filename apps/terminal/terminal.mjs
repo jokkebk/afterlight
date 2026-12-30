@@ -267,7 +267,11 @@ $('rename-session').onclick=()=>rename(tab);
 $('rename-form').onsubmit=e=>{e.preventDefault();setName(nameField.value);};
 $('use-automatic').onclick=()=>setName('');
 $('rename-cancel').onclick=()=>renameDialog.close();
-renameDialog.onclose=()=>{editing=null;nameField.value='';term.focus();};
+renameDialog.onclose=()=>{
+  // The queued close event can arrive after another tab has opened the editor.
+  if(renameDialog.open)return;
+  editing=null;nameField.value='';term.focus();
+};
 
 function trackName(s){
   s.term.parser.registerOscHandler(7,data=>{

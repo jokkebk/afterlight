@@ -230,8 +230,8 @@ function status(s,mode,text){
   $('end').disabled=mode!=='live'&&mode!=='exited';
   $('end').textContent=mode==='exited'?'Restart shell':'End session';
 }
-function activate(s){
-  stack?.dismiss();
+function activate(s,keepPicker=false){
+  if(!keepPicker)stack?.dismiss();
   if(s!==tab){
     if(tab)tab.pane.hidden=true;
     tab=s;term=s.term;s.pane.hidden=false;

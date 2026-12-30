@@ -20,7 +20,7 @@ The top bar shows one session control with the count and, where space allows, th
 
 **Session names** follow the terminal title. For a generic title like “Claude Code”, Afterlight uses the last part of the working directory when available. It uses the tab number to distinguish duplicates within a window. A shell can report directory changes with OSC 7. Otherwise the Mac app checks the login shell's directory when a generic app title appears, falling back to the starting folder. There is no background polling or reading of commands, scrollback or agent logs.
 
-Right-click a label, press **F2** while a label has focus, or choose **Session → Rename session…** (**⇧⌘R** on Mac). The name stays with the tab through title changes and shell restarts. Choose **Use automatic** or save an empty name to reset it. Closing the tab forgets the name.
+Double-click a label to switch to that session and rename it. To rename without switching, right-click a label or press **F2** while a label has focus. For the active session choose **Session → Rename session…** (**⇧⌘R** on Mac). The name stays with the tab through title changes and shell restarts. Choose **Use automatic** or save an empty name to reset it. Closing the tab forgets the name.
 
 **All sessions…** in Session, or **⇧⌘K**, groups open tabs by window. The cabinet pictures are static. Search by machine, session name or terminal title, use the arrows and Enter to focus a tab, or choose **Plain list** for a compact view. A tab shows unread output, a bell or an exited shell as text. Visiting the tab clears its unread and bell indicators. Focusing a session raises its existing window and does not move or restart its shell.
 

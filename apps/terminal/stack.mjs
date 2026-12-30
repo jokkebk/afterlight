@@ -139,10 +139,24 @@ export function sessionStack({current,shells,activate,rename,expose,busy}){
     const b=document.createElement('button');
     b.type='button';
     b.append(document.createElement('b'),document.createElement('span'),document.createElement('i'));
-    b.onclick=()=>{const s=shells.get(Number(b.dataset.tabKey));if(s)activate(s);};
+    let clicked;
+    b.onclick=e=>{
+      const s=shells.get(Number(b.dataset.tabKey));
+      if(!s)return;
+      if(e.detail===2&&clicked===s.key){rename(s);return;}
+      clicked=s.key;
+      // Switch immediately. Keep a transient picker under the mouse for
+      // the second click, so it cannot land in the terminal underneath.
+      const keep=opened&&e.detail===1&&e.pointerType!=='touch';
+      activate(s,keep);
+      if(keep){
+        clearTimeout(leave);
+        leave=setTimeout(dismiss,600);
+      }
+    };
     b.oncontextmenu=e=>{e.preventDefault();rename(shells.get(Number(b.dataset.tabKey)));};
     b.setAttribute('aria-keyshortcuts','F2');
-    b.setAttribute('aria-description','Right-click or press F2 to rename');
+    b.setAttribute('aria-description','Double-click, right-click or press F2 to rename');
     b.onpointerenter=b.onfocus=()=>showDetail(b);
     b.onpointerleave=()=>{if(!b.matches(':focus-visible'))detail.hidden=true;};
     b.onblur=()=>{detail.hidden=true;};

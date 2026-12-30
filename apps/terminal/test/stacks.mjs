@@ -163,6 +163,11 @@ try{
       await screenshot('hover');
     }
     const before=await resizes();
+    await page.dblclick('#spines button[data-tab-key="1"]');
+    await selected(1);
+    await page.waitForSelector('#rename-dialog[open]');
+    assert.equal(await page.inputValue('#session-name'),'Afterlight');
+    await escape();
     for(const k of [1,2]){
       await page.locator('#spines button[data-tab-key="'+k+'"]').click();
       await selected(k);
@@ -181,6 +186,11 @@ try{
       if(view!=='focus'){
         await action('stack-trigger');await settle();
         assert.equal(await page.isVisible('#stack.peek'),true);
+        if(view==='tube'){
+          await page.dblclick('#stack.peek #spines [data-tab-key="2"]');
+          await page.waitForSelector('#rename-dialog[open]');
+          assert.equal(await page.inputValue('#session-name'),'Build docs');
+        }
         await escape();await settle();
         assert.equal(await page.isVisible('#stack'),false);
         assert.equal(await resizes(),n);

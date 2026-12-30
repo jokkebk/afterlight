@@ -134,7 +134,10 @@ try{
   for(const id of await page.locator('#monitor option').evaluateAll(options=>options.map(o=>o.value))){
     await page.selectOption('#monitor',id);
     await page.waitForSelector('#stack.placed[data-model="'+id+'"]');
-    await page.click('#spines [data-tab-key="2"]');
+    await page.dblclick('#spines [data-tab-key="2"]');
+    await page.waitForSelector('#rename-dialog[open]');
+    assert.equal(await page.inputValue('#session-name'),'Demo tape');
+    await page.press('#session-name','Enter');
     await page.waitForSelector('#spines [data-tab-key="2"][aria-current=true]');
     assert.equal(await page.textContent('#current-title'),'Demo tape');
     await page.click('#spines [data-tab-key="1"]');

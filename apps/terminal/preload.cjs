@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('desktop',{
   machinesDelete:id=>ipcRenderer.invoke('machines-delete',id),
   machinesOpen:id=>ipcRenderer.invoke('machines-open',id),
   sessionsPublish:overview=>ipcRenderer.send('sessions-publish',overview),
+  sessionFolder:(tab,serial)=>ipcRenderer.invoke('session-folder',tab,serial),
   sessionsWatch:watch=>ipcRenderer.invoke('sessions-watch',watch),
   sessionsFocus:(windowId,tab,serial)=>ipcRenderer.invoke('sessions-focus',windowId,tab,serial),
   sessionsListen:fn=>{ipcRenderer.on('sessions-changed',(_,snapshot)=>fn(snapshot));},

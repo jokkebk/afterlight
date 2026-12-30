@@ -111,14 +111,25 @@ def selector(n,dec):
     p = 19.5 if dec else 21
     H = n*p + (27 if dec else 25)
     shell = material('DEC ivory','d7cfba',.56,True) if dec else material('LSI ice','c6d6d7',.51,True)
-    blue = material('Ocean','396383',.49,True)
     brown = material('Shroud','29252a',.37,True)
     key = material('Polished caps','333036',.26)
     chrome = material('Lever','e8e4de',.17,False,.94)
     satin = material('Brushed aluminium','aaa9a1',.39,True,.52)
     feet(w,65)
-    slab('Lower pan',0,8,-33,w-4,9,64,brown if dec else blue,3)
-    slab('Rolled top',0,(H+10)/2,-35,w,H-10,69,shell,6 if dec else 11)
+    if dec:
+        slab('Lower pan',0,8,-33,w-4,9,64,brown,3)
+        slab('Rolled top',0,(H+10)/2,-35,w,H-10,69,shell,6)
+    else:
+        # Match the ADM pad's two nested shells. Its narrow return faces
+        # down towards the desk, shaded by the overhanging ice-coloured rim.
+        blue = material('ADM lower shell','2b4d65',.57,True)
+        for name,mat,sections in [
+            ('Tapered return',blue,[(109,60,5,3.4),(113,64,5.6,4),(118,69,6,8.2),(116,67,6,8.6)]),
+            ('Keypad skirt',shell,[(118,69,6,8.5),(119,70,6,9.3),(119,70,6,13.2),
+                                   (118,69,6,14),(115,66,6,14.4)])]:
+            pan = sweep(name,[(a,b,r,y,0,35) for a,b,r,y in sections],mat)
+            pan.rotation_euler.x = -pi/2
+        slab('Rolled top',0,(H+10)/2,-35,w,H-10,69,shell,7)
     # Continuous radius from outer moulding down into a separate control well.
     cy = (H+10)/2
     panel = n*p+2
@@ -138,7 +149,7 @@ def selector(n,dec):
         for x in range(24,56,3):
             slab('Vent',x,H+.01,-28,1.45,.12,26,brown,.05)
     else:
-        label('L E A R   S I E G L E R',0,5.6,-.65,2.9,ivory,'CENTER')
+        label('L E A R   S I E G L E R',0,10.1,.1,2.9,blue,'CENTER')
     for i in range(n):
         y = cy-1+((n-1)/2-i)*p
         if dec:
@@ -149,7 +160,7 @@ def selector(n,dec):
             slab('Cap',-47,y,z+1.45,15,14.5,1.75,key,.8)
             label('%02d'%(i+1),-47,y-1.9,z+2.35,5.6,ivory,'CENTER')
             lamp(-31,y,.1)
-            ticket(16,y,.3,79,12.7)
+            ticket(16,y,.3,79,15.6)
         else:
             x = -39
             disc(x,y,.1,7.2,.44,rubber)
@@ -308,22 +319,26 @@ def card(x,y,z,index,buff):
     strip(-93,93,0,20)
     strip(-93,-88,20,60)
     strip(88,93,20,60)
+    # 80-column stock, .055 by .125 inch punches on .250 inch rows.
+    # Reserve the upper field for a handwritten legend on this index card.
+    hole_w, hole_h = .055*25.4, .125*25.4
+    gap = (2.2-hole_w)/2
     for col in range(80):
         a = -88+col*2.2
-        high = 22+((17*col+col//3+index)%10)*3.7
+        high = 21+((17*col+col//3+index)%6)*6.35
         if (col+index)%7 == 1:
             strip(a,a+2.2,20,60)
         else:
             strip(a,a+2.2,20,high)
-            strip(a,a+.55,high,high+3)
-            strip(a+1.65,a+2.2,high,high+3)
-            strip(a,a+2.2,high+3,60)
+            strip(a,a+gap,high,high+hole_h)
+            strip(a+2.2-gap,a+2.2,high,high+hole_h)
+            strip(a,a+2.2,high+hole_h,60)
     strip(-93,93,60,74)
     quad((-93,74),(93,74),(93,82),(-85,82))
     mesh('Punched card',verts,faces,buff,False)
     slab('Registration rule',x,y+61,z+.08,184,.42,.09,ink,.02)
-    for j in range(10):
-        label(str(j),x-91,y+21.9+j*3.7,z+.06,2.25,ink)
+    for j in range(6):
+        label(str(9-j),x-91,y+21.55+j*6.35,z+.06,2.65,ink)
     for j in range(8):
         label('1  2  3  4  5  6  7  8  9  0',x-88+j*22,y+58,z+.06,1.53,ink)
     slab('Sort mark',x+85,y+71,z+.09,6,20,.14,amber,.05)

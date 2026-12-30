@@ -37,8 +37,9 @@ function context(event){
 }
 ipcMain.handle('info',event=>{
   const state=context(event);
-  if(state)return {cwd:state.cwd,monaco:require('./monaco.cjs'),screenReader:app.isAccessibilitySupportEnabled(),startup:state.startup};
+  if(state)return {cwd:state.cwd,home:state.cwd===os.homedir(),monaco:require('./monaco.cjs'),screenReader:app.isAccessibilitySupportEnabled(),startup:state.startup};
 });
+ipcMain.handle('session-folder',(event,tab,serial)=>context(event)?.sessions.get(tab)?.folder(serial));
 // Renderers publish display metadata only. PTYs stay owned by their window.
 ipcMain.on('sessions-publish',(event,overview)=>{
   const state=context(event);
@@ -49,6 +50,7 @@ ipcMain.on('sessions-publish',(event,overview)=>{
     if(!shell||item.serial!==shell.serial||typeof item.title!=='string'||
        !['starting','live','exited'].includes(item.mode))continue;
     tabs.push({key:item.key,serial:item.serial,title:item.title.slice(0,120),mode:item.mode,
+      name:typeof item.name==='string'?item.name.slice(0,144):'',
       active:item.active===true,unread:item.unread===true,attention:item.attention===true});
   }
   const next={model:overview.model,tabs};
@@ -286,6 +288,7 @@ app.whenReady().then(()=>{
     {label:'Session',submenu:[
       command('New tab','CmdOrCtrl+T','new-tab'),command('Close tab','CmdOrCtrl+W','close-tab'),
       command('Previous tab','CmdOrCtrl+Shift+[','previous-tab'),command('Next tab','CmdOrCtrl+Shift+]','next-tab'),
+      command('Rename session…','CmdOrCtrl+Shift+R','rename-session'),
       command('All sessions…','CmdOrCtrl+Shift+K','all-sessions'),
       {type:'separator'},{label:'New window',accelerator:'CmdOrCtrl+N',click:create},
       {label:'New window in folder…',accelerator:'CmdOrCtrl+O',click:()=>openFolder(current())},

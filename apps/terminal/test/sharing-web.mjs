@@ -106,6 +106,12 @@ try{
   assert.ok(bounds.x>=0&&bounds.x+bounds.width<=320&&bounds.y+bounds.height<=540,JSON.stringify(bounds));
   await page.click('#view-options');
   await page.click('#new-tab');
+  await page.keyboard.type('cd demos');await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>document.querySelector('#current-title').textContent==='demos');
+  await page.click('#session-toggle');await page.click('#rename-session');
+  await page.fill('#session-name','Demo tape');
+  await page.press('#session-name','Enter');
+  await page.waitForFunction(()=>document.querySelector('#current-title').textContent==='Demo tape');
   await page.click('#stack-trigger');
   await page.waitForSelector('#stack:is(.peek,.list)');
   await page.click('#spines [data-tab-key="1"]');
@@ -118,6 +124,7 @@ try{
     await page.waitForSelector('#stack.placed[data-model="'+id+'"]');
     await page.click('#spines [data-tab-key="2"]');
     await page.waitForSelector('#spines [data-tab-key="2"][aria-current=true]');
+    assert.equal(await page.textContent('#current-title'),'Demo tape');
     await page.click('#spines [data-tab-key="1"]');
     await page.waitForSelector('#spines [data-tab-key="1"][aria-current=true]');
   }

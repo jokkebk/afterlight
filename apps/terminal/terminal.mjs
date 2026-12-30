@@ -5,6 +5,7 @@ import {keyboard} from '../../lib/crt/cabinets/keyboard.mjs';
 import {layoutVideo,video} from './video.mjs';
 import {display} from './display.mjs';
 import {sessionStack} from './stack.mjs';
+import {appTitle,cleanName,genericApp,leaf,locationName,nameSessions} from './session-names.mjs';
 import {machineCards} from './card.mjs';
 import {explorer} from './explorer.mjs';
 
@@ -136,7 +137,7 @@ for(const [button,panel] of panels)button.onclick=()=>{
   const opening=panel.hidden;
   menu(opening?panel:null);
   if(!opening)term.focus();
-  else if(panel===session)$(browserDemo?'end':'open').focus();
+  else if(panel===session)$('rename-session').focus();
   else (quality.offsetWidth?quality:$('view-options')).focus();
   show();
 };
@@ -151,7 +152,7 @@ window.addEventListener('pointerdown',e=>{
   if(!deck.contains(e.target)&&!$('stack').contains(e.target))hide();
 },true);
 window.addEventListener('keydown',e=>{
-  if($('explorer').open||$('machine-dialog').open||$('sessions-dialog').open)return;
+  if(document.querySelector('dialog[open]'))return;
   if(stack?.key(e)){e.preventDefault();e.stopPropagation();return;}
   if(e.metaKey&&e.shiftKey&&e.code==='KeyE'){
     e.preventDefault();openThemes('discover');return;
@@ -244,6 +245,53 @@ function cycle(direction){
   const all=[...shells.values()];
   activate(all[(all.indexOf(tab)+direction+all.length)%all.length]);
 }
+const renameDialog=$('rename-dialog'),nameField=$('session-name');
+let editing;
+function rename(s){
+  if(!s||document.querySelector('dialog[open]'))return;
+  menu();stack.dismiss();hide();
+  editing=s;
+  $('rename-title').textContent='Rename session '+s.key;
+  $('automatic-name').textContent='Automatic · '+s.automatic;
+  nameField.value=(s.alias||s.automatic).slice(0,nameField.maxLength);
+  renameDialog.showModal();nameField.select();
+}
+function setName(name){
+  if(editing&&shells.get(editing.key)===editing){
+    editing.alias=cleanName(name);
+    publishSessions();
+  }
+  renameDialog.close();
+}
+$('rename-session').onclick=()=>rename(tab);
+$('rename-form').onsubmit=e=>{e.preventDefault();setName(nameField.value);};
+$('use-automatic').onclick=()=>setName('');
+$('rename-cancel').onclick=()=>renameDialog.close();
+renameDialog.onclose=()=>{editing=null;nameField.value='';term.focus();};
+
+function trackName(s){
+  s.term.parser.registerOscHandler(7,data=>{
+    const folder=locationName(data);
+    if(folder!==undefined){
+      s.reported=true;
+      if(s.folder!==folder){s.folder=folder;publishSessions();}
+    }
+    return true;
+  });
+  s.term.onTitleChange(value=>{
+    const title=appTitle(value);
+    if(s.title===title)return;
+    s.title=title;
+    publishSessions();
+    if(!genericApp(title)||s.reported||!desktop.sessionFolder)return;
+    const id=s.id;
+    desktop.sessionFolder(s.key,id).then(folder=>{
+      if(folder===undefined||s.reported||s.id!==id||shells.get(s.key)!==s)return;
+      s.folder=cleanName(folder);
+      publishSessions();
+    }).catch(()=>{}); // Keep the starting folder when the OS can't report it.
+  });
+}
 async function launch(s){
   if(!['loading','exited'].includes(s.mode))return;
   status(s,'starting','Starting…');
@@ -266,12 +314,12 @@ function newTab(){
   t.loadAddon(new Unicode11Addon());t.unicode.activeVersion='11';
   t.options.screenReaderMode=info.screenReader;
   const pane=document.createElement('div');
-  const s={key:++serial,term:t,mode:'loading',text:'Starting…',pane};
+  const s={key:++serial,term:t,mode:'loading',text:'Starting…',pane,folder:info.home?'':leaf(info.cwd)};
   pane.className='shell-pane';pane.dataset.tabKey=s.key;
   shells.set(s.key,s);
   mount.append(pane);t.open(pane);
   t.onResize(({cols,rows})=>{if(s.mode==='live')desktop.resize(s.key,s.id,cols,rows);});
-  t.onTitleChange(title=>{s.title=title.slice(0,120);status(s,s.mode,s.text);});
+  trackName(s);
   t.onBell(()=>{if(s!==tab||!document.hasFocus()){s.attention=true;publishSessions();}});
   t.onBinary(data=>{if(s.mode==='live')desktop.input(s.key,s.id,data,true);});
   t.onData(data=>{
@@ -306,6 +354,7 @@ desktop.listen(message=>{
     case 'picture':openThemes('gallery');return;
     case 'settings':if(!$('explorer').open){show();$('view-options').click();}return;
     case 'new-tab':newTab();return;
+    case 'rename-session':rename(tab);return;
     case 'close-tab':desktop.close(tab.key);return;
     case 'next-tab':cycle(1);return;
     case 'previous-tab':cycle(-1);return;
@@ -320,11 +369,12 @@ desktop.listen(message=>{
   if(!s)return;
   const t=s.term;
   if(message.kind==='removed'){
+    if(editing===s)renameDialog.close();
     if(tab===s)cycle(shells.size>1&&s.key===[...shells.keys()][0]?1:-1);
     shells.delete(s.key);
     t.dispose();s.pane.remove();publishSessions();term.focus();
   }else if(message.kind==='started'){
-    s.id=message.id;
+    s.id=message.id;s.title='';s.folder=info.home?'':leaf(info.cwd);s.reported=false;
     status(s,'live','Shell');
     desktop.resize(s.key,s.id,t.cols,t.rows);
   }else if(message.id===s.id&&message.kind==='data'){
@@ -334,7 +384,7 @@ desktop.listen(message=>{
     s.mode='draining';
     t.write('',()=>{
       status(s,'exited','Shell · '+(message.signal?'signal '+message.signal:'exit '+message.exitCode));
-      if(tab===s){show();menu(session);$('end').focus();}
+      if(tab===s&&!renameDialog.open){show();menu(session);$('end').focus();}
     });
   }
 });
@@ -385,7 +435,7 @@ await prepareFonts(info.monaco);
 $('folder').textContent=$('folder').title=info.cwd;
 $('open').disabled=browserDemo;
 stack=sessionStack({
-  current:()=>tab,shells,activate,
+  current:()=>tab,shells,activate,rename,
   expose:()=>{menu();show();},
   busy:()=>menuOpen()||term.hasSelection()||term.modes.mouseTrackingMode!=='none'
 });
@@ -475,10 +525,12 @@ $('machine-save-form').onsubmit=async event=>{
 };
 // Only compact labels and state cross the window boundary; never terminal text.
 function publishSessions(){
+  nameSessions(shells);
+  if(editing)$('automatic-name').textContent='Automatic · '+editing.automatic;
   stack?.layout();
   if(browserDemo||!info||!desktop.sessionsPublish)return;
   desktop.sessionsPublish({model:monitor.value,tabs:[...shells.values()].filter(s=>Number.isSafeInteger(s.id)).map(s=>({
-    key:s.key,serial:s.id,title:s.title||'',mode:s.mode==='exited'?'exited':s.mode==='live'?'live':'starting',
+    key:s.key,serial:s.id,title:s.title||'',name:s.name,mode:s.mode==='exited'?'exited':s.mode==='live'?'live':'starting',
     active:s===tab,unread:!!s.unread,attention:!!s.attention
   }))});
 }
@@ -492,7 +544,7 @@ function renderSessions(){
   const focused=document.activeElement?.dataset.session;
   sessionsList.replaceChildren();
   for(const group of sessionsSnapshot){
-    const tabs=group.tabs.filter(s=>(group.label+' '+group.model+' '+s.title+' tab '+s.key).toLocaleLowerCase().includes(query));
+    const tabs=group.tabs.filter(s=>(group.label+' '+group.model+' '+s.name+' '+s.title+' tab '+s.key).toLocaleLowerCase().includes(query));
     if(!tabs.length)continue;
     const section=document.createElement('section'),heading=document.createElement('div'),image=document.createElement('img');
     const label=document.createElement('strong');
@@ -503,8 +555,8 @@ function renderSessions(){
       const button=document.createElement('button'),name=document.createElement('span'),detail=document.createElement('span');
       button.type='button';button.className='session-entry';
       button.dataset.session=group.id+':'+s.key+':'+s.serial;
-      name.textContent='Tab '+String(s.key).padStart(2,'0');
-      detail.textContent=[s.title||'Shell',s.active?'Active':'',s.unread?'Unread output':'',s.attention?'Bell':'',s.mode==='exited'?'Exited':s.mode==='starting'?'Starting':''].filter(Boolean).join(' · ');
+      name.textContent=s.name||s.title||'Shell';
+      detail.textContent=['Tab '+String(s.key).padStart(2,'0'),s.title!==s.name?s.title:'',s.active?'Active':'',s.unread?'Unread output':'',s.attention?'Bell':'',s.mode==='exited'?'Exited':s.mode==='starting'?'Starting':''].filter(Boolean).join(' · ');
       button.append(name,detail);button.onclick=async()=>{
         const ok=await desktop.sessionsFocus(group.id,s.key,s.serial);
         if(ok)sessionsDialog.close();
@@ -518,7 +570,7 @@ function renderSessions(){
   if(focused)for(const button of sessionsList.querySelectorAll('button'))if(button.dataset.session===focused){button.focus();break;}
 }
 async function openSessions(){
-  if(browserDemo||sessionsDialog.open||machineDialog.open||$('explorer').open)return;
+  if(browserDemo||document.querySelector('dialog[open]'))return;
   menu();hide();$('sessions-error').textContent='';$('sessions-search').value='';
   sessionsDialog.showModal();$('sessions-search').focus();
   try{sessionsSnapshot=await desktop.sessionsWatch(true);if(sessionsDialog.open)renderSessions();

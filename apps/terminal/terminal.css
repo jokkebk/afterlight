@@ -35,12 +35,12 @@ body:not([data-view=clean]) #deck .key-audio{display:flex}
 :is(#options,#session-panel) button{width:100%;margin-top:5px;padding:8px 10px}
 #session-panel button[hidden]{display:none}
 #session-panel #end{color:#ffcca0}
-#machine-dialog{width:min(460px,90vw);max-height:80vh;box-sizing:border-box;overflow:auto;
+:is(#machine-dialog,#rename-dialog){width:min(460px,90vw);max-height:80vh;box-sizing:border-box;overflow:auto;
   color:#ece9d9;background:#191c19;border:1px solid #494b40;border-radius:14px;
   padding:22px;box-shadow:0 22px 110px #000b;font:14px/1.5 system-ui}
-#machine-dialog::backdrop{background:#040705d9;backdrop-filter:blur(8px)}
-#machine-dialog h2{margin:0 0 16px;font:24px Georgia,serif}
-#machine-dialog :is(button,input:not([type=checkbox])){background:#292d26;color:inherit;border:1px solid #484e42;
+:is(#machine-dialog,#rename-dialog)::backdrop{background:#040705d9;backdrop-filter:blur(8px)}
+:is(#machine-dialog,#rename-dialog) h2{margin:0 0 16px;font:24px Georgia,serif}
+:is(#machine-dialog,#rename-dialog) :is(button,input:not([type=checkbox])){background:#292d26;color:inherit;border:1px solid #484e42;
   border-radius:7px;font:inherit;padding:8px 10px}
 #machine-save-form:not([hidden]){display:grid;gap:12px;margin-bottom:14px}
 #machine-save-form label{display:flex;align-items:center;gap:8px}
@@ -48,6 +48,19 @@ body:not([data-view=clean]) #deck .key-audio{display:flex}
 #machine-list>div{display:flex;gap:8px;margin-bottom:8px}
 #machine-list>div button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
 #machine-error{color:#ffcca0}
+#rename-form{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#automatic-name{margin:0 0 12px;color:#c6cabd;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#rename-form div{display:flex;gap:7px;flex-wrap:wrap}
+#use-automatic{margin-right:auto}
+#rename-dialog button[type=submit]{background:#e5c799;color:#23231d}
+#rename-dialog :is(input,button):focus-visible{outline:2px solid #f6d29e;outline-offset:2px}
+#rename-dialog button:hover{border-color:var(--accent)}
+body[data-platform=browser] #rename-session kbd{display:none}
+@media(max-width:390px){
+  #rename-dialog{padding:16px}
+  #rename-form div button{padding-inline:7px;font-size:13px}
+  #rename-form div{justify-content:flex-end}
+}
 #sessions-dialog{width:min(720px,92vw);max-height:85vh;box-sizing:border-box;overflow:auto;
   color:#ece9d9;background:#191c19;border:1px solid #494b40;border-radius:14px;
   padding:22px;box-shadow:0 22px 110px #000b;font:14px/1.45 system-ui}

@@ -42,6 +42,13 @@ try{
   assert.match(await first.locator('#sessions-list').innerText(),/Playroom/);
   assert.ok(await first.locator('#sessions-list .session-entry').evaluateAll(entries=>
     entries.every(e=>getComputedStyle(e).backgroundImage.includes('linear-gradient'))));
+  await second.evaluate(()=>document.querySelector('#rename-session').click());
+  await second.fill('#session-name','Migration review');
+  await second.press('#session-name','Enter');
+  await first.waitForFunction(()=>document.querySelector('#sessions-list').textContent.includes('Migration review'));
+  await first.locator('#sessions-search').fill('migration');
+  assert.equal(await first.locator('#sessions-list .session-entry').count(),1);
+  await first.locator('#sessions-search').fill('');
   if(process.env.SESSIONS_SCREENSHOT)await first.screenshot({path:process.env.SESSIONS_SCREENSHOT});
   await first.locator('#sessions-search').fill('Playroom');
   assert.equal(await first.locator('#sessions-list .session-entry').count(),2);
@@ -70,6 +77,14 @@ try{
   assert.equal(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().find(w=>w.getTitle().includes('Playroom')).isMinimized()),false);
   const after=await app.evaluate(({app})=>({resizes:app.testResizeCount,launch:app.testLaunch}));
   assert.deepEqual(after,before);
+  await second.evaluate(()=>document.querySelector('#deck').classList.add('shown'));
+  await second.click('#stack-trigger',{button:'right'});
+  await second.fill('#session-name','Build history');
+  await second.press('#session-name','Enter');
+  await first.evaluate(()=>document.querySelector('#all-sessions').click());
+  await first.fill('#sessions-search','Logs');
+  await first.waitForFunction(()=>document.querySelector('#sessions-list').textContent.includes('Build history'));
+  await first.click('#sessions-close');
   await second.evaluate(t=>desktop.input(t.key,t.serial,'exit\r'),target);
   await second.waitForFunction(()=>document.querySelector('#end').textContent==='Restart shell');
   await second.evaluate(()=>document.querySelector('#end').click());
@@ -77,7 +92,7 @@ try{
   assert.equal(await first.evaluate(x=>desktop.sessionsFocus(x.id,x.key,x.serial),{id:group.id,key:target.key,serial:target.serial}),false);
   await first.waitForFunction(async()=>{
     const groups=await desktop.sessionsWatch(true),tab=groups.find(g=>g.label.startsWith('Playroom'))?.tabs.find(t=>t.key===1);
-    return tab&&tab.serial>1&&tab.mode==='live';
+    return tab&&tab.serial>1&&tab.mode==='live'&&tab.name==='Build history'&&!tab.title;
   });
   await first.evaluate(()=>document.querySelector('#all-sessions').click());
   await first.waitForFunction(()=>document.querySelectorAll('#sessions-list .session-group').length===2);

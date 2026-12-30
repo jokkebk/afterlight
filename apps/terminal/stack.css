@@ -29,6 +29,8 @@ body.desk .stage{translate:var(--stack-offset,0) 0}
 }
 #stack:not(.list) #spines button[aria-current=true]{font-weight:650}
 #spines span{overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate;flex:1}
+#spines span.wrapped{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 #spines i{width:1.04em;flex:none;font:900 .82em/1 system-ui;text-align:center;color:#983713}
 #spines b{font:600 .75em/1 ui-monospace,monospace;color:#715d49;margin-right:.55em}
 #stack[data-model=mac-128k] #spines button{font-family:Geneva,Arial,sans-serif}

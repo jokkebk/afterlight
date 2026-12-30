@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
+const {execFile}=require('node:child_process');
 const pty = require('node-pty');
 
 const root = path.resolve(__dirname, '../..');
@@ -38,6 +39,7 @@ class Session {
   }
   start(cwd,cols,rows) {
     if(this.child||!validGrid(cols,rows)||!fs.statSync(cwd).isDirectory())throw Error('Invalid terminal launch');
+    this.nextLookup=0;
     const id=++this.serial;
     const child=pty.spawn(shell,['-l'],{
       cols,rows,cwd,name:'xterm-256color',env:environment()
@@ -58,6 +60,18 @@ class Session {
       this.child=null;
       this.send({kind:'exited',id,exitCode,signal});
     });
+  }
+  // Only for generic app titles on shells without OSC 7. The caller cannot
+  // supply a PID, path or program. Never inspect argv or a list of open files.
+  async folder(id) {
+    const child=this.child;
+    if(process.platform!=='darwin'||!child||id!==this.serial||Date.now()<this.nextLookup)return;
+    this.nextLookup=Date.now()+5000;
+    const args=['-nP','-a','-p',String(child.pid),'-d','cwd','-F0n'];
+    const dir=await new Promise(resolve=>execFile('/usr/sbin/lsof',args,
+      {timeout:1200,maxBuffer:16384,env:{PATH:'/usr/bin:/bin',LC_ALL:'en_US.UTF-8'}},
+      (error,out)=>resolve(!error&&out.match(/\0n(\/[^\0]*)\0/)?.[1])));
+    if(dir&&this.child===child)return dir===os.homedir()?'':path.basename(dir)||'/';
   }
   input(id,data,binary=false) {
     if(this.child&&id===this.serial&&typeof data==='string'&&data.length<=65536){

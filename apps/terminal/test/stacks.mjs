@@ -1,7 +1,7 @@
 // Physical session stacks in a temporary Electron profile and home.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const {_electron}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
@@ -93,6 +93,51 @@ try{
   await page.waitForTimeout(250);
   const group=(await page.evaluate(()=>desktop.sessionsWatch(true)))[0];
   const send=(key,data)=>page.evaluate(([s,d])=>desktop.input(s.key,s.serial,d),[group.tabs.find(s=>s.key===key),data]);
+  // Four real login shells, identical synthetic app titles, no Claude process.
+  await change('dec-vt100');await geometry('dec-vt100',4,true);
+  const beforeNames=await resizes();
+  for(const name of ['afterlight','storefront','työpöytä'])mkdirSync(join(dir,name));
+  for(const [i,name] of ['afterlight','storefront','afterlight','työpöytä'].entries())
+    await send(i+1,"cd ~/"+name+" && printf '\\033]0;✳ Claude Code\\007'\r");
+  await page.waitForFunction(()=>document.querySelector('#current-title').textContent==='storefront'&&
+    document.querySelector('#spines [data-tab-key="3"]').getAttribute('aria-label').includes('3 · afterlight')&&
+    document.querySelector('#spines [data-tab-key="4"]').textContent.includes('työpöytä'));
+  const snapshot=async()=>(await page.evaluate(()=>desktop.sessionsWatch(true)))[0].tabs.map(s=>s.name);
+  assert.deepEqual(await snapshot(),['1 · afterlight','storefront','3 · afterlight','työpöytä']);
+  await page.mouse.move(10,220);await screenshot('automatic');
+  const rename=async(key,name)=>{
+    await page.click('#spines [data-tab-key="'+key+'"]',{button:'right'});
+    await page.fill('#session-name',name);
+    if(key===3)await screenshot('rename');
+    await page.press('#session-name','Enter');
+    await page.waitForSelector('#rename-dialog',{state:'hidden'});
+  };
+  await rename(3,'Fix terminal paste handling');
+  await selected(2);
+  await send(3,"printf '\\033]2;✻ Another task · Claude Code\\007'\r");
+  await page.waitForFunction(()=>
+    document.querySelector('#spines [data-tab-key="3"]').getAttribute('aria-label').includes('Another task'));
+  assert.equal((await snapshot())[2],'Fix terminal paste handling');
+  assert.equal(await page.locator('#spines [data-tab-key="3"] .wrapped').count(),1);
+  await rename(2,'Checkout redesign');
+  await page.mouse.move(10,220);await screenshot('names');
+  await page.click('#spines [data-tab-key="3"]',{button:'right'});
+  await page.fill('#session-name','Discard');
+  await escape();
+  assert.equal((await snapshot())[2],'Fix terminal paste handling');
+  await page.focus('#spines [data-tab-key="3"]');await page.keyboard.press('F2');
+  await page.click('#use-automatic');
+  assert.equal((await snapshot())[2],'Another task');
+  await action('rename-session');await page.fill('#session-name','  ');await page.press('#session-name','Enter');
+  assert.equal((await snapshot())[1],'storefront');
+  await send(2,"printf '\\033]7;file://remote/work/Remote%%20repo\\007'\r");
+  await page.waitForFunction(()=>document.querySelector('#current-title').textContent==='Remote repo');
+  await page.waitForFunction(()=>document.activeElement.tagName==='TEXTAREA');
+  assert.equal(await resizes(),beforeNames);
+  for(const [i,name] of ['Afterlight','Build docs','Tests','Scratch'].entries())
+    await send(i+1,"printf '\\033]0;"+name+"\\007'\r");
+  await page.waitForFunction(()=>document.querySelector('#spines [data-tab-key="3"] span').textContent==='Tests');
+  console.log('Same-title shells, real folders, manual override, two-line DEC label, reset and focus passed.');
   await send(3,"printf '\\007'\r");
   await page.waitForSelector('#spines [data-tab-key="3"][data-mark="!"]');
   for(const id of machines){

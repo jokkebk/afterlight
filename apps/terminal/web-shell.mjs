@@ -156,7 +156,10 @@ export function createBrowserHost() {
           if(result.error){output(s,name+': '+target+': '+result.error);continue;}
           const {path}=result, text=files.get(path);
           if(name==='cd'){
-            if(text===null)s.cwd=path;
+            if(text===null){
+              s.cwd=path;
+              write(s,'\x1b]7;file://localhost'+encodeURI(path)+'\x07');
+            }
             else output(s,'cd: '+target+': Not a directory');
           }else if(name==='cat'){
             output(s,text===null?'cat: '+target+': Is a directory':text);

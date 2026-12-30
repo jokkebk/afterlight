@@ -4,7 +4,7 @@ const element=id=>document.getElementById(id);
 function describe(s){
   const flags=[s.active&&'Active',s.attention&&'Bell',s.unread&&'Unread output',
     s.mode==='exited'?'Exited':s.mode!=='live'?'Starting':''].filter(Boolean);
-  return ['Tab '+s.key,s.title,...flags].join(' · ');
+  return ['Tab '+s.key,s.name,s.title!==s.name&&s.title,...flags].filter(Boolean).join(' · ');
 }
 function mark(s){
   if(s.attention)return '!';
@@ -15,7 +15,7 @@ function mark(s){
 }
 
 // Project this window's existing tabs. A peek uses the same buttons as the desk.
-export function sessionStack({current,shells,activate,expose,busy}){
+export function sessionStack({current,shells,activate,rename,expose,busy}){
   const root=element('stack'),media=element('media'),spines=element('spines'),detail=element('stack-detail');
   const more=element('stack-more'),trigger=element('stack-trigger'),enabled=element('show-stack');
   const picture=document.querySelector('.picture'),viewport=document.querySelector('.viewport');
@@ -81,6 +81,7 @@ export function sessionStack({current,shells,activate,expose,busy}){
     enter=setTimeout(()=>{if(!busy()&&trigger.matches(':hover'))open(false);},190);
   };
   trigger.onfocus=()=>{if(trigger.matches(':focus-visible')&&!opened)open(false);};
+  trigger.oncontextmenu=e=>{e.preventDefault();rename(current());};
   trigger.onclick=e=>{
     if(pinned){exit();return;}
     open(true);
@@ -114,6 +115,10 @@ export function sessionStack({current,shells,activate,expose,busy}){
       if(opened&&!['Meta','Shift','Alt','Control'].includes(e.key))dismiss();
       return false;
     }
+    if(e.key==='F2'&&e.target.dataset.tabKey){
+      rename(shells.get(Number(e.target.dataset.tabKey)));
+      return true;
+    }
     if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
       const buttons=[...root.querySelectorAll('button:not([hidden])')];
       const i=buttons.indexOf(e.target),n=buttons.length;
@@ -135,6 +140,9 @@ export function sessionStack({current,shells,activate,expose,busy}){
     b.type='button';
     b.append(document.createElement('b'),document.createElement('span'),document.createElement('i'));
     b.onclick=()=>{const s=shells.get(Number(b.dataset.tabKey));if(s)activate(s);};
+    b.oncontextmenu=e=>{e.preventDefault();rename(shells.get(Number(b.dataset.tabKey)));};
+    b.setAttribute('aria-keyshortcuts','F2');
+    b.setAttribute('aria-description','Right-click or press F2 to rename');
     b.onpointerenter=b.onfocus=()=>showDetail(b);
     b.onpointerleave=()=>{if(!b.matches(':focus-visible'))detail.hidden=true;};
     b.onblur=()=>{detail.hidden=true;};
@@ -144,7 +152,7 @@ export function sessionStack({current,shells,activate,expose,busy}){
   function render(){
     frame=0;
     const all=Array.from(shells.values(),s=>({
-      key:s.key,title:s.title?.trim()||'Shell',mode:s.mode,active:s===current(),
+      key:s.key,name:s.name,title:s.title,numbered:s.numbered,automatic:s.automatic,mode:s.mode,active:s===current(),
       attention:s.attention,unread:s.unread
     }));
     const alert=all.some(s=>s.attention)?'!':all.some(s=>s.unread)?'◆':'';
@@ -152,9 +160,9 @@ export function sessionStack({current,shells,activate,expose,busy}){
     const active=all.find(s=>s.active);
     if(!active)return;
     element('stack-count').textContent=all.length+alert;
-    title.textContent=active.mode==='exited'?'Exited':active.title;
+    title.textContent=active.name;
     trigger.dataset.tabKey=active.key;
-    trigger.title=describe(active)+' · Session stack (⇧⌘J)';
+    trigger.title=describe(active)+' · Session stack (⇧⌘J) · Right-click to rename';
     close.disabled=all.length===1;
     close.setAttribute('aria-label','Close tab '+active.key);
     trigger.setAttribute('aria-label',describe(active)+', '+all.length+(all.length===1?' session':' sessions')+' in this window'+
@@ -197,8 +205,11 @@ export function sessionStack({current,shells,activate,expose,busy}){
       b.setAttribute('aria-current',String(s.active));
       b.setAttribute('aria-label',describe(s));
       b.children[0].textContent=String(s.key).padStart(2,'0');
-      b.children[1].textContent=list?describe(s):s.title;
-      b.children[0].hidden=(id==='dec-vt100'&&i+1===s.key)||s.key>99;
+      const printed=id==='dec-vt100'&&i+1===s.key;
+      const label=b.children[1];
+      label.classList.remove('wrapped');
+      label.textContent=list?describe(s):s.numbered&&printed?s.automatic:s.name;
+      b.children[0].hidden=printed||s.numbered||s.key>99;
       b.children[2].textContent=mark(s);
       if(list)b.removeAttribute('style');
       else{
@@ -207,8 +218,17 @@ export function sessionStack({current,shells,activate,expose,busy}){
         const hit=Math.min(space.pitch,gap(i-1),gap(i+1));
         const font=Math.min(15,Math.max(11,Math.floor(hit*.485)));
         b.style.cssText=`top:${center-hit/2}px;height:${hit}px;padding-left:${left}px;padding-right:${right}px;font-size:${font}px`;
-        // Let long titles use the index margin before truncating them.
-        if(!b.children[0].hidden&&b.children[1].scrollWidth>b.children[1].clientWidth)b.children[0].hidden=true;
+        // Keep short labels large. Try the index margin, then a smaller
+        // single line. Only DEC's tall paper slips can fit two full lines.
+        const overflow=()=>label.scrollWidth>label.clientWidth;
+        if(!b.children[0].hidden&&overflow())b.children[0].hidden=true;
+        if(overflow()){
+          b.style.fontSize=Math.max(11,font-2)+'px';
+          if(id==='dec-vt100'&&hit>=25.5&&overflow()){
+            b.style.fontSize=Math.min(13,Math.floor(hit*.78)/2)+'px';
+            label.classList.add('wrapped');
+          }
+        }
         if(b.matches(':focus,:hover'))showDetail(b);
       }
     });

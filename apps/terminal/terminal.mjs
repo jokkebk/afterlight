@@ -13,7 +13,7 @@ const {desktop}=window;
 const browserDemo=document.body.dataset.platform==='browser';
 const views=['clean','desk','tube','focus','flat'];
 const board=$('keyboard'),monitor=$('monitor'),mount=$('terminal');
-const deck=$('deck'),tabs=$('tabs'),options=$('options'),pin=$('pin');
+const deck=$('deck'),options=$('options'),pin=$('pin');
 const session=$('session-panel');
 const panels=new Map([[$('session-toggle'),session],[$('view-options'),options]]);
 const shells=new Map(),held=new Set();
@@ -223,9 +223,6 @@ mount.onfocus=()=>term.focus();
 
 function status(s,mode,text){
   s.mode=mode;s.text=text;
-  s.wrap.classList.toggle('exited',mode==='exited');
-  s.label.textContent=mode==='exited'?'Exited':s.title||'Shell';
-  s.button.title=s.title||info.cwd;
   publishSessions();
   if(s!==tab)return;
   $('status').textContent=text;
@@ -235,14 +232,12 @@ function status(s,mode,text){
 function activate(s){
   stack?.dismiss();
   if(s!==tab){
-    if(tab){tab.pane.hidden=true;tab.button.setAttribute('aria-selected','false');}
+    if(tab)tab.pane.hidden=true;
     tab=s;term=s.term;s.pane.hidden=false;
-    s.button.setAttribute('aria-selected','true');
     if(crt){clearModifiers();crt.attach(term);fit();}
     status(s,s.mode,s.text);
   }
   s.unread=false;s.attention=false;publishSessions();
-  s.button.scrollIntoView({block:'nearest',inline:'nearest'});
   term.focus();show();
 }
 function cycle(direction){
@@ -270,24 +265,10 @@ function newTab(){
 });
   t.loadAddon(new Unicode11Addon());t.unicode.activeVersion='11';
   t.options.screenReaderMode=info.screenReader;
-  const pane=document.createElement('div'),wrap=document.createElement('div');
-  const button=document.createElement('button'),label=document.createElement('span'),close=document.createElement('button');
-  const s={key:++serial,term:t,mode:'loading',text:'Starting…',pane,wrap,button,label};
+  const pane=document.createElement('div');
+  const s={key:++serial,term:t,mode:'loading',text:'Starting…',pane};
+  pane.className='shell-pane';pane.dataset.tabKey=s.key;
   shells.set(s.key,s);
-  const number=document.createElement('span');
-  number.className='tab-no';number.textContent=String(s.key).padStart(2,'0');
-  label.className='tab-title';
-  wrap.className='tab';button.setAttribute('role','tab');button.append(number,label);
-  button.onclick=()=>activate(s);
-  button.onkeydown=e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-      e.preventDefault();cycle(e.key==='ArrowRight'?1:-1);tab.button.focus();
-    }
-  };
-  close.className='close-tab';close.textContent='×';close.title='Close tab';
-  close.setAttribute('aria-label','Close tab '+s.key);
-  close.onclick=()=>{term.focus();desktop.close(s.key);};
-  wrap.append(button,close);tabs.append(wrap);
   mount.append(pane);t.open(pane);
   t.onResize(({cols,rows})=>{if(s.mode==='live')desktop.resize(s.key,s.id,cols,rows);});
   t.onTitleChange(title=>{s.title=title.slice(0,120);status(s,s.mode,s.text);});
@@ -305,7 +286,8 @@ function newTab(){
   if(crt)launch(s);
 }
 
-$('new-tab').onclick=newTab;
+$('new-tab').onclick=$('stack-add').onclick=newTab;
+document.querySelector('.close-tab').onclick=()=>{term.focus();desktop.close(tab.key);};
 $('open').onclick=async()=>{menu();await desktop.folder();term.focus();};
 $('end').onclick=()=>{
   if(tab.mode==='exited')launch(tab);
@@ -340,7 +322,7 @@ desktop.listen(message=>{
   if(message.kind==='removed'){
     if(tab===s)cycle(shells.size>1&&s.key===[...shells.keys()][0]?1:-1);
     shells.delete(s.key);
-    t.dispose();s.pane.remove();s.wrap.remove();publishSessions();term.focus();
+    t.dispose();s.pane.remove();publishSessions();term.focus();
   }else if(message.kind==='started'){
     s.id=message.id;
     status(s,'live','Shell');

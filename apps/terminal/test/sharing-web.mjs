@@ -110,7 +110,7 @@ try{
   await page.waitForSelector('#stack:is(.peek,.list)');
   await page.click('#spines [data-tab-key="1"]');
   await page.waitForSelector('#stack',{state:'hidden'});
-  assert.equal(await page.textContent('#tabs [aria-selected=true] .tab-no'),'01');
+  assert.equal(await page.getAttribute('#terminal>.shell-pane:not([hidden])','data-tab-key'),'1');
   await page.setViewportSize({width:1366,height:840});
   await page.click('#desk');
   for(const id of await page.locator('#monitor option').evaluateAll(options=>options.map(o=>o.value))){
@@ -121,7 +121,7 @@ try{
     await page.click('#spines [data-tab-key="1"]');
     await page.waitForSelector('#spines [data-tab-key="1"][aria-current=true]');
   }
-  await page.click('#tabs .tab:last-child .close-tab');
+  await page.click('.close-tab');
   await page.waitForFunction(()=>document.querySelectorAll('#spines button').length===1);
   assert.deepEqual(errors,[]);
   console.log('Browser copy, PNG download, stripped pixels, conflict, paste, drop, mobile and all seven session stacks passed');

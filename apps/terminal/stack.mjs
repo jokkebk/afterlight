@@ -1,4 +1,4 @@
-import {deskSpace,dimensions,paint} from './media.mjs';
+import {deskSpace,fitMedia,artwork} from './media.mjs';
 
 const element=id=>document.getElementById(id);
 function describe(s){
@@ -19,11 +19,30 @@ export function sessionStack({current,shells,activate,expose,busy}){
   const root=element('stack'),media=element('media'),spines=element('spines'),detail=element('stack-detail');
   const more=element('stack-more'),trigger=element('stack-trigger'),enabled=element('show-stack');
   const picture=document.querySelector('.picture'),viewport=document.querySelector('.viewport');
-  let machine,desk,opened=false,pinned=false,list=false,frame,enter,leave,lastScroll=0,art;
+  const pressed=element('pressed'),title=element('current-title'),close=document.querySelector('.close-tab');
+  let machine,desk,opened=false,pinned=false,list=false,frame,enter,leave,lastScroll=0,texture;
+  function showPlate(size){
+    if(texture?.src!==size.url){
+      const image=texture=new Image();
+      media.classList.add('loading');
+      image.onload=()=>{if(texture===image)media.classList.remove('loading');};
+      image.onerror=()=>{
+        // Keep a working local picker if a browser asset fails to load.
+        if(texture!==image)return;
+        machine=null;list=opened;layout();
+      };
+      image.src=size.url;
+    }
+    media.style.setProperty('--plate','url("'+size.url+'")');
+    media.style.setProperty('--atlas',size.atlas*size.width+'px');
+    media.style.setProperty('--front',1.4*size.width+'px');
+    pressed.hidden=!size.strip;
+    if(size.strip)pressed.style.maskImage=size.strip;
+  }
   try{enabled.checked=localStorage.getItem('afterlight.stacks')!=='off';}catch{}
   enabled.onchange=()=>{
     try{localStorage.setItem('afterlight.stacks',enabled.checked?'on':'off');}catch{}
-    art=null;dismiss();layout();
+    dismiss();layout();
   };
   function layout(){
     if(!frame)frame=requestAnimationFrame(render);
@@ -129,44 +148,49 @@ export function sessionStack({current,shells,activate,expose,busy}){
       attention:s.attention,unread:s.unread
     }));
     const alert=all.some(s=>s.attention)?'!':all.some(s=>s.unread)?'◆':'';
-    trigger.lastElementChild.textContent=all.length+alert;
-    trigger.setAttribute('aria-label',all.length+(all.length===1?' session':' sessions')+' in this window'+
+    if(!all.length){root.hidden=true;return;}
+    const active=all.find(s=>s.active);
+    if(!active)return;
+    element('stack-count').textContent=all.length+alert;
+    title.textContent=active.mode==='exited'?'Exited':active.title;
+    trigger.dataset.tabKey=active.key;
+    trigger.title=describe(active)+' · Session stack (⇧⌘J)';
+    close.disabled=all.length===1;
+    close.setAttribute('aria-label','Close tab '+active.key);
+    trigger.setAttribute('aria-label',describe(active)+', '+all.length+(all.length===1?' session':' sessions')+' in this window'+
       (alert==='!'?', bell':alert?', unread output':'')+', show session stack');
     const view=viewport.getBoundingClientRect();
     desk=enabled.checked&&machine&&document.body.dataset.view==='desk'&&
-      deskSpace(machine,picture.getBoundingClientRect(),view,!!desk);
-    root.hidden=!all.length||(!opened&&!desk);
+      deskSpace(machine,picture.getBoundingClientRect(),view,!!desk,element('keyboard').classList.contains('pad'));
+    viewport.style.setProperty('--stack-offset',(desk?.shift||0)+'px');
+    root.hidden=!opened&&!desk;
     if(root.hidden)return;
     const id=machine?.id;
     let space=desk;
     const anchor=trigger.getBoundingClientRect();
     const top=Math.max(element('deck').getBoundingClientRect().bottom+7,view.top+6),available=innerHeight-top-16;
     if(opened&&!list){
-      const width=Math.min(244,innerWidth-74),pitch=matchMedia('(pointer:coarse)').matches?46:32;
-      const max=Math.min(6,Math.floor((available-94-dimensions(id,width,pitch,0).height)/pitch));
-      if(max<1||width<140)list=true;
-      space={width,pitch,max,vx:-width*.7,vy:-width*1.6,focal:width*6};
+      const touch=matchMedia('(pointer:coarse)').matches;
+      const width=Math.min(touch?318:258,innerWidth-74);
+      space=fitMedia(id,width,available-58);
+      if(!space.max||width<140||(touch&&space.pitch<40))list=true;
     }
     const rows=list?all:all.slice(0,space.max);
-    if(!list&&!rows.some(s=>s.active))rows[rows.length-1]=all.find(s=>s.active);
+    if(!rows.includes(active))rows[rows.length-1]=active;
     const hidden=all.filter(s=>!rows.includes(s));
     more.hidden=!hidden.length;
     more.textContent='+'+hidden.length+' more'+(hidden.some(s=>s.attention)?' · Bell':hidden.some(s=>s.unread)?' · Unread':'');
-    const size=list?{width:Math.min(326,innerWidth-32)}:dimensions(id,space.width,space.pitch,rows.length);
+    const size=list?{width:Math.min(326,innerWidth-32)}:artwork(id,space,rows.length,rows.indexOf(active));
     root.className=list?'list':opened?'peek':'placed';
     root.dataset.model=id||'';
-    const x=opened?Math.max(14,Math.min(innerWidth-size.width-14,anchor.left+anchor.width/2-size.width/2)):desk.x;
+    const edge=list?14:Math.min(48,(innerWidth-size.width)/2);
+    const x=opened?Math.max(edge,Math.min(innerWidth-size.width-edge,anchor.left+anchor.width/2-size.width/2)):desk.x;
     const y=opened?Math.min(top,innerHeight-100):desk.baseline-size.height;
     root.style.cssText=`left:${Math.round(x)}px;top:${Math.round(y)}px;width:${size.width}px;max-height:${Math.max(80,available)}px`;
     media.style.height=list?'auto':size.height+'px';
-    if(!list){
-      const geometry={...size,vx:space.vx,vy:space.vy,focal:space.focal};
-      const signature=JSON.stringify([id,geometry,devicePixelRatio,rows.map(s=>[s.key,s.active])]);
-      if(art?.signature!==signature)art={signature,insets:paint(media.firstElementChild,id,geometry,rows)};
-    }
+    if(!list)showPlate(size);
     // Preserve button identity and focus through OSC title and output changes.
     while(spines.children.length>rows.length)spines.lastChild.remove();
-    const scale=size.width/180;
     rows.forEach((s,i)=>{
       const b=spines.children[i]||makeButton();
       b.dataset.tabKey=s.key;b.dataset.mark=mark(s);
@@ -174,11 +198,17 @@ export function sessionStack({current,shells,activate,expose,busy}){
       b.setAttribute('aria-label',describe(s));
       b.children[0].textContent=String(s.key).padStart(2,'0');
       b.children[1].textContent=list?describe(s):s.title;
+      b.children[0].hidden=(id==='dec-vt100'&&i+1===s.key)||s.key>99;
       b.children[2].textContent=mark(s);
       if(list)b.removeAttribute('style');
       else{
-        const [num,left,right]=art.insets[i];
-        b.style.cssText=`top:${size.top+size.pitch*i}px;height:${size.pitch}px;--num:${num*scale}px;--badge:${21*scale}px;padding-left:${left*scale}px;padding-right:${right*scale}px;font-size:${Math.max(11,Math.min(15,Math.round(size.pitch*.49)))}px`;
+        const {left,right,center}=size.labels[i];
+        const gap=j=>Math.abs(center-(size.labels[j]?.center??(center+space.pitch)));
+        const hit=Math.min(space.pitch,gap(i-1),gap(i+1));
+        const font=Math.min(15,Math.max(11,Math.floor(hit*.485)));
+        b.style.cssText=`top:${center-hit/2}px;height:${hit}px;padding-left:${left}px;padding-right:${right}px;font-size:${font}px`;
+        // Let long titles use the index margin before truncating them.
+        if(!b.children[0].hidden&&b.children[1].scrollWidth>b.children[1].clientWidth)b.children[0].hidden=true;
         if(b.matches(':focus,:hover'))showDetail(b);
       }
     });

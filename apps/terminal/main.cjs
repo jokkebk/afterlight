@@ -19,7 +19,7 @@ function sessionsChanged(){
   const snapshot=sessionSnapshot();
   for(const s of contexts.values())if(s.watching&&!s.win.isDestroyed())s.win.webContents.send('sessions-changed',snapshot);
 }
-const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.wav':'audio/wav'};
+const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.wav':'audio/wav'};
 const csp="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 async function serve(request){
   const filename=asset(request.url);

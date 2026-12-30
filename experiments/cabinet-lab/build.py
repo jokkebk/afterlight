@@ -8,7 +8,7 @@ from mathutils import Vector
 LAB=Path(__file__).resolve().parent
 ROOT=LAB.parents[1]
 p=argparse.ArgumentParser();p.add_argument('--model',default='all');p.add_argument('--stage',choices=['preview','all','basis'],default='all');p.add_argument('--samples',type=int,default=64);p.add_argument('--aspect',type=float);p.add_argument('--output',type=Path);p.add_argument('--worn',action='store_true')
-args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if __name__=='__main__' and '--' in sys.argv else [])
 MM=.001
 
 def color(hex):
@@ -603,4 +603,5 @@ def run(id):
  profile['mesh']={'vertices':sum(len(o.data.vertices) for o in sc.objects if o.type=='MESH'),'polygons':sum(len(o.data.polygons) for o in sc.objects if o.type=='MESH')}
  if profile.get('wear'):profile['wear']['scriptSha256']=hashlib.sha256((LAB/'wear.py').read_bytes()).hexdigest()
  (out/('wear-bake.json' if args.worn else 'manifest.json')).write_text(json.dumps(profile,indent=2)+'\n');print('CABINET_COMPLETE',id,profile['bake'],flush=True)
-for id in (sorted(p.stem for p in (LAB/'profiles').glob('*.json')) if args.model=='all' else [args.model]):run(id)
+if __name__=='__main__':
+ for id in (sorted(p.stem for p in (LAB/'profiles').glob('*.json')) if args.model=='all' else [args.model]):run(id)

@@ -158,3 +158,17 @@ The Aster's revised front has an inset 32 mm control strip and a narrower speake
 The optional `terminal-74` profile is a fictional 380 × 300 mm molded enclosure with a centered 318 × 238.5 mm spherical tube, recessed charcoal bezel and continuous lower moulding. A small enamel plate, green lamp, registration screws and ventilation slots match the keyboard trim. It uses the existing camera and lighting-basis contract without changing shared shaders. ELIZAI is its first consumer.
 
 Rebuild with `blender --background -t 6 --python experiments/cabinet-lab/build.py -- --model terminal-74 --samples 96`. Check just this bake with `python3 experiments/cabinet-lab/verify-bakes.py --model terminal-74 --output .build/terminal-74-bake-validation.json`. The default rebuild/verification sets for the historical labs remain unchanged. These authored dimensions and lighting studies are not physical monitor calibration.
+
+## Session accessories
+
+[accessories.py](accessories.py) builds the seven terminal accessories offline with the same Cycles studio, perspective convention and material helpers as the cabinets. The camera looks along −Z, with the origin on the desk at the centre of the accessory's front edge. The script offsets the sensor for the position beside each monitor. See the [placement and physical references](../../docs/architecture/003-saved-machines.md#physical-stacks-30-december-2026).
+
+From the repository root, rebuild the checked-in WebP plates and projected label positions with
+
+```sh
+uv run --python 3.11 --with bpy==4.5.9 --with pillow==13.0.0 python experiments/cabinet-lab/accessories.py
+```
+
+For a quick study, append `--models dec-vt100 --counts 3 --width 480 --samples 8 --dest .build/study`. The app needs only the finished assets. A full run renders six counts for each model, plus a second exposure for each VT100 and ADM-3A count with the switches engaged and lamps illuminated. The leftmost 54% of a front width in this second exposure is appended at the right of the first image. The UI masks this strip to one position and uses the same label coordinates in both states. The 1.4 front widths of the main exposure include the side walls and shadows. Allow 0.12 front widths below the contact line. Width, height and label positions in the generated projection file are expressed in front widths.
+
+The WebP images contain no user data or rendered session titles. Keyboard focus, click targets and live labels are HTML. Check the projections with `node --test apps/terminal/test/media.test.cjs` and the assembled desks with [the terminal integration tests](../../apps/terminal/README.md).

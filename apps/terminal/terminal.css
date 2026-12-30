@@ -6,7 +6,7 @@ body{overflow:hidden;--height:100dvh;--room:.92;--age:.16}
 #deck.shown,#deck:has(section:not([hidden])){visibility:visible;opacity:1}
 header button,select{color:#d7d9cf;background:#242821;border:1px solid #ffffff21;border-radius:5px;font:12px system-ui;padding:6px 12px}
 header button:hover:enabled,select:hover:enabled{color:var(--accent);border-color:#a88e6699}
-#sessions,#tabs,.views,.screen-options,.tools,.strip,.tab{display:flex;align-items:center;gap:3px}
+#sessions,.views,.screen-options,.tools,.strip{display:flex;align-items:center;gap:3px}
 #deck :is(.views,.tools,#sessions) button{display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:1px solid transparent;padding:6px;height:32px;border-radius:7px;color:#c5c6b9}
 #deck :is(.views,.tools,#sessions) button:hover{background:#ffffff10;color:#fff4d6}
 #deck svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -18,17 +18,6 @@ header button:hover:enabled,select:hover:enabled{color:var(--accent);border-colo
 #deck .views{padding:0 8px;border-inline:1px solid #ffffff20}
 #deck .views button[aria-pressed=true],#deck .tools button:is([aria-pressed=true],[aria-expanded=true]){background:#463c2d;border-color:#967043;color:#ffda99}
 .views button:not([aria-pressed=true]) span{display:none}
-#sessions,#tabs{min-width:0}
-#tabs{overflow-x:auto;max-width:min(35vw,540px);scrollbar-width:none}
-.tab{border:1px solid transparent;border-radius:8px;gap:0;flex-shrink:0}
-.tab:has([aria-selected=true]){background:#111611;border-color:#585f50}
-#deck .tab button[role=tab]{padding-left:9px;min-width:0}
-.tab button[role=tab]:before{content:'';background:#989b89;width:6px;height:6px;border-radius:100%}
-.tab button[aria-selected=true]:before{background:#adf1b1;box-shadow:0 0 7px #78ff8999}
-.tab.exited button[role=tab]:before{background:#f5ae64}
-.tab span{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#deck .tab button.close-tab{padding:3px 7px;color:#aaa99e;font-size:15px}
-.tab:only-child .close-tab{display:none!important}
 #deck .screen-options{gap:6px}
 #deck .screen-options select{border:1px solid #ffffff15;background-color:#171c18;height:31px;padding:0 7px}
 .strip{margin:0;min-height:0;flex-wrap:nowrap;user-select:none}
@@ -89,14 +78,6 @@ body:not([data-view=clean]) #deck .key-audio{display:flex}
 #meter{margin-bottom:0}
 #quality{min-width:120px}
 #deck #pin[aria-pressed=true]{color:var(--accent)}
-#deck .tab:has([aria-selected=true]) button[role=tab]{color:#eaf1dd}
-#deck .tab button[role=tab]{gap:7px}
-#deck .tab .tab-no{font:11px ui-monospace;color:#c1bba7}
-@media(max-width:925px){
-  #deck .tab:not(:only-child) .tab-title{display:none}
-  #deck #tabs .tab:not(:only-child) .close-tab{display:none}
-  #deck .tab{max-width:107px}
-}
 #options p{color:#b3b7a9;font-size:11px;margin:12px 0 0}
 main{height:100dvh;min-height:0}
 .pinned{--height:calc(100dvh - 64px)}
@@ -105,7 +86,6 @@ main{height:100dvh;min-height:0}
 @media(max-width:1110px){
  #deck{gap:5px}
  #deck .views{padding:0 4px}
- #deck .tab span{max-width:8em}
  #deck .key-audio input{width:42px}
  #deck .views span{display:none}
 }
@@ -119,14 +99,10 @@ main{height:100dvh;min-height:0}
  #deck .screen-options select{max-width:122px;padding-inline:5px;font-size:11px}
  #deck :is(.views,.tools,#sessions) button{padding-inline:4px}
  #deck .views{gap:1px}
- #deck #tabs{max-width:124px}
- #deck .tab span{max-width:6em}
 }
 @media(max-width:855px){
  #deck{gap:3px;padding-inline:5px}
- #deck .tab-title{display:none}
  #deck #display-toggle span{display:none}
- #deck #tabs{max-width:76px}
  #deck .key-audio input{width:34px}
 }
 @media(prefers-reduced-motion:reduce){#deck{transition:none}}

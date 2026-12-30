@@ -1,45 +1,69 @@
-#deck #sessions #stack-trigger{gap:3px;padding-inline:3px;min-width:42px;font:11px ui-monospace,monospace;flex:none;color:#dab888}
-#stack-trigger svg{width:15px}
+#deck #sessions #stack-trigger{gap:4px;padding-inline:5px;width:164px;flex:none;color:#dab888;background:#131711;border-color:#49493f}
+#stack-trigger svg{width:15px;flex:none}
+#stack-count{font:11px ui-monospace,monospace}
+#current-title{font:12px system-ui;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e3e1d7;padding-left:4px}
+#deck #sessions .close-tab{font-size:16px;width:24px}
+@media(max-width:1110px){#deck #sessions #stack-trigger{width:119px}}
+@media(max-width:925px){#deck #sessions #stack-trigger{width:55px}#current-title{display:none}}
 body.peeking #deck{visibility:visible;opacity:1}
 #deck #sessions #stack-trigger[aria-expanded=true]{background:#473b2c;color:#ffe1a3}
 #stack{position:fixed;z-index:3;user-select:none;isolation:isolate}
+body.desk .stage{translate:var(--stack-offset,0) 0}
 #media{position:relative}
-#media canvas{position:absolute;pointer-events:none}
+#stack:not(.list) #media.loading{visibility:hidden}
+#object,#pressed{position:absolute;pointer-events:none;top:0;bottom:-12cqw;left:-20%;width:var(--front);
+  background:var(--plate) left top/var(--atlas) 100% no-repeat}
+#pressed{width:54%;background-position-x:calc(-1 * var(--front))}
 #stack.placed{max-height:none!important}
-#stack.placed canvas{filter:brightness(clamp(.72,var(--room),1))}
+#stack:not(.list) #media{container-type:inline-size}
+#stack:not(.list) #media:after{
+  content:'';position:absolute;pointer-events:none;top:0;bottom:-12cqw;left:-20%;width:var(--front);
+  background:url('./media/grain.webp') 0 0/64px;mix-blend-mode:overlay;opacity:.115;
+  mask:var(--plate) left top/var(--atlas) 100% no-repeat
+}
+#stack.placed #media{filter:brightness(clamp(.74,var(--room),1))}
 #spines button{display:flex;align-items:center;width:100%;text-align:left;overflow:hidden}
 #stack:not(.list) #spines button{
-  position:absolute;white-space:nowrap;line-height:1;font-family:Arial,sans-serif;
-  color:#221e18;font-weight:600;letter-spacing:-.02em;border-radius:3px;padding-block:0
+  position:absolute;white-space:nowrap;line-height:1;font-family:Helvetica Neue,Arial,sans-serif;
+  color:#302921;font-weight:500;letter-spacing:-.02em;border-radius:3px;padding-block:0
 }
+#stack:not(.list) #spines button[aria-current=true]{font-weight:650}
 #spines span{overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate;flex:1}
-#spines i{width:1em;font:900 .9em/1 system-ui;text-align:center;color:#973d16}
-#spines b{position:absolute;left:var(--num);width:var(--badge);color:#fffce6;text-align:center;
-  font:700 .8em/1 ui-monospace,monospace;text-shadow:0 1px 1px #0005}
-#stack[data-model=dec-vt100] button[aria-current=false] b{color:#282822;text-shadow:none}
+#spines i{width:1.04em;flex:none;font:900 .82em/1 system-ui;text-align:center;color:#983713}
+#spines b{font:600 .75em/1 ui-monospace,monospace;color:#715d49;margin-right:.55em}
 #stack[data-model=mac-128k] #spines button{font-family:Geneva,Arial,sans-serif}
 #stack:is([data-model=ibm-5153],[data-model=aster-73],[data-model=terminal-74]) #spines button{font-family:ui-monospace,monospace}
-#stack[data-model=ibm-5153]:not(.list) #spines button{padding-bottom:3px}
+#spines i:empty,#stack:is([data-model=dec-vt100],[data-model=adm-3a]) button[data-mark="▶"] i{display:none}
 #spines button[data-mark="!"] i{color:#fff;background:#a53813;border-radius:50%;line-height:1.04}
 #spines button[data-mark="◆"] i{color:#154758}
-#spines button:is(:hover,:focus-visible){outline:2px solid #ffdc98;outline-offset:0;box-shadow:0 0 10px #ff9a2838;z-index:1}
-#stack-detail,#stack-more,#stack.list,#stack.peek:before{
+#spines button:hover span{text-decoration:underline;text-underline-offset:.14em}
+#spines button:focus-visible{outline:2px solid #ffdc98;outline-offset:-1px;box-shadow:0 0 10px #ff9a2838;z-index:1}
+#stack-detail,#stack-actions button,#stack.list,#stack.peek:before{
   border-radius:8px;background:linear-gradient(#2c3029,#1d211c);color:#f5e1bc;
   border:1px solid #625746;box-shadow:0 4px 14px #0008;font:12px/1.4 system-ui
 }
-#stack-detail{pointer-events:none;position:absolute;bottom:calc(100% + 26px);z-index:2;
+#stack-detail{pointer-events:none;position:absolute;bottom:calc(100% + 45px);z-index:2;
   width:max-content;max-width:min(310px,95vw);padding:6px 10px;overflow-wrap:anywhere}
-#stack-more{position:absolute;bottom:calc(100% + 23px);right:0;padding:4px 10px;min-height:26px}
-#stack-more:hover{border-color:var(--accent)}
+#stack-actions{position:absolute;bottom:100%;width:100%;height:42px;display:flex;align-items:center;justify-content:flex-end;gap:7px}
+#stack-actions button{height:31px;padding:0 10px}
+#stack-actions #stack-add{font:22px/1 system-ui;width:32px;padding:0}
+#stack.placed:not(:hover,:focus-within) #stack-add{opacity:0;pointer-events:none}
+#stack.placed #stack-more{margin-right:auto}
+#stack-actions button:hover{border-color:var(--accent);background:#45382b}
 #stack.peek,#stack.list{z-index:7}
 #stack.peek{padding:42px 0 10px}
 #stack.peek:before{content:"";position:absolute;inset:0 -12px -8px;z-index:-1}
 #stack.peek #stack-detail{top:calc(100% + 8px);bottom:auto}
-#stack.peek #stack-more{top:4px;bottom:auto}
+#stack.peek #stack-actions{top:0;bottom:auto}
+#stack.list #stack-actions{position:static;height:auto}
 #stack.list{padding:8px;overflow:auto;overscroll-behavior:contain}
-#stack.list button{padding:9px;min-height:44px;overflow-wrap:anywhere;gap:8px;color:#eee9dd;border-radius:4px}
+#stack.list #spines button{padding:9px;min-height:44px;overflow-wrap:anywhere;gap:8px;color:#eee9dd;border-radius:4px}
 #stack.list button[aria-current=true]{background:#434337;color:#ffdd9b}
-#stack.list :is(b,i),#stack.list canvas{display:none}
+#stack.list :is(b,i,#object,#pressed){display:none}
+@media(hover:none){
+  #stack.placed:not(:hover,:focus-within) #stack-add{opacity:1;pointer-events:auto}
+  #stack-actions #stack-add{width:44px;height:42px}
+}
 #sessions-dialog:not(.plain) .session-group{--tab:linear-gradient(#8b9b9e,#8b9b9e);--stock:#e2d9c4}
 #sessions-dialog:not(.plain) [data-model=aster-73]{--stock:#dbc497;--tab:linear-gradient(#965630,#965630)}
 #sessions-dialog:not(.plain) [data-model=terminal-74]{--stock:#c3bca9;--tab:linear-gradient(#b55c38,#b55c38)}

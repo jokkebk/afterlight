@@ -8,8 +8,9 @@ const {_electron}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dir=mkdtempSync(join('/private/tmp','afterlight-stacks-'));
 writeFileSync(join(dir,'.zshrc'),"PROMPT='test> '\n");
+const retina=process.argv.includes('--retina');
 const app=await _electron.launch({executablePath:createRequire(import.meta.url)('electron'),
-  args:[join(root,'test/quiet.cjs'),'--mute-audio','--user-data-dir='+join(dir,'profile')],
+  args:[join(root,'test/quiet.cjs'),'--mute-audio',...(retina?['--force-device-scale-factor=2']:[]),'--user-data-dir='+join(dir,'profile')],
   cwd:root,env:{HOME:dir,PATH:'/usr/bin:/bin:/usr/sbin:/sbin',LANG:'en_US.UTF-8'}});
 try{
   const page=await app.firstWindow();
@@ -26,16 +27,17 @@ try{
   const settle=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))));
   const selected=async key=>page.waitForFunction(k=>
     document.querySelector('#spines [aria-current=true]')?.dataset.tabKey===String(k)&&
-    document.querySelector('#tabs [aria-selected=true] .tab-no')?.textContent===String(k).padStart(2,'0'),key);
+    document.querySelector('#terminal>.shell-pane:not([hidden])')?.dataset.tabKey===String(k),key);
   const escape=()=>page.keyboard.press('Escape');
   const screenshot=async id=>{
     if(!process.env.STACK_SHOTS)return;
     await page.evaluate(()=>document.querySelector('#deck').classList.remove('shown'));
     await page.waitForTimeout(300);
-    await page.screenshot({path:join(process.env.STACK_SHOTS,id+'.png'),scale:'css'});
+    await page.screenshot({path:join(process.env.STACK_SHOTS,id+'.png'),scale:retina?'device':'css'});
   };
   const geometry=async(id,count,requireDesk)=>{
     await settle();
+    await page.waitForFunction(()=>!document.querySelector('#media').classList.contains('loading')||document.querySelector('#stack').hidden);
     const result=await page.evaluate(()=>{
       const stack=document.querySelector('#stack');
       if(stack.hidden)return null;
@@ -72,10 +74,22 @@ try{
   const resizes=()=>app.evaluate(({app})=>app.testResizeCount);
   for(const id of machines){
     await change(id);await geometry(id,1,true);
+    await screenshot('single-'+id);
   }
   await label('Afterlight');
-  for(const title of ['Compiler','Tests','Scratch'])await add(title);
-  await page.evaluate(()=>document.querySelectorAll('#tabs [role=tab]')[1].click());
+  await page.mouse.move(2,220);
+  await page.evaluate(()=>document.querySelector('#deck').classList.add('shown'));
+  const deckWidth=await page.locator('#deck').evaluate(el=>el.offsetWidth);
+  assert.equal(await page.locator('#stack-add').evaluate(b=>getComputedStyle(b).opacity),'0');
+  await page.hover('#media');
+  assert.equal(await page.locator('#stack-add').evaluate(b=>getComputedStyle(b).opacity),'1');
+  await page.click('#stack-add');
+  await page.waitForFunction(()=>document.querySelector('#status').textContent==='Shell'&&
+    document.querySelectorAll('#terminal>.shell-pane').length===2);
+  assert.equal(await page.locator('#deck').evaluate(el=>el.offsetWidth),deckWidth);
+  await label('Build docs');
+  for(const title of ['Tests','Scratch'])await add(title);
+  await page.click('#spines [data-tab-key="2"]');
   await page.waitForTimeout(250);
   const group=(await page.evaluate(()=>desktop.sessionsWatch(true)))[0];
   const send=(key,data)=>page.evaluate(([s,d])=>desktop.input(s.key,s.serial,d),[group.tabs.find(s=>s.key===key),data]);
@@ -84,6 +98,16 @@ try{
   for(const id of machines){
     await change(id);await geometry(id,4,true);
     await page.mouse.move(10,220);await screenshot(id);
+    assert.equal(await page.locator('#pressed').isVisible(),['dec-vt100','adm-3a'].includes(id));
+    if(['dec-vt100','adm-3a'].includes(id)){
+      const coverage=await page.evaluate(()=>document.querySelector('#pressed').getBoundingClientRect().width/document.querySelector('#media').getBoundingClientRect().width);
+      assert.ok(coverage>.53&&coverage<.55);
+    }
+    if(id==='commodore-1702'){
+      await page.hover('#spines button[data-tab-key="1"]');
+      await page.hover('#stack-add');
+      await screenshot('hover');
+    }
     const before=await resizes();
     for(const k of [1,2]){
       await page.locator('#spines button[data-tab-key="'+k+'"]').click();
@@ -91,6 +115,8 @@ try{
       assert.equal(await page.evaluate(()=>document.activeElement.tagName),'TEXTAREA');
     }
     assert.equal(await resizes(),before);
+    await resize(1480,1080);await page.waitForFunction(()=>innerWidth===1480);
+    await geometry(id,4,true);
     await resize(960,740);await page.waitForFunction(()=>innerWidth===960);
     await geometry(id,4,false);
     await resize(1280,800);await page.waitForFunction(()=>innerWidth===1280);
@@ -112,6 +138,9 @@ try{
       assert.equal(await page.evaluate(()=>document.activeElement.tagName),'TEXTAREA');
       const target=await page.locator('#spines [data-tab-key="3"]').boundingBox();
       await page.mouse.move(target.x+target.width/2,target.y+target.height/2);
+      if(id==='dec-vt100'&&process.env.STACK_SHOTS){
+        await page.screenshot({path:join(process.env.STACK_SHOTS,'zoom.png')});
+      }
       assert.match(await page.textContent('#stack-detail'),/Tests · Bell/);
       await page.mouse.move(1160,610);
       await page.waitForSelector('#stack',{state:'hidden'});
@@ -130,7 +159,7 @@ try{
   await page.waitForSelector('#stack.peek');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await page.waitForFunction(()=>document.querySelector('#tabs [aria-selected=true] .tab-no').textContent==='03');
+  await page.waitForFunction(()=>document.querySelector('#terminal>.shell-pane:not([hidden])').dataset.tabKey==='3');
   await action('desk');await selected(3);await settle();
   assert.equal(await page.getAttribute('#spines [data-tab-key="3"]','data-mark'),'▶');
   await action('focus');await page.keyboard.type('printf test');
@@ -152,6 +181,7 @@ try{
   for(let i=5;i<=12;i++)await add('Test '+i);
   for(const id of machines){
     await change(id);await geometry(id,12,true);await selected(12);
+    await page.mouse.move(10,220);await screenshot('full-'+id);
     const n=await resizes();
     await page.click('#stack-more');
     await page.waitForSelector('#stack.list');

@@ -29,7 +29,7 @@ try{
   second.on('pageerror',error=>errors.push(error.message));
   await second.waitForFunction(()=>document.querySelector('#status').textContent==='Shell');
   await second.evaluate(()=>document.querySelector('#new-tab').click());
-  await second.waitForFunction(()=>document.querySelectorAll('#tabs [role=tab]').length===2&&document.querySelector('#status').textContent==='Shell');
+  await second.waitForFunction(()=>document.querySelectorAll('#terminal>.shell-pane').length===2&&document.querySelector('#status').textContent==='Shell');
   const secondGroup=(await second.evaluate(()=>desktop.sessionsWatch(true))).find(g=>g.label.startsWith('Playroom'));
   const firstTab=secondGroup.tabs.find(t=>t.key===1);
   await second.evaluate(t=>desktop.input(t.key,t.serial,"printf '\\033]0;Logs\\007\\007output\\n'\r"),firstTab);
@@ -62,7 +62,7 @@ try{
     if(!win.isMinimized())throw Error('Window did not minimize');
   });
   await first.locator('#sessions-list .session-entry').first().press('Enter');
-  await second.waitForFunction(()=>document.querySelector('#tabs [role=tab][aria-selected=true] .tab-no').textContent==='01');
+  await second.waitForFunction(()=>document.querySelector('#terminal>.shell-pane:not([hidden])').dataset.tabKey==='1');
   await first.waitForFunction(async()=>{
     const groups=await desktop.sessionsWatch(true),tab=groups.find(g=>g.label.startsWith('Playroom'))?.tabs.find(t=>t.key===1);
     return tab&&!tab.unread&&!tab.attention;

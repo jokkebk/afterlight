@@ -3,6 +3,7 @@ import argparse
 import json
 from math import sin, cos, pi
 from pathlib import Path
+from random import Random
 
 import bpy
 import numpy as np
@@ -323,10 +324,13 @@ def card(x,y,z,index,buff):
     # Reserve the upper field for a handwritten legend on this index card.
     hole_w, hole_h = .055*25.4, .125*25.4
     gap = (2.2-hole_w)/2
+    # Uneven fields separated by unused columns. Repeatable for a given card
+    # across occupancy levels, independent of any actual terminal data.
+    punches = Random(1973+index)
     for col in range(80):
         a = -88+col*2.2
-        high = 21+((17*col+col//3+index)%6)*6.35
-        if (col+index)%7 == 1:
+        high = 21+punches.randrange(6)*6.35
+        if col in (6,7,17,26,27,28,40,41,52,58,59,68,69,70,71):
             strip(a,a+2.2,20,60)
         else:
             strip(a,a+2.2,20,high)

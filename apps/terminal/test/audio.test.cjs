@@ -50,3 +50,64 @@ test('strike and release pools stay separate with bounded variation and no repea
     assert.ok(rates.size>10&&gains.size>10);
   }
 });
+
+test('the output rests after a pause and wakes for a key, focus or a visible desk',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const calls=[],listeners={},observers=[];
+  const element=()=>({setAttribute(){},removeAttribute(){},append(){},querySelector:element});
+  const node=()=>({gain:{setTargetAtTime(){}},pan:{},playbackRate:{},connect:n=>n,disconnect(){},start(){calls.push('play');}});
+  class Offline{
+    async decodeAudioData(){return {length:20*4608,getChannelData:()=>new Float32Array(20*4608).fill(.5)};}
+    createBuffer(){return {copyToChannel(){}};}
+  }
+  // As in Chromium, the state changes some time after the request.
+  class Context{
+    state='running';currentTime=0;
+    constructor(){calls.push('open');}
+    async suspend(){calls.push('suspend');}
+    async resume(){calls.push('resume');}
+    close(){calls.push('close');}
+    createGain=node;createBufferSource=node;createStereoPanner=node;
+  }
+  const globals={
+    document:{hidden:false,body:{},createElement:element,querySelector:element,addEventListener(){}},
+    window:{addEventListener:(name,f)=>{listeners[name]=f;}},
+    MutationObserver:class{constructor(f){observers.push(f);}observe(){}},
+    localStorage:{getItem:()=>null},
+    navigator:{userActivation:{hasBeenActive:true}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>null}),
+    OfflineAudioContext:Offline,AudioContext:Context,
+  };
+  for(const [name,value] of Object.entries(globals)){
+    const old=Object.getOwnPropertyDescriptor(globalThis,name);
+    Object.defineProperty(globalThis,name,{value,configurable:true,writable:true});
+    t.after(()=>old?Object.defineProperty(globalThis,name,old):delete globalThis[name]);
+  }
+  const {keyboardAudio}=await import(lab+'keyboard-audio.mjs');
+  let visible=true;
+  const audio=keyboardAudio({},{},()=>visible),key={index:1,name:'A',x:0,size:1};
+  const next=()=>calls.splice(0);
+  await audio.select('terminal-74');
+  assert.deepEqual(next(),['open']);
+  t.mock.timers.tick(20000);
+  audio.sound(key,true);audio.sound(key,false);
+  t.mock.timers.tick(29999);
+  assert.deepEqual(next(),['play','play'],'typing keeps the output open');
+  t.mock.timers.tick(1);
+  assert.deepEqual(next(),['suspend']);
+  audio.sound(key,true);audio.sound(key,false);
+  assert.deepEqual(next(),['resume','play','play'],'a key wakes it before the state has settled');
+  t.mock.timers.tick(30000);
+  listeners.focus();
+  assert.deepEqual(next(),['suspend','resume']);
+  visible=false;observers[0]();
+  t.mock.timers.tick(60000);
+  assert.deepEqual(next(),['suspend'],'hidden desk rests once');
+  listeners.focus();
+  assert.deepEqual(next(),[]);
+  visible=true;observers[0]();
+  assert.deepEqual(next(),['resume']);
+  listeners.pagehide();
+  t.mock.timers.tick(60000);
+  assert.deepEqual(next(),['close']);
+});

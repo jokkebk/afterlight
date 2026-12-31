@@ -43,6 +43,8 @@ A local probe compared commit `448f77c` with the updated desk on Apple Silicon u
 
 These are in-process measurements and [output estimates](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency). Neither physical switch travel nor the time until a sound reaches a listener was measured. The rows describe overlapping stages and should not be added.
 
+**Revised 31 December 2026.** An always-open output kept an idle window busy: about 4.1% of a core over seven seconds, against 1.0% with the context suspended (hidden window, one run, Apple Silicon). The output now rests 30 seconds after the last key and wakes on the next key, when the window regains focus or when the desk is shown again. It is still prepared ahead of the first key. With a real device at 1% volume, the strike reached an analyser on the source node 2.2 to 3.9 ms after keydown while awake (eight taps) and 8.6, 9.1 and 12 ms after at least seven seconds suspended. The time until sound leaves the speaker was not measured.
+
 ## Second slice · a conversational console
 
 For a quieter daily briefing, build a separate transcript view over the [Codex app server](https://developers.openai.com/codex/app-server/). Launch over stdio, initialize, start or resume a thread, start a turn and render streamed text and tool events. Give tool calls, errors, permission requests and cancellation explicit UI states. Keep an unambiguous indication of whether the agent is waiting, acting or asking for approval. A restrained amber or green terminal with a single live status lamp would fit the existing cabinets.

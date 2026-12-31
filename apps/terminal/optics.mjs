@@ -10,6 +10,9 @@ float cdfSpot(float t){
  float s=abs(t);
  return .5+sign(t)*.5*(1.-exp(-s*(1.598+s*(.07+.085*s))));
 }
+vec3 traceRow(vec3 x,float y,vec2 n){
+ return mix(sampleSource(vec2(x.x,y)/n),sampleSource(vec2(x.y,y)/n),x.z);
+}
 // Keep the grille on the glass. Return the active raster coordinate so the
 // diffuse light and the sharp beam are projected from the same source point.
 vec3 traceLight(vec2 glass,vec2 span,out vec2 st){
@@ -23,14 +26,22 @@ vec3 traceLight(vec2 glass,vec2 span,out vec2 st){
  float a=cdfSpot((-.5-d)/sigma.x),b=cdfSpot((d-.5)/sigma.x);
  // Two linear fetches integrate the nearest three digital samples.
  float x0=centre.x+.5-a/max(.0001,1.-b),x1=centre.x+1.5;
- vec3 v=vec3(0);
- float total=0.;
- for(int i=-2;i<=2;i++){
-   float y=centre.y+float(i),t=(p.y-y)/sigma.y;
-   float w=exp(-.5*t*t);
-   vec3 row=mix(sampleSource(vec2(x0,y+.5)/n),sampleSource(vec2(x1,y+.5)/n),b);
-   v+=w*row;
-   total+=w;
+ // Merge the traces above and below in the same way. A tight spot leaves
+ // under 1/1000 of its light two traces away, so drop those there.
+ float e=p.y-centre.y;
+ vec3 v;
+ float total;
+ if(sigma.y<.4){
+   vec3 t=(vec3(-1.,0.,1.)-e)/sigma.y,w=exp(-.5*t*t);
+   float near=w.x+w.y;
+   v=near*traceRow(vec3(x0,x1,b),centre.y+.5-w.x/near,n)+w.z*traceRow(vec3(x0,x1,b),centre.y+1.5,n);
+   total=near+w.z;
+ }else{
+   vec4 t=(vec4(-2.,-1.,1.,2.)-e)/sigma.y,w=exp(-.5*t*t);
+   float o=exp(-.5*e*e/(sigma.y*sigma.y)),up=w.x+w.y,down=w.z+w.w;
+   v=o*traceRow(vec3(x0,x1,b),centre.y+.5,n)+up*traceRow(vec3(x0,x1,b),centre.y-.5-w.x/max(up,1e-9),n)
+     +down*traceRow(vec3(x0,x1,b),centre.y+1.5+w.w/max(down,1e-9),n);
+   total=o+up+down;
  }
  // Preserve DC under minification and suppress frequencies past Nyquist.
  float visibility=1.-smoothstep(.30,.57,footprint.y);
